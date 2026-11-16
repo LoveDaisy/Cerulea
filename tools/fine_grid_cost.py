@@ -29,6 +29,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BUDGET_S = 14400
 STATE_COUNT = 24 * 77
+_PROC_CPUINFO = Path("/proc/cpuinfo")
+_PROC_MEMINFO = Path("/proc/meminfo")
+_PROC_VMSTAT = Path("/proc/vmstat")
 
 
 def dump(path, value):
@@ -110,10 +113,28 @@ def identity():
                 results_sha256=sha(ROOT / "validation/results.json"),
                 python=sys.version, numpy=np.__version__, import_path=skycolor.__file__,
                 machine=platform.platform(), cpu_count=os.cpu_count(),
-                hardware=subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string",
-                                                   "hw.memsize"], text=True).strip(),
+                hardware=_hardware_identity(),
                 blas=stream.getvalue(), thread_env={k: os.environ.get(k) for k in (
                     "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS")})
+
+
+def _hardware_identity():
+    # sysctl exists with these keys only on macOS; Linux has no equivalent keys
+    # (home-wsl calibration 2026-11-16 died here on CalledProcessError).
+    if sys.platform == "darwin":
+        return subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string",
+                                        "hw.memsize"], text=True).strip()
+    return _hardware_from_proc(_PROC_CPUINFO.read_text(), _PROC_MEMINFO.read_text())
+
+
+def _hardware_from_proc(cpuinfo, meminfo):
+    # Same descriptor fields the home-wsl-verified patch produced; the strings
+    # are /proc-derived, not a command transcript.
+    cpu = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines()
+                if line.startswith("model name")), "unknown-cpu")
+    mem_kb = next((int(line.split()[1]) for line in meminfo.splitlines()
+                   if line.startswith("MemTotal")), 0)
+    return f"{cpu} / {mem_kb // (1024 * 1024)} GiB"
 
 
 def audit(task, reference):
@@ -178,6 +199,32 @@ def budget(task, label):
             dump(path, ledger)
 
 
+def linux_swap_samples(meminfo, vmstat):
+    """sysctl vm.swapusage / vm_stat are macOS-only. Derive the same two parsed
+    fields — swap currently used in MB, cumulative swap-out pages since boot —
+    from /proc, so resource_summary keeps a single parsing implementation on
+    both platforms. The returned strings are /proc-derived equivalents, not
+    command transcripts; Linux rows carry a swap_source key for provenance."""
+    fields = {}
+    for line in meminfo.splitlines():
+        key, _, rest = line.partition(":")
+        parts = rest.split()
+        if parts:
+            fields[key] = float(parts[0])  # Linux /proc/meminfo is in kB
+    total_kb = fields.get("SwapTotal", 0.)
+    free_kb = fields.get("SwapFree", 0.)
+    used_mb = max(0., total_kb - free_kb) / 1024.
+    counters = {}
+    for line in vmstat.splitlines():
+        key, _, value = line.partition(" ")
+        counters[key] = int(value)
+    swap = (f"total = {total_kb / 1024.:.2f}M used = {used_mb:.2f}M "
+            f"free = {free_kb / 1024.:.2f}M")
+    vm = (f"Swapins: {counters.get('pswpin', 0)} pages\n"
+          f"Swapouts: {counters.get('pswpout', 0)} pages")
+    return swap, vm
+
+
 def observe(pid):
     rows = subprocess.check_output(["ps", "-axo", "pid=,ppid=,rss=,%cpu="], text=True)
     processes = [line.split() for line in rows.splitlines()]
@@ -188,10 +235,15 @@ def observe(pid):
             break
         family |= children
     rss = sum(int(r[2]) * 1024 for r in processes if int(r[0]) in family)
-    swap = subprocess.check_output(["sysctl", "vm.swapusage"], text=True).strip()
-    vm = subprocess.check_output(["vm_stat"], text=True)
+    if sys.platform == "darwin":
+        swap = subprocess.check_output(["sysctl", "vm.swapusage"], text=True).strip()
+        vm = subprocess.check_output(["vm_stat"], text=True)
+        return dict(epoch=time.time(), rss_tree_bytes=rss, load=os.getloadavg(),
+                    swap=swap, vm_stat=vm, pids=sorted(family))
+    swap, vm = linux_swap_samples(_PROC_MEMINFO.read_text(), _PROC_VMSTAT.read_text())
     return dict(epoch=time.time(), rss_tree_bytes=rss, load=os.getloadavg(),
-                swap=swap, vm_stat=vm, pids=sorted(family))
+                swap=swap, vm_stat=vm, pids=sorted(family),
+                swap_source="/proc/meminfo + /proc/vmstat")
 
 
 class Sampler:
@@ -382,7 +434,12 @@ def resource_summary(path):
     samples = [json.loads(line) for line in path.read_text().splitlines()]
     good = [s for s in samples if "error" not in s]
     if not good:
-        raise ValueError("no resource samples")
+        # A run whose sampler produced no valid sample (e.g. every macOS-only
+        # probe failed on Linux) cannot be certified for memory eligibility.
+        # Fail the gate structurally instead of raising, so verify still
+        # produces a recheckable cost report on a portable run.
+        return dict(sample_count=0, errors=len(samples), memory_eligible=False,
+                    unavailable="no valid resource samples")
     swaps = [float(re.search(r"used = ([\d.]+)M", s["swap"])[1]) for s in good]
     pageouts = [int(re.search(r"Swapouts:\s+(\d+)", s["vm_stat"])[1]) for s in good]
     # Existing swap is not itself pressure during the measurement. An increase

@@ -52,7 +52,9 @@ all 16 completions and the entire pool wall, including tail and startup.
 Neither cProfile nor tracemalloc is enabled in throughput runs.
 
 A separate sampler records the simultaneously resident process-tree RSS, system
-VM counters, swap usage and load every five seconds. RSS is a residency
+VM counters, swap usage and load every five seconds (macOS `sysctl vm.swapusage`
+/ `vm_stat`; Linux derives the same parsed fields from `/proc/meminfo` +
+`/proc/vmstat`). RSS is a residency
 measurement, **not live NumPy allocation**. Existing swap does not disqualify a
 run by itself: increases relative to the initial sample or new swapouts do.
 Load remains a separately reported uncertainty, not a silently corrected time.
@@ -232,6 +234,23 @@ Full `verify` needs raw data. Exit **0** means evidence and cost admission pass;
 **2** denotes missing reference coverage; **3** denotes verified evidence but
 failed cost admission; invalid/missing files or mismatches fail nonzero. The
 present experiment returns **3**, explicitly `target_supported=false`.
+
+## Cross-machine calibration (2026-11-16 home-wsl) — byte contract is machine-local
+
+A second ledger on AMD 9950X / Linux (home-wsl, `~/codes/sky-bench/task-fine-grid-home`)
+carried `audit-baseline` and the full `calibrate` (4/6/8 workers) on 2026-11-16,
+and after the tool's Linux port (hardware fingerprint, resource sampler,
+chore `fine-grid-cost-linux-port`) also `replay` (exit 0). Its `verify` stops at
+the reference byte gate (`ValueError: reference byte difference`): the contract
+compares array **bytes** (sha256) against the frozen Mac archives, while the
+Linux solves agree with them only to libm-level rounding — max relative
+radiance difference 3.3e-13 across all eight references, apparent sun elevation
+within 2.2e-16 degrees where the schema carries it. The byte contract is
+therefore machine-local by construction; packaging a cross-machine ledger into
+`report.json` needs an adjudication of that contract (tolerance-based
+comparison or per-machine reference freezing), not a portability fix. The
+per-tier throughput projections (`run.json`) are machine-readable in that task
+directory regardless; the web-demo sizing consumed those directly.
 
 ## Owner handoff — evidence delivered, not demo re-entry
 

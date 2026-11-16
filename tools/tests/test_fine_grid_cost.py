@@ -2,10 +2,12 @@
 
 Run explicitly with ``uv run python -m pytest -n 0 tools/tests``. The default
 production suite intentionally cannot import tools (research boundary).
-kind: bookkeeping/contract; cost: five synthetic tests, 0.11 s combined.
+kind: bookkeeping/contract; cost: eight synthetic tests, < 1 s combined.
 """
 from copy import deepcopy
 import json
+import re
+import sys
 
 import numpy as np
 import pytest
@@ -129,3 +131,67 @@ def test_portable_report_arithmetic_is_recomputed(tmp_path):
     cost.dump(path, data)
     with pytest.raises(ValueError, match="projection arithmetic"):
         cost.recheck_report(path)
+
+
+CPUINFO = "processor : 0\nmodel name : AMD Ryzen 9 9950X 16-Core Processor\n"
+MEMINFO = ("MemTotal:       98742324 kB\nMemFree:        10000000 kB\n"
+           "SwapTotal:      33554428 kB\nSwapFree:       33424168 kB\n")
+VMSTAT = "pgfault 100\npswpin 12\npswpout 345\n"
+
+
+def test_linux_hardware_and_swap_fallbacks(tmp_path):
+    hardware = cost._hardware_from_proc(CPUINFO, MEMINFO)
+    assert hardware == "AMD Ryzen 9 9950X 16-Core Processor / 94 GiB"
+
+    swap, vm = cost.linux_swap_samples(MEMINFO, VMSTAT)
+    used_mb = float(re.search(r"used = ([\d.]+)M", swap).group(1))
+    assert used_mb == pytest.approx((33554428 - 33424168) / 1024., rel=1e-3)
+    assert int(re.search(r"Swapouts:\s+(\d+)", vm).group(1)) == 345
+
+    # Machine without swap: zero used/growth must stay memory-eligible.
+    swap0, vm0 = cost.linux_swap_samples("MemTotal: 1000 kB\n", "pgfault 1\n")
+    assert "used = 0.00M" in swap0
+    assert "Swapouts: 0 pages" in vm0
+
+    # The emulated strings must flow through the same macOS parsing contract
+    # (single resource_summary implementation for both platforms).
+    samples = [dict(epoch=t, swap=swap, vm_stat=vm, rss_tree_bytes=100 + t,
+                    load=[2., 1., 1.], swap_source="/proc/meminfo + /proc/vmstat")
+               for t in (0., 5.)]
+    path = tmp_path / "resources.jsonl"
+    path.write_text("\n".join(json.dumps(s) for s in samples))
+    resources = cost.resource_summary(path)
+    assert resources["memory_eligible"]
+    assert resources["swap_growth_mb"] == 0
+
+
+def test_observe_linux_branch(tmp_path, monkeypatch):
+    meminfo_path = tmp_path / "meminfo"
+    meminfo_path.write_text(MEMINFO)
+    vmstat_path = tmp_path / "vmstat"
+    vmstat_path.write_text(VMSTAT)
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(cost, "_PROC_MEMINFO", meminfo_path)
+    monkeypatch.setattr(cost, "_PROC_VMSTAT", vmstat_path)
+    monkeypatch.setattr(cost, "_PROC_CPUINFO", tmp_path / "cpuinfo")
+    (tmp_path / "cpuinfo").write_text(CPUINFO)
+    sample = cost.observe(0)
+    assert "error" not in sample
+    assert sample["swap_source"] == "/proc/meminfo + /proc/vmstat"
+    assert "used = " in sample["swap"]
+    assert "Swapouts: 345" in sample["vm_stat"]
+    assert cost._hardware_identity() == "AMD Ryzen 9 9950X 16-Core Processor / 94 GiB"
+
+
+def test_resource_summary_all_error_samples_fail_gate(tmp_path):
+    # home-wsl 2026-11-16: all 602 sampler rows were errors (macOS-only
+    # probes), which used to raise and block the whole verify/report chain.
+    path = tmp_path / "resources.jsonl"
+    rows = [dict(epoch=t, error="CalledProcessError(1, ['sysctl', 'vm.swapusage'])")
+            for t in (0., 5., 10.)]
+    path.write_text("\n".join(json.dumps(r) for r in rows))
+    resources = cost.resource_summary(path)
+    assert resources["memory_eligible"] is False
+    assert resources["sample_count"] == 0
+    assert resources["errors"] == 3
+    assert resources["unavailable"]
