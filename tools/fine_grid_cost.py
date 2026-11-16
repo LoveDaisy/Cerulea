@@ -539,10 +539,15 @@ def compare_reference_values(ref, row):
     relative spectral L2 deviation for the provenance record."""
     with np.load(ref["archive"], allow_pickle=False) as reference, \
             np.load(row["archive"], allow_pickle=False) as candidate:
-        if set(reference.files) != set(candidate.files):
+        names = set(reference.files)
+        if not names <= set(candidate.files):
             raise ValueError("reference archive schema difference")
+        # Candidate-only names are schema evolution (the reference worker
+        # predates ground_albedo/ground_direct_irradiance); byte mode never
+        # compared them against references either — they stay covered by the
+        # per-record signature check instead.
         worst = 0.
-        for name in sorted(reference.files):
+        for name in sorted(names):
             expected, actual = reference[name], candidate[name]
             if expected.dtype != actual.dtype or expected.shape != actual.shape:
                 raise ValueError(f"reference array schema difference: {name}")

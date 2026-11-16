@@ -291,6 +291,12 @@ def test_cross_machine_tolerance_contract(tmp_path):
     with pytest.raises(ValueError, match="schema difference"):
         cost.compare_reference_values(ref, row)
 
+    # Candidate-only names are schema evolution: tolerated, same as byte mode
+    # (which only iterates reference-side names).
+    ref, row = _reference_pair(
+        tmp_path, mutate=lambda a: a.update(new_field=np.array([9., 9.])))
+    cost.compare_reference_values(ref, row)
+
     def add_nan(a):
         a["total"] = a["total"] * (1. + 3.3e-13)
         a["total"][0, 0] = np.nan
