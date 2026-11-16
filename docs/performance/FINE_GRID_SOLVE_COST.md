@@ -252,6 +252,24 @@ comparison or per-machine reference freezing), not a portability fix. The
 per-tier throughput projections (`run.json`) are machine-readable in that task
 directory regardless; the web-demo sizing consumed those directly.
 
+The owner adjudicated the contract on the same day (dual-mode verify, chore
+`fine-grid-cost-linux-port`): identical hardware identity keeps the
+byte-for-byte reference comparison — the same-machine anti-tamper ruler,
+unchanged on Mac. Different hardware falls to the standing production numeric
+tier: S/M/total spectra and `ground_direct_irradiance` at relative L2
+<= 0.5% (the web-demo table-approximation closure gate; measured cross-machine
+deviation 3.3e-13 sits ten orders below it), grids and preset constants
+byte-exact, apparent sun elevation within 1e-9 degrees absolute (measured libm
+noise 2.2e-16°). `effective`/`diagnostics` metadata is configuration and stays
+byte-exact in both modes. Tolerance-mode `cost-report.json` / `report.json`
+carry dual-platform provenance (reference platform, run platform, comparison
+mode, measured max relative deviation) and never masquerade as byte equality;
+schema 2 is versioned for that. Ledger recheck accepts schema 2: byte mode
+rechecks signatures as before, tolerance mode rechecks the recorded provenance
+instead, while the fixed 6-run shape check continues to scope `recheck-report`
+to the original published Mac ledger (secondary single-machine ledgers are not
+recheck-report targets).
+
 ## Owner handoff — evidence delivered, not demo re-entry
 
 The owner adjudicated the implementation dispute on 2026-11-16 (local task
