@@ -29,6 +29,27 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BUDGET_S = 14400
 STATE_COUNT = 24 * 77
+_PROC_CPUINFO = Path("/proc/cpuinfo")
+_PROC_MEMINFO = Path("/proc/meminfo")
+_PROC_VMSTAT = Path("/proc/vmstat")
+# Cross-machine verify contract (owner adjudication, chore issue 2026-11-16).
+# Byte equality stays the same-machine anti-tamper ruler; different hardware
+# falls to the standing production numeric tier (web-demo plan: S/M/total
+# spectral relative L2 <= 0.5%) because transcendental libm results cannot
+# reproduce bit-for-bit across machines (measured cross-machine deviation
+# 3.3e-13 relative, sun elevation 1 ulp). Tolerance mode is recorded
+# explicitly in report provenance and never masquerades as byte equality.
+BYTE_MODE = "byte"
+TOLERANCE_MODE = "tolerance"
+SPECTRAL_REL_L2_TOL = 5e-3
+# ~10^7 above the measured 1-ulp libm noise (2.2e-16 deg), far below any
+# physically meaningful shift of the sun geometry.
+SUN_ELEVATION_ABS_TOL_DEG = 1e-9
+EXACT_ARRAY_NAMES = frozenset(("wl", "zenith", "azimuth_rel", "ground_albedo",
+                               "sun_visible"))
+SPECTRAL_ARRAY_NAMES = frozenset(("single", "multiple", "total",
+                                  "ground_direct_irradiance"))
+SCALAR_ARRAY_NAMES = frozenset(("sun_apparent_elevation_deg",))
 
 
 def dump(path, value):
@@ -110,13 +131,31 @@ def identity():
                 results_sha256=sha(ROOT / "validation/results.json"),
                 python=sys.version, numpy=np.__version__, import_path=skycolor.__file__,
                 machine=platform.platform(), cpu_count=os.cpu_count(),
-                hardware=subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string",
-                                                   "hw.memsize"], text=True).strip(),
+                hardware=_hardware_identity(),
                 blas=stream.getvalue(), thread_env={k: os.environ.get(k) for k in (
                     "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS")})
 
 
-def audit(task, reference):
+def _hardware_identity():
+    # sysctl exists with these keys only on macOS; Linux has no equivalent keys
+    # (home-wsl calibration 2026-11-16 died here on CalledProcessError).
+    if sys.platform == "darwin":
+        return subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string",
+                                        "hw.memsize"], text=True).strip()
+    return _hardware_from_proc(_PROC_CPUINFO.read_text(), _PROC_MEMINFO.read_text())
+
+
+def _hardware_from_proc(cpuinfo, meminfo):
+    # Same descriptor fields the home-wsl-verified patch produced; the strings
+    # are /proc-derived, not a command transcript.
+    cpu = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines()
+                if line.startswith("model name")), "unknown-cpu")
+    mem_kb = next((int(line.split()[1]) for line in meminfo.splitlines()
+                   if line.startswith("MemTotal")), 0)
+    return f"{cpu} / {mem_kb // (1024 * 1024)} GiB"
+
+
+def audit(task, reference, reference_platform_hardware=None):
     task.mkdir(parents=True, exist_ok=True)
     first = load(reference / "m1-first-scene/report.json")
     ident = identity()
@@ -142,7 +181,13 @@ def audit(task, reference):
                             archive_sha256=expected_hash, arrays=archive_signature(path),
                             effective=first["effective"] if i == 0 else scene["effective"],
                             diagnostics=first["diagnostics"] if i == 0 else scene["diagnostics"]))
-    result = dict(identity=ident, references=records, worklist=worklist(), budget_s=BUDGET_S)
+    result = dict(identity=ident, references=records, worklist=worklist(), budget_s=BUDGET_S,
+                  # The reference side carries no platform record, so the
+                  # producer platform is frozen here. Canonical ledgers audit
+                  # on the producer machine (default); re-auditing against
+                  # foreign references must declare the producer explicitly.
+                  reference_platform_hardware=reference_platform_hardware
+                  or ident["hardware"])
     target = task / "baseline.json"
     if target.exists():
         raise ValueError("baseline already frozen; do not overwrite it")
@@ -178,6 +223,32 @@ def budget(task, label):
             dump(path, ledger)
 
 
+def linux_swap_samples(meminfo, vmstat):
+    """sysctl vm.swapusage / vm_stat are macOS-only. Derive the same two parsed
+    fields — swap currently used in MB, cumulative swap-out pages since boot —
+    from /proc, so resource_summary keeps a single parsing implementation on
+    both platforms. The returned strings are /proc-derived equivalents, not
+    command transcripts; Linux rows carry a swap_source key for provenance."""
+    fields = {}
+    for line in meminfo.splitlines():
+        key, _, rest = line.partition(":")
+        parts = rest.split()
+        if parts:
+            fields[key] = float(parts[0])  # Linux /proc/meminfo is in kB
+    total_kb = fields.get("SwapTotal", 0.)
+    free_kb = fields.get("SwapFree", 0.)
+    used_mb = max(0., total_kb - free_kb) / 1024.
+    counters = {}
+    for line in vmstat.splitlines():
+        key, _, value = line.partition(" ")
+        counters[key] = int(value)
+    swap = (f"total = {total_kb / 1024.:.2f}M used = {used_mb:.2f}M "
+            f"free = {free_kb / 1024.:.2f}M")
+    vm = (f"Swapins: {counters.get('pswpin', 0)} pages\n"
+          f"Swapouts: {counters.get('pswpout', 0)} pages")
+    return swap, vm
+
+
 def observe(pid):
     rows = subprocess.check_output(["ps", "-axo", "pid=,ppid=,rss=,%cpu="], text=True)
     processes = [line.split() for line in rows.splitlines()]
@@ -188,10 +259,15 @@ def observe(pid):
             break
         family |= children
     rss = sum(int(r[2]) * 1024 for r in processes if int(r[0]) in family)
-    swap = subprocess.check_output(["sysctl", "vm.swapusage"], text=True).strip()
-    vm = subprocess.check_output(["vm_stat"], text=True)
+    if sys.platform == "darwin":
+        swap = subprocess.check_output(["sysctl", "vm.swapusage"], text=True).strip()
+        vm = subprocess.check_output(["vm_stat"], text=True)
+        return dict(epoch=time.time(), rss_tree_bytes=rss, load=os.getloadavg(),
+                    swap=swap, vm_stat=vm, pids=sorted(family))
+    swap, vm = linux_swap_samples(_PROC_MEMINFO.read_text(), _PROC_VMSTAT.read_text())
     return dict(epoch=time.time(), rss_tree_bytes=rss, load=os.getloadavg(),
-                swap=swap, vm_stat=vm, pids=sorted(family))
+                swap=swap, vm_stat=vm, pids=sorted(family),
+                swap_source="/proc/meminfo + /proc/vmstat")
 
 
 class Sampler:
@@ -382,7 +458,12 @@ def resource_summary(path):
     samples = [json.loads(line) for line in path.read_text().splitlines()]
     good = [s for s in samples if "error" not in s]
     if not good:
-        raise ValueError("no resource samples")
+        # A run whose sampler produced no valid sample (e.g. every macOS-only
+        # probe failed on Linux) cannot be certified for memory eligibility.
+        # Fail the gate structurally instead of raising, so verify still
+        # produces a recheckable cost report on a portable run.
+        return dict(sample_count=0, errors=len(samples), memory_eligible=False,
+                    unavailable="no valid resource samples")
     swaps = [float(re.search(r"used = ([\d.]+)M", s["swap"])[1]) for s in good]
     pageouts = [int(re.search(r"Swapouts:\s+(\d+)", s["vm_stat"])[1]) for s in good]
     # Existing swap is not itself pressure during the measurement. An increase
@@ -434,12 +515,105 @@ def verify_record(row):
         raise ValueError("changed output arrays")
 
 
+def reference_comparison_mode(baseline, current):
+    """Byte comparison is the same-machine anti-tamper ruler: it applies iff
+    the current hardware can reproduce the REFERENCE archives' bytes, so the
+    gate compares against the reference producer platform — not the machine
+    that happened to audit the baseline. Cross-machine ledgers (re-audited
+    away from the producer) freeze ``reference_platform_hardware`` at audit
+    time because the reference side itself carries no platform record;
+    canonical ledgers fall back to the baseline identity, whose invariant is
+    audit machine == reference producer."""
+    reference_hardware = baseline.get("reference_platform_hardware",
+                                      baseline["identity"]["hardware"])
+    return BYTE_MODE if current["hardware"] == reference_hardware else TOLERANCE_MODE
+
+
+def compare_reference_values(ref, row):
+    """Adjudicated cross-machine numeric comparison of one reference archive
+    against one candidate archive. Spectra use the standing 0.5% relative-L2
+    production tier; grids and preset constants must stay byte-exact; the
+    scalar sun-elevation gate sits far above libm noise. Finiteness is checked
+    here because check_arrays only certifies single/multiple/total, and a NaN
+    would otherwise slip through ``deviation > tol`` silently. Returns the max
+    relative spectral L2 deviation for the provenance record."""
+    with np.load(ref["archive"], allow_pickle=False) as reference, \
+            np.load(row["archive"], allow_pickle=False) as candidate:
+        names = set(reference.files)
+        if not names <= set(candidate.files):
+            raise ValueError("reference archive schema difference")
+        # Candidate-only names are schema evolution (the reference worker
+        # predates ground_albedo/ground_direct_irradiance); byte mode never
+        # compared them against references either — they stay covered by the
+        # per-record signature check instead.
+        worst = 0.
+        for name in sorted(names):
+            expected, actual = reference[name], candidate[name]
+            if expected.dtype != actual.dtype or expected.shape != actual.shape:
+                raise ValueError(f"reference array schema difference: {name}")
+            if name in EXACT_ARRAY_NAMES:
+                if not np.array_equal(expected, actual):
+                    raise ValueError(f"reference exact-field difference: {name}")
+            elif name in SPECTRAL_ARRAY_NAMES:
+                if not (np.isfinite(expected).all() and np.isfinite(actual).all()):
+                    raise ValueError(f"reference non-finite array: {name}")
+                norm = float(np.linalg.norm(expected))
+                if norm == 0.:
+                    # Zero reference spectrum: any nonzero residue is a real
+                    # deviation and must not hide behind a zero denominator.
+                    if np.any(actual != 0.):
+                        raise ValueError(f"reference zero-spectrum deviation: {name}")
+                    continue
+                deviation = float(np.linalg.norm(actual - expected)) / norm
+                worst = max(worst, deviation)
+                if deviation > SPECTRAL_REL_L2_TOL:
+                    raise ValueError(f"reference spectral tolerance exceeded: {name} "
+                                     f"({deviation:.3e} > {SPECTRAL_REL_L2_TOL})")
+            elif name in SCALAR_ARRAY_NAMES:
+                if not (np.isfinite(expected) and np.isfinite(actual)):
+                    raise ValueError(f"reference non-finite array: {name}")
+                deviation = abs(float(actual) - float(expected))
+                if deviation > SUN_ELEVATION_ABS_TOL_DEG:
+                    raise ValueError(f"reference scalar tolerance exceeded: {name} "
+                                     f"({deviation:.3e} > {SUN_ELEVATION_ABS_TOL_DEG})")
+            else:
+                raise ValueError(f"unclassified reference array: {name}")
+    return worst
+
+
+def check_references(baseline, candidates, mode):
+    """Reference comparison shared by verify(): byte signatures on the same
+    machine, adjudicated numeric tiers across machines. Metadata (effective /
+    diagnostics) is configuration, not computed physics, and stays byte-exact
+    in both modes. Returns (missing reference ids, per-reference max spectral
+    relative L2 deviation; empty in byte mode)."""
+    missing, deviations = [], {}
+    for ref in baseline["references"]:
+        if sha(ref["archive"]) != ref["archive_sha256"]:
+            raise ValueError("reference archive changed since baseline audit")
+        matching = [r for r in candidates
+                    if request_key(r["request"]) == request_key(ref["request"])]
+        if not matching:
+            missing.append(ref["id"])
+            continue
+        for row in matching:
+            if mode == TOLERANCE_MODE:
+                worst = compare_reference_values(ref, row)
+                deviations[ref["id"]] = max(deviations.get(ref["id"], 0.), worst)
+            elif any(row["arrays"].get(k) != v for k, v in ref["arrays"].items()):
+                raise ValueError(f"reference byte difference: {ref['id']}")
+            if row["effective"] != ref["effective"] or row["diagnostics"] != ref["diagnostics"]:
+                raise ValueError("reference metadata difference")
+    return missing, deviations
+
+
 def verify(task):
     baseline = load(task / "baseline.json")
     current = identity()
     for key in ("production_sha256", "uv_lock_sha256", "results_sha256"):
         if current[key] != baseline["identity"][key]:
             raise ValueError(f"final production identity differs from baseline: {key}")
+    mode = reference_comparison_mode(baseline, current)
     runs = [load(path) for path in sorted(task.glob("*/run.json"))]
     candidates = [row for run in runs for row in run["records"]]
     replay_path = task / "reference-replay/replay.json"
@@ -452,19 +626,7 @@ def verify(task):
         for key in ("production_sha256", "uv_lock_sha256", "results_sha256"):
             if run["identity"][key] != baseline["identity"][key]:
                 raise ValueError("run from a different production tree")
-    missing = []
-    for ref in baseline["references"]:
-        if sha(ref["archive"]) != ref["archive_sha256"]:
-            raise ValueError("reference archive changed since baseline audit")
-        matching = [r for r in candidates if request_key(r["request"]) == request_key(ref["request"])]
-        if not matching:
-            missing.append(ref["id"])
-            continue
-        for row in matching:
-            if any(row["arrays"].get(k) != v for k, v in ref["arrays"].items()):
-                raise ValueError(f"reference byte difference: {ref['id']}")
-            if row["effective"] != ref["effective"] or row["diagnostics"] != ref["diagnostics"]:
-                raise ValueError("reference metadata difference")
+    missing, deviations = check_references(baseline, candidates, mode)
     costs = []
     memory_path = task / "memory-probe/memory.json"
     if memory_path.exists():
@@ -490,10 +652,29 @@ def verify(task):
         row["adoptable"] = row["cost_eligible"] and row["resources"]["memory_eligible"]
         costs.append(row)
     supported = not missing and any(r["adoptable"] for r in costs)
+    if "reference_platform_hardware" in baseline:
+        # Declared cross-machine reference platform: the producer machine's
+        # platform.platform() string is not part of the declaration.
+        reference_platform = dict(hardware=baseline["reference_platform_hardware"],
+                                  machine=None)
+    else:
+        reference_platform = dict(hardware=baseline["identity"]["hardware"],
+                                  machine=baseline["identity"]["machine"])
+    provenance = dict(
+        comparison_mode=mode,
+        reference_platform=reference_platform,
+        run_platform=dict(hardware=current["hardware"], machine=current["machine"]),
+    )
+    if mode == TOLERANCE_MODE:
+        provenance.update(spectral_rel_l2_tolerance=SPECTRAL_REL_L2_TOL,
+                          sun_elevation_abs_tol_deg=SUN_ELEVATION_ABS_TOL_DEG,
+                          max_relative_deviation=max(deviations.values(), default=0.),
+                          per_reference_max_relative_deviation=deviations)
     report = dict(status=("INCOMPLETE" if missing else
                           "COST_GATE_PASSED" if supported else "COST_GATE_FAILED"),
                   evidence_status="INCOMPLETE" if missing else "VERIFIED",
-                  missing_references=missing, projections=costs, target_supported=supported)
+                  missing_references=missing, projections=costs, target_supported=supported,
+                  comparison_mode=mode, provenance=provenance)
     dump(task / "cost-report.json", report)
     print(json.dumps(report, indent=2))
     return 2 if missing else 0 if supported else 3
@@ -539,8 +720,9 @@ def public_report(task):
     replay_rows = load(task / "reference-replay/replay.json")
     for row in replay_rows:
         row["archive"] = str(Path(row["archive"]).relative_to(task))
-    return dict(schema_version=1, identity=ident, decision=costs, runs=runs,
+    return dict(schema_version=2, identity=ident, decision=costs, runs=runs,
                 verifier_sha256=sha(Path(__file__)),
+                comparison_mode=costs["comparison_mode"], provenance=costs["provenance"],
                 references=baseline["references"], replay=replay_rows,
                 memory_probe={k: load(task / "memory-probe/memory.json")[0][k] for k in (
                     "request", "solve_s", "tracemalloc_peak_bytes", "instrumented")},
@@ -553,10 +735,35 @@ def public_report(task):
 
 def recheck_report(path):
     data = load(path)
-    if (data["schema_version"] != 1 or len(data["runs"]) != 6
+    if (data["schema_version"] not in (1, 2) or len(data["runs"]) != 6
             or len(data["references"]) != 8
             or sorted(r["workers"] for r in data["runs"]) != [4, 4, 6, 6, 8, 8]):
         raise ValueError("incomplete published calibration")
+    # Schema 2 reports carry the verify provenance; schema 1 (the originally
+    # published Mac ledger) predates it and stays byte-mode. The fixed
+    # run-shape checks keep encoding the published task ledger; reports of
+    # other shapes (e.g. single-machine secondary ledgers) are not
+    # recheck-report targets.
+    mode = BYTE_MODE
+    if data["schema_version"] == 2:
+        provenance = data.get("provenance")
+        if not isinstance(provenance, dict):
+            raise ValueError("published provenance missing")
+        mode = provenance.get("comparison_mode")
+        if mode not in (BYTE_MODE, TOLERANCE_MODE):
+            raise ValueError("published comparison mode invalid")
+        for key in ("reference_platform", "run_platform"):
+            if key not in provenance:
+                raise ValueError("published provenance incomplete")
+        if mode == TOLERANCE_MODE:
+            per_ref = provenance.get("per_reference_max_relative_deviation") or {}
+            tier = provenance.get("spectral_rel_l2_tolerance")
+            max_dev = provenance.get("max_relative_deviation")
+            if (tier is None or max_dev is None or not per_ref
+                    or len(per_ref) != len(data["references"])):
+                raise ValueError("published tolerance provenance incomplete")
+            if max_dev > tier or max_dev != max(per_ref.values()):
+                raise ValueError("published tolerance deviation inconsistent")
     for run, recorded in zip(data["runs"], data["decision"]["projections"]):
         recomputed = projection(run)
         if any(recorded.get(k) != v for k, v in recomputed.items()):
@@ -570,7 +777,9 @@ def recheck_report(path):
     rows = [r for run in data["runs"] for r in run["records"]] + data["replay"]
     for ref in data["references"]:
         matches = [r for r in rows if request_key(r["request"]) == request_key(ref["request"])]
-        if not matches or any(any(r["arrays"].get(k) != v for k, v in ref["arrays"].items())
+        if not matches or any((mode == BYTE_MODE
+                               and any(r["arrays"].get(k) != v
+                                       for k, v in ref["arrays"].items()))
                               or r["effective"] != ref["effective"]
                               or r["diagnostics"] != ref["diagnostics"] for r in matches):
             raise ValueError("published reference signature mismatch")
@@ -591,6 +800,10 @@ def main():
     parser.add_argument("--report-out", type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--reference-dir", type=Path)
+    parser.add_argument("--reference-platform-hardware",
+                        help="hardware identity string of the machine that produced the "
+                             "reference archives; defaults to this machine (canonical "
+                             "ledgers audit on the producer machine)")
     parser.add_argument("--workers", type=int, nargs="+", choices=(4, 6, 8), default=[4, 6, 8])
     parser.add_argument("--label", default="parallel")
     args = parser.parse_args()
@@ -607,7 +820,7 @@ def main():
             parser.error("audit-baseline requires --reference-dir")
         task.mkdir(parents=True, exist_ok=True)
         with budget(task, "audit-baseline"):
-            audit(task, args.reference_dir.resolve())
+            audit(task, args.reference_dir.resolve(), args.reference_platform_hardware)
     elif args.action == "calibrate":
         calibrate(task, args.workers, args.label)
     elif args.action == "replay":

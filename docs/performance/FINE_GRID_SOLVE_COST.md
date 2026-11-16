@@ -52,7 +52,9 @@ all 16 completions and the entire pool wall, including tail and startup.
 Neither cProfile nor tracemalloc is enabled in throughput runs.
 
 A separate sampler records the simultaneously resident process-tree RSS, system
-VM counters, swap usage and load every five seconds. RSS is a residency
+VM counters, swap usage and load every five seconds (macOS `sysctl vm.swapusage`
+/ `vm_stat`; Linux derives the same parsed fields from `/proc/meminfo` +
+`/proc/vmstat`). RSS is a residency
 measurement, **not live NumPy allocation**. Existing swap does not disqualify a
 run by itself: increases relative to the initial sample or new swapouts do.
 Load remains a separately reported uncertainty, not a silently corrected time.
@@ -232,6 +234,59 @@ Full `verify` needs raw data. Exit **0** means evidence and cost admission pass;
 **2** denotes missing reference coverage; **3** denotes verified evidence but
 failed cost admission; invalid/missing files or mismatches fail nonzero. The
 present experiment returns **3**, explicitly `target_supported=false`.
+
+## Cross-machine calibration (2026-11-16 home-wsl) — byte contract is machine-local
+
+A second ledger on AMD 9950X / Linux (home-wsl, `~/codes/sky-bench/task-fine-grid-home`)
+carried `audit-baseline` and the full `calibrate` (4/6/8 workers) on 2026-11-16,
+and after the tool's Linux port (hardware fingerprint, resource sampler,
+chore `fine-grid-cost-linux-port`) also `replay` (exit 0). Its `verify` stops at
+the reference byte gate (`ValueError: reference byte difference`): the contract
+compares array **bytes** (sha256) against the frozen Mac archives, while the
+Linux solves agree with them only to libm-level rounding — max relative
+radiance difference 3.3e-13 across all eight references, apparent sun elevation
+within 2.2e-16 degrees where the schema carries it. The byte contract is
+therefore machine-local by construction; packaging a cross-machine ledger into
+`report.json` needs an adjudication of that contract (tolerance-based
+comparison or per-machine reference freezing), not a portability fix. The
+per-tier throughput projections (`run.json`) are machine-readable in that task
+directory regardless; the web-demo sizing consumed those directly.
+
+The owner adjudicated the contract on the same day (dual-mode verify, chore
+`fine-grid-cost-linux-port`): the byte-for-byte reference comparison — the
+same-machine anti-tamper ruler, unchanged on Mac — applies when the current
+hardware can reproduce the **reference archives'** bytes. That producer
+platform is frozen at audit time as `reference_platform_hardware`
+(`audit-baseline --reference-platform-hardware`; the default is the auditing
+machine itself, the canonical invariant). A ledger re-audited away from the
+producer — the home-wsl case: home identity, Mac reference archives — must
+declare the producer explicitly, or its verify would wrongly believe the
+references are reproducible locally. Different hardware falls to the standing
+production numeric
+tier: S/M/total spectra and `ground_direct_irradiance` at relative L2
+<= 0.5% (the web-demo table-approximation closure gate; measured cross-machine
+deviation 3.3e-13 sits ten orders below it), grids and preset constants
+byte-exact, apparent sun elevation within 1e-9 degrees absolute (measured libm
+noise 2.2e-16°). `effective`/`diagnostics` metadata is configuration and stays
+byte-exact in both modes. Tolerance-mode `cost-report.json` / `report.json`
+carry dual-platform provenance (reference platform, run platform, comparison
+mode, measured max relative deviation) and never masquerade as byte equality;
+schema 2 is versioned for that. Ledger recheck accepts schema 2: byte mode
+rechecks signatures as before, tolerance mode rechecks the recorded provenance
+instead, while the fixed 6-run shape check continues to scope `recheck-report`
+to the original published Mac ledger (secondary single-machine ledgers are not
+recheck-report targets).
+
+With that contract in place, the home-wsl chain completed the same day:
+`verify` produced the tolerance-mode `report.json` (exit 3,
+`COST_GATE_FAILED`, `evidence_status=VERIFIED`, no missing references). All
+eight Mac references matched their home re-solves at a max relative spectral
+L2 deviation of 6.3e-14 — eleven orders below the 0.5% tier — so cross-machine
+physics is confirmed. The 9950X per-tier projections are 56.7 / 51.9 / 49.0 h
+for 4/6/8 workers; none supports the 8 h target, and those legacy runs'
+resource samples predate the Linux sampler port, so their memory gate degrades
+structurally (`memory_eligible=false`). Cost admission fails on both legs,
+consistent with the Mac-side finding.
 
 ## Owner handoff — evidence delivered, not demo re-entry
 
