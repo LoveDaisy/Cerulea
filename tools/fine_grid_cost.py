@@ -155,7 +155,7 @@ def _hardware_from_proc(cpuinfo, meminfo):
     return f"{cpu} / {mem_kb // (1024 * 1024)} GiB"
 
 
-def audit(task, reference):
+def audit(task, reference, reference_platform_hardware=None):
     task.mkdir(parents=True, exist_ok=True)
     first = load(reference / "m1-first-scene/report.json")
     ident = identity()
@@ -181,7 +181,13 @@ def audit(task, reference):
                             archive_sha256=expected_hash, arrays=archive_signature(path),
                             effective=first["effective"] if i == 0 else scene["effective"],
                             diagnostics=first["diagnostics"] if i == 0 else scene["diagnostics"]))
-    result = dict(identity=ident, references=records, worklist=worklist(), budget_s=BUDGET_S)
+    result = dict(identity=ident, references=records, worklist=worklist(), budget_s=BUDGET_S,
+                  # The reference side carries no platform record, so the
+                  # producer platform is frozen here. Canonical ledgers audit
+                  # on the producer machine (default); re-auditing against
+                  # foreign references must declare the producer explicitly.
+                  reference_platform_hardware=reference_platform_hardware
+                  or ident["hardware"])
     target = task / "baseline.json"
     if target.exists():
         raise ValueError("baseline already frozen; do not overwrite it")
@@ -510,10 +516,17 @@ def verify_record(row):
 
 
 def reference_comparison_mode(baseline, current):
-    """Byte comparison is the same-machine anti-tamper ruler; different
-    hardware identity falls to the adjudicated numeric tolerance contract."""
-    return (BYTE_MODE if current["hardware"] == baseline["identity"]["hardware"]
-            else TOLERANCE_MODE)
+    """Byte comparison is the same-machine anti-tamper ruler: it applies iff
+    the current hardware can reproduce the REFERENCE archives' bytes, so the
+    gate compares against the reference producer platform — not the machine
+    that happened to audit the baseline. Cross-machine ledgers (re-audited
+    away from the producer) freeze ``reference_platform_hardware`` at audit
+    time because the reference side itself carries no platform record;
+    canonical ledgers fall back to the baseline identity, whose invariant is
+    audit machine == reference producer."""
+    reference_hardware = baseline.get("reference_platform_hardware",
+                                      baseline["identity"]["hardware"])
+    return BYTE_MODE if current["hardware"] == reference_hardware else TOLERANCE_MODE
 
 
 def compare_reference_values(ref, row):
@@ -634,10 +647,17 @@ def verify(task):
         row["adoptable"] = row["cost_eligible"] and row["resources"]["memory_eligible"]
         costs.append(row)
     supported = not missing and any(r["adoptable"] for r in costs)
+    if "reference_platform_hardware" in baseline:
+        # Declared cross-machine reference platform: the producer machine's
+        # platform.platform() string is not part of the declaration.
+        reference_platform = dict(hardware=baseline["reference_platform_hardware"],
+                                  machine=None)
+    else:
+        reference_platform = dict(hardware=baseline["identity"]["hardware"],
+                                  machine=baseline["identity"]["machine"])
     provenance = dict(
         comparison_mode=mode,
-        reference_platform=dict(hardware=baseline["identity"]["hardware"],
-                                machine=baseline["identity"]["machine"]),
+        reference_platform=reference_platform,
         run_platform=dict(hardware=current["hardware"], machine=current["machine"]),
     )
     if mode == TOLERANCE_MODE:
@@ -775,6 +795,10 @@ def main():
     parser.add_argument("--report-out", type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--reference-dir", type=Path)
+    parser.add_argument("--reference-platform-hardware",
+                        help="hardware identity string of the machine that produced the "
+                             "reference archives; defaults to this machine (canonical "
+                             "ledgers audit on the producer machine)")
     parser.add_argument("--workers", type=int, nargs="+", choices=(4, 6, 8), default=[4, 6, 8])
     parser.add_argument("--label", default="parallel")
     args = parser.parse_args()
@@ -791,7 +815,7 @@ def main():
             parser.error("audit-baseline requires --reference-dir")
         task.mkdir(parents=True, exist_ok=True)
         with budget(task, "audit-baseline"):
-            audit(task, args.reference_dir.resolve())
+            audit(task, args.reference_dir.resolve(), args.reference_platform_hardware)
     elif args.action == "calibrate":
         calibrate(task, args.workers, args.label)
     elif args.action == "replay":

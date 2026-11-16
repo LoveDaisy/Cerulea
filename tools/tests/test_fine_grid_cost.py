@@ -236,11 +236,22 @@ def _reference_pair(tmp_path, drift=0., elevation_shift=0., mutate=None):
 
 
 def test_reference_mode_selection():
-    baseline = dict(identity=dict(hardware="Apple M2 Max\n34359738368"))
+    # Canonical ledger (no declaration): audit machine == reference producer,
+    # so the baseline identity is the reference platform.
+    canonical = dict(identity=dict(hardware="Apple M2 Max\n34359738368"))
     assert cost.reference_comparison_mode(
-        baseline, dict(hardware="Apple M2 Max\n34359738368")) == "byte"
+        canonical, dict(hardware="Apple M2 Max\n34359738368")) == "byte"
     assert cost.reference_comparison_mode(
-        baseline, dict(hardware="AMD Ryzen 9 9950X 16-Core Processor / 94 GiB")) == "tolerance"
+        canonical, dict(hardware="AMD Ryzen 9 9950X 16-Core Processor / 94 GiB")) == "tolerance"
+    # Cross-machine ledger re-audited away from the producer (home-wsl case:
+    # home identity, Mac reference archives): the frozen declaration decides,
+    # not the auditing machine.
+    declared = dict(identity=dict(hardware="AMD Ryzen 9 9950X 16-Core Processor / 94 GiB"),
+                    reference_platform_hardware="Apple M2 Max\n34359738368")
+    assert cost.reference_comparison_mode(
+        declared, dict(hardware="AMD Ryzen 9 9950X 16-Core Processor / 94 GiB")) == "tolerance"
+    assert cost.reference_comparison_mode(
+        declared, dict(hardware="Apple M2 Max\n34359738368")) == "byte"
 
 
 def test_cross_machine_tolerance_contract(tmp_path):

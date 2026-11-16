@@ -253,9 +253,16 @@ per-tier throughput projections (`run.json`) are machine-readable in that task
 directory regardless; the web-demo sizing consumed those directly.
 
 The owner adjudicated the contract on the same day (dual-mode verify, chore
-`fine-grid-cost-linux-port`): identical hardware identity keeps the
-byte-for-byte reference comparison — the same-machine anti-tamper ruler,
-unchanged on Mac. Different hardware falls to the standing production numeric
+`fine-grid-cost-linux-port`): the byte-for-byte reference comparison — the
+same-machine anti-tamper ruler, unchanged on Mac — applies when the current
+hardware can reproduce the **reference archives'** bytes. That producer
+platform is frozen at audit time as `reference_platform_hardware`
+(`audit-baseline --reference-platform-hardware`; the default is the auditing
+machine itself, the canonical invariant). A ledger re-audited away from the
+producer — the home-wsl case: home identity, Mac reference archives — must
+declare the producer explicitly, or its verify would wrongly believe the
+references are reproducible locally. Different hardware falls to the standing
+production numeric
 tier: S/M/total spectra and `ground_direct_irradiance` at relative L2
 <= 0.5% (the web-demo table-approximation closure gate; measured cross-machine
 deviation 3.3e-13 sits ten orders below it), grids and preset constants
