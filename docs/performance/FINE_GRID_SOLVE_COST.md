@@ -277,6 +277,17 @@ instead, while the fixed 6-run shape check continues to scope `recheck-report`
 to the original published Mac ledger (secondary single-machine ledgers are not
 recheck-report targets).
 
+With that contract in place, the home-wsl chain completed the same day:
+`verify` produced the tolerance-mode `report.json` (exit 3,
+`COST_GATE_FAILED`, `evidence_status=VERIFIED`, no missing references). All
+eight Mac references matched their home re-solves at a max relative spectral
+L2 deviation of 6.3e-14 — eleven orders below the 0.5% tier — so cross-machine
+physics is confirmed. The 9950X per-tier projections are 56.7 / 51.9 / 49.0 h
+for 4/6/8 workers; none supports the 8 h target, and those legacy runs'
+resource samples predate the Linux sampler port, so their memory gate degrades
+structurally (`memory_eligible=false`). Cost admission fails on both legs,
+consistent with the Mac-side finding.
+
 ## Owner handoff — evidence delivered, not demo re-entry
 
 The owner adjudicated the implementation dispute on 2026-11-16 (local task
