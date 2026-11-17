@@ -20,8 +20,13 @@ def geometry(atmo, zenith, azimuth):
     d = np.array([np.sin(z) * np.sin(a), np.sin(z) * np.cos(a), np.cos(z)])
     r0 = R_EARTH + atmo.elevation_km * 1000.
     p, b = max(r0 * np.sin(z), 1e-9), r0 * np.cos(z)
-    top = np.sqrt(max(atmo.r_bounds[-1] ** 2 - p ** 2, 0.))
-    ub = np.clip(np.sqrt(np.maximum(atmo.r_bounds ** 2 - p ** 2, 0.)), b, top)
+    # Independent distance-form sphere intersection. The rationalised root
+    # avoids both cancellation at a grazing observer and negative/duplicate
+    # below-observer segments; it does not use production's u-boundary mask.
+    delta = (atmo.r_bounds-r0)*(atmo.r_bounds+r0)
+    denominator = np.sqrt(np.maximum(b*b+delta, 0.))+b
+    distance = np.divide(delta, denominator, out=np.zeros_like(delta), where=delta > 0.)
+    ub = b+distance
     return d, r0, p, b, ub
 
 

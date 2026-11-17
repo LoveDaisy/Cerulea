@@ -63,7 +63,7 @@ def test_observer_and_spherical_chord(constant_light, zenith, elevation):
     assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
 
 
-@pytest.mark.parametrize("zenith", [0., 60., 90.])
+@pytest.mark.parametrize("zenith", [0., 60., 89.999999, 89.9999993, 90.])
 def test_actual_tau_at_every_source_node(monkeypatch, zenith):
     atmo = homogeneous(.1, 4, elevation=2.4, duplicate=True)
     positions = []

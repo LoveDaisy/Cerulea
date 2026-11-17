@@ -287,5 +287,9 @@ def sky_radiance(atmo, sun_zenith_deg: float, view_zenith_deg, view_azimuth_deg,
         top = np.sqrt(np.maximum(atmo.r_bounds[-1]**2-p**2, 0.))
         ub = np.clip(np.sqrt(np.maximum(atmo.r_bounds[:, None]**2-p[None, :]**2, 0.)),
                      d0[None, :], top[None, :])
+        # At grazing incidence r0**2-p**2 loses the small d0**2. Every
+        # boundary at/below an outward-looking observer is exactly the
+        # observer, not a rounded square root centimetres in front of it.
+        ub[atmo.r_bounds <= r0] = d0
         out[sl] = _integrate_block(atmo, source, d, d0, ub, r0, order, optics)
     return out*spectra.solar_irradiance(atmo.wl)/(4.*np.pi)

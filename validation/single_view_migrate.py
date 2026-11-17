@@ -53,6 +53,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--proof-dir', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--original-dir', type=Path,
+                   help='Explicit original regression archive; defaults to current tests/data')
     args = p.parse_args()
     identity = json.loads((args.proof_dir/'identity.json').read_text())
     for name in ['skycolor/rt/single.py', 'skycolor/solar_source.py', 'skycolor/rt/solver.py']:
@@ -66,9 +68,10 @@ def main():
         if report['status'] != 'passed':
             raise ValueError(f'independent reference not passed: {case.name}')
     args.out.mkdir(parents=True, exist_ok=False)
+    original = args.original_dir or ROOT/'tests/data'
     old_golden = {f.stem.removeprefix('golden_'): load_npz(f)
-                  for f in (ROOT/'tests/data').glob('golden_*.npz')}
-    old_mie = load_npz(ROOT/'tests/data/mie_anchor.npz')
+                  for f in original.glob('golden_*.npz')}
+    old_mie = load_npz(original/'mie_anchor.npz')
     # Check local-platform actuals against the frozen independent spectra,
     # not against the old regression output or the repaired kernel alone.
     actuals, proofs = {}, {}

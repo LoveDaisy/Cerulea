@@ -82,7 +82,11 @@ def cases():
                Case('high-sun0', 'clear', 0., .05, altitude=2.4),
                Case('high-sun-6', 'clear', -6., .05, altitude=2.4),
                Case('observer-only', 'clear', 0., .05, altitude=2.4, truncate=False),
-               Case('horizontal', 'clear', .125, .3, horizontal=True)]
+               Case('horizontal', 'clear', .125, .3, horizontal=True),
+               Case('grazing-sea', 'clear', 30., .3, 300.,
+                    views=((89.9999993, 0.), (89.9999993, 90.), (89.9999993, 180.))),
+               Case('grazing-high', 'clear', 30., .3, 300., altitude=2.4,
+                    views=((89.9999993, 0.), (89.9999993, 90.), (89.9999993, 180.)))]
     result += [Case(f'original-{h:g}', 'clear', h, .3, 0., coarse=True)
                for h in [0., .0625, .125, .1875, .25]]
     wl7 = (400., 450., 500., 550., 600., 650., 700.)
