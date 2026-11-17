@@ -25,6 +25,12 @@ case "$1" in
     "$UV" run python -m tools.web_demo.generate --states output/node-states.json --out output/parameter-nodes --workers 8 --cap-dense --compact
     "$UV" run python -m tools.web_demo.references --states output/reference-states.json --out output/parameter-references --workers 6 --pilot
     ;;
+  nodes)
+    "$UV" run python -m tools.web_demo.generate --out output/nodes --workers 8 --cap-dense --compact
+    ;;
+  references)
+    "$UV" run python -m tools.web_demo.references --out output/references --workers 8
+    ;;
   full)
     "$UV" run python -m tools.web_demo.generate --out output/nodes --workers 8 "${@:2}"
     "$UV" run python -m tools.web_demo.references --out output/references --workers 8

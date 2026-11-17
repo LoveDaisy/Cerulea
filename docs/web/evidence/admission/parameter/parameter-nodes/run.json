@@ -1,0 +1,65 @@
+{
+  "source": {
+    "commit": "f8b54408e86c21a43b9f1e5937e307d620c81d8d",
+    "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+    "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+    "tools_sha256": "b032992ec6b41548f48c9c11793c9419bf9fa9a9e92137cd5cf6d53925cc0cdb",
+    "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+    "import_relative": "skycolor/__init__.py",
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "states": [
+    [
+      0.1,
+      300,
+      -6
+    ],
+    [
+      0.15,
+      300,
+      -6
+    ],
+    [
+      0.225,
+      300,
+      -6
+    ],
+    [
+      0.3,
+      300,
+      -6
+    ],
+    [
+      0.3,
+      300,
+      -5.5
+    ],
+    [
+      0,
+      300,
+      -6
+    ],
+    [
+      0.00625,
+      0,
+      -6
+    ],
+    [
+      0.15,
+      300,
+      45
+    ],
+    [
+      0.00625,
+      0,
+      90
+    ]
+  ],
+  "dense": false,
+  "cap_dense": true,
+  "compact": true,
+  "spectra": false,
+  "format": "cerulea-xyz-log8-v1"
+}

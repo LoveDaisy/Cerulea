@@ -1,0 +1,162 @@
+# Web viewer validation
+
+**Implementation checkpoint: admission complete; final asset, GPU-camera and
+regression acceptance still pending.** This file will be updated from actual
+final results, not extrapolated from the admission data. Author visual acceptance,
+a real unlocked phone and first public-hosting measurement remain separate owner
+items. Production `skycolor/` and `validation/results.json` have not been changed.
+
+## New-core admission (2026-11-18)
+
+All input states are `[AOD550, ozone DU, pre-refraction sun elevation degrees]`.
+Historical #36 assets remain read-only and are not deployment dependencies.
+
+| Stage | Source commit | Population / work | Actual wall |
+|---|---|---|---|
+| Initial | `91b9a18c4fa7915ae77d9e50a80373c353fc1b62` | 12 independent sparse 81/41 spectral pairs; two full base grids; two world-dense candidates | 214.90 s slowest sparse pair; 243.36 s base batch; 324.04 s world-dense batch |
+| Cap | `cc013509b53bd9c77b86c4ea4b2bf8924595f247` | 8 full cap-dense nodes, 8 workers | 1402.92 s |
+| Compact/parameter | `f8b54408e86c21a43b9f1e5937e307d620c81d8d` | 9 compact nodes, 8 workers; six independent sparse 81/41 pairs, 6 workers | 638.80 s nodes; 86.12 s slowest reference pair |
+
+Across the three stages there are **23 distinct parameter states**, below the
+24-state admission limit. Each stage used a fresh private home-wsl archive,
+single-thread BLAS and a real `timeout 1800s` outer deadline. Actual import roots
+were checked in `common.identity`; source/lock/tool content identities are in each
+`source.json`/`report.json`. The physics content is that of the `cce3296` fix,
+not an old asset relabelled with a new commit.
+
+### What was retained and what was rejected
+
+- Forty-one wavelengths: twelve independent sparse comparisons gave XYZ relative
+  max **0.24953%**, display max **0.73077/255** at shared 0 EV and **0.87301/255**
+  at +4 EV. This finite test supports a display approximation, not certification.
+- World-height densification was rejected: 300 DU high-AOD twilight's original
+  pure-spatial +4 EV max only moved 14.231→14.202/255, while two-scene download
+  increased 11207→14293 bytes.
+- Cap radial densification (5–12° at 0.25°) was retained. Under the initial
+  reconstruction, the same 300 DU high-AOD spatial maxima moved from
+  9.42759→1.04522/255 (0 EV), 14.23105→1.62302/255 (+4 EV).
+- Compact world azimuths retain 0..176° every 8° plus 180°, with unchanged height
+  rows. Exact solved-node deletion changed the high-AOD spatial 0 EV max to
+  1.01866/255. It does not remove the sun-facing or twilight domain.
+- Mirror-ray reuse is the same clear-atmosphere reflection premise already used
+  by the half-world atlas. Raw eight-scene mirror XYZ differences were at most
+  **1.53e-13** relative. Difficult-scene evaluated rays fell 4424→1710, without
+  reducing any production integration settings. Zenith azimuth is canonicalized.
+- A cell-min cap visibility gate was found to be structurally discontinuous.
+  The final `xyz-cap-coverage-v1` reconstruction uses bilinearly interpolated
+  corner confidence, normalized valid radiance and a continuous coverage blend.
+  Adjacent cells share the same edge values; the zero-coverage limit is world
+  radiance. A targeted contract test distinguishes it from the old jump. Final
+  figures and replay below use this reconstruction, not the old min-gate values.
+
+With the final coverage reconstruction, compact pure-spatial 300 DU high-AOD
+peaks are **1.01866/255** at 0 EV and **1.59027/255** at +4 EV. AOD=0 twilight
+still has **5.51139/255** and **6.65988/255** peaks on the sparse diagnostic set;
+this residual is retained for final dense inspection and author judgement.
+
+### Parameter error is not an angular-error proxy
+
+Independent coarse direct rays at the support parameters isolate interpolation
+before applying the angular atlas. Values below are separate comparisons and
+must **not** be added as an error budget.
+
+| Holdout | Pure parameter XYZ max | Pure parameter display max, 0 / +4 EV | Combined candidate vs direct 81 XYZ max | Combined display max, 0 / +4 EV |
+|---|---:|---:|---:|---:|
+| AOD .2625, 300 DU, sun −6° | 0.84628% | 1.48817 / 2.64202 | 0.97636% | 1.66698 / 3.16917 |
+| AOD .3, 300 DU, sun −5.75° | 0.76744% | 0.74587 / 0.56791 | 1.06198% | 1.37824 / 2.62442 |
+
+Full per-layer XYZ absolute/relative, P95, channel peak and peak-direction results
+are in [`final-coverage.json`](evidence/admission/final-coverage.json). Original
+min-gate comparisons are kept as labelled historical intermediate evidence;
+current code does not silently reproduce them as the new method.
+
+### Raw replay and images
+
+From the repository root, without a solver or old worktree:
+
+```sh
+uv run python -m tools.web_demo.compare docs/web/evidence/admission/initial \
+  --cap-folder docs/web/evidence/admission/cap/cap --out output/probe-comparison.json
+uv run python -m tools.web_demo.probe_replay \
+  --cap docs/web/evidence/admission/cap/cap \
+  --pilot docs/web/evidence/admission/initial/pilot-reference \
+  --parameter docs/web/evidence/admission/parameter --out output/admission.json
+uv run python -m tools.web_demo.probe_images \
+  --cap docs/web/evidence/admission/cap/cap \
+  --references docs/web/evidence/admission/initial/pilot-reference --out output/admission-images
+```
+
+The [admission images](evidence/admission/images/) are explicitly **nonuniform
+angle-table heatmaps, not perspective cameras**. Candidate/reference use one
+reference-derived exposure at 0/+4 EV; error is a fixed neutral magnitude ramp
+(white=0, black≥16 display levels). Full raw spectra, XYZ, rays and node fields are
+retained under `evidence/admission/`. Final dense camera images must still follow.
+
+## Formal generation authorization within the reviewed plan
+
+Selected population: **39 sun × 9 AOD × 2 DU = 702 new nodes**, `--cap-dense
+--compact`, eight workers and single-thread BLAS. No old research assets are used.
+The stratified node projection is **7.8591 h**, with explicit assumptions in the
+machine-readable forecast. It uses the larger measured AOD neighbour for missing
+low-sun costs, all 234 h≤0 states at their −6° cost, and an assumed 250 s for each
+of the 468 positive-sun states. Positive-sun probes actually measured 101/147 s;
+scaled old 0°/.5° probes suggest ~158/164 s. This is a planning model, **not a
+measured bound** or a promise of the old 101-minute runtime.
+
+Node job: one private archive, real **10-hour deadline** including margin over the
+≤8 h normal work target. Direct-reference job: **16 independent states**, eight
+workers, separate **3-hour deadline**. The two large jobs run sequentially on the
+same exclusive private source tree; no additional local numerical batch is run.
+Source/representation changes cannot be silently resumed. If deadlines fail,
+retain completed entity evidence and reassess; do not announce partial population
+as complete. Actual duration, bytes and any missed work target will replace the
+pending sections below.
+
+## Pending final acceptance
+
+- Full node population, hashes, total runtime download and direct references.
+- Real GPU XYZ and **RGBA8 display-pixel** capture, dense camera/peak images at
+  shared 0/+4 EV, final runtime-source hashes and zero-solve replay.
+- Actual final-data hardware-browser sweeps, failure recovery, resource limits,
+  first/route/full-download evidence and 120-frame timing arrays.
+- Final explicit tool/fast/full regressions, clean temporary-tree/subpath preview.
+
+Temporary constant-field tests already exercised two opposite 242-state sweeps,
+404/corrupt/inflate errors retaining the previous scene identity, cancellation of
+superseded requests, context loss/restoration, no-WebGL, three reloads and cache
+release. They are **not** final physical/visual/performance evidence. Visible
+Chromium confirmed Apple M2 Max Metal; headless SwiftShader is kept separate.
+
+## Mobile / human handoff (not silently passed)
+
+Discoverable device: paired iPhone SE (3rd generation), iOS 27.2. The read-only
+lock probe returned `passcodeRequired=true`. No private identifier or serial is
+needed here. No unlocking, enabling phone settings or new LAN/public server
+binding was performed. Narrow desktop screenshots are explicitly not phone data.
+
+Owner prerequisites:
+
+1. Unlock the paired phone. If using desktop inspection, enable Safari's Web
+   Inspector on the phone and use the paired Mac's Safari Develop device menu.
+2. Authorize a specific private LAN static-serving interface or an existing
+   approved HTTPS host; the current service is loopback-only and cannot be
+   accessed from the phone. Do not infer network authorization from pairing.
+3. Copy the complete `web/demo/` directory, not a single HTML file. Open it over
+   HTTP(S), record model/OS/browser/network/cold-cache conditions.
+
+Manual acceptance checklist (record results rather than pre-ticking):
+
+- WebGL2 and native deflate decode succeed; initial scene really appears.
+- Both DU choices, sun −6°/0°/2°/90°, AOD 0/.00625/.3, forward/backward rapid
+  changes; rendered label remains truthful during load/error and after retry.
+- Touch drag, zoom slider, rotation/resize, EV −4/+4, fixed vs automatic exposure.
+- Background/return, reload, representative cold and warm path; no persistent
+  spinner, unbounded resource counts or context-recovery error.
+- Inspect `window.demo.stats` via the paired Safari console (32 CPU entries,
+  24 sky textures, 4 inflight loads); record actual frame/readback intervals on
+  this device, never substitute desktop numbers. Export the console record and
+  an actual phone screenshot; note thermal state and any instrumentation.
+
+Untested until these prerequisites are met: phone WebGL2/decompression, real
+physical touch, mobile loading/thermal/performance and target-host transport.
+Author aesthetic acceptance and first external deployment are also owner items.

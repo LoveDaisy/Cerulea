@@ -13,7 +13,7 @@ const context=await browser.newContext({viewport:{width:1360,height:900},deviceS
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const url=args.url??'http://127.0.0.1:8788/web/demo/';
 const ready=async(p=page)=>{await p.waitForFunction(()=>window.demo?.active||document.querySelector('#retry:not([hidden])'),{timeout:60000});if(!await p.evaluate(()=>!!window.demo?.active))throw Error(await p.locator('#status').innerText());};
-const network=async()=>page.evaluate(()=>performance.getEntriesByType('resource').map(r=>({name:r.name,encoded:r.encodedBodySize,decoded:r.decodedBodySize,transfer:r.transferSize,duration:r.duration})));
+const network=async()=>page.evaluate(()=>[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')].map(r=>({name:r.name,encoded:r.encodedBodySize,decoded:r.decodedBodySize,transfer:r.transferSize,duration:r.duration})));
 const set=async(state)=>{const ok=await page.evaluate(s=>window.demo.setState(s),state);if(!ok)throw Error('Unexpected stale sequential request');};
 try{
   await page.goto(url);await ready();
@@ -28,7 +28,10 @@ try{
   const full=await page.evaluate(async()=>{
     performance.clearResourceTimings();const rows=[];
     for(const scene of window.demo.manifest.scenes){const r=await fetch(scene.file,{cache:'no-store'});if(!r.ok)throw Error('Full asset request failed');const b=await r.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==scene.sha256||b.byteLength!==scene.bytes)throw Error('Full population hash differs');rows.push({file:scene.file,bytes:b.byteLength,sha256:hash});}
-    return {rows,network:performance.getEntriesByType('resource').map(r=>({name:r.name,encoded:r.encodedBodySize,transfer:r.transferSize,decoded:r.decodedBodySize,duration:r.duration}))};
+    const invResponse=await fetch('inventory.json',{cache:'no-store'});if(!invResponse.ok)throw Error('No deployment inventory');
+    const invBytes=await invResponse.arrayBuffer(),inventory=JSON.parse(new TextDecoder().decode(invBytes));const dependencies=[];
+    for(const file of inventory.files.filter(r=>!r.file.startsWith('assets/'))){const response=await fetch(file.file,{cache:'no-store'});if(!response.ok)throw Error('Missing deployment dependency');const body=await response.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',body))].map(x=>x.toString(16).padStart(2,'0')).join('');if(body.byteLength!==file.bytes||hash!==file.sha256)throw Error('Deployment inventory differs');dependencies.push({...file,actualBytes:body.byteLength});}
+    return {rows,dependencies,inventoryBytes:invBytes.byteLength,network:performance.getEntriesByType('resource').map(r=>({name:r.name,encoded:r.encodedBodySize,transfer:r.transferSize,decoded:r.decodedBodySize,duration:r.duration}))};
   });await save('full-downloads',full);
   const sweeps=[];
   for(let round=0;round<2;round++)for(let i=0;i<242;i++){
@@ -60,12 +63,12 @@ try{
   await save('latest',latest);
   const failures=[];
   for(const type of ['missing','corrupt','inflate']){
-    await page.evaluate(()=>window.demo.clearCache());
+    await page.evaluate(()=>window.demo.clearCache());await set([.05,300,3]);
     if(type==='inflate')await page.evaluate(()=>{window.__inflate=window.DecompressionStream;window.DecompressionStream=class{constructor(){throw Error('injected inflate failure');}};});
     else await page.route('**/assets/*.bin',route=>type==='missing'?route.fulfill({status:404,body:'missing'}):route.fulfill({status:200,body:Buffer.alloc(40,255)}));
-    const outcome=await page.evaluate(async()=>{try{await window.demo.setState([.3,300,-6]);return 'unexpected success';}catch(e){return {message:e.message,active:window.demo.active,status:document.querySelector('#status').textContent,stats:window.demo.stats};}});
+    const outcome=await page.evaluate(async()=>{try{await window.demo.setState([.3,0,-6]);return 'unexpected success';}catch(e){return {message:e.message,active:window.demo.active,status:document.querySelector('#status').textContent,stats:window.demo.stats};}});
     if(type==='inflate')await page.evaluate(()=>{window.DecompressionStream=window.__inflate;});
-    else await page.unroute('**/assets/*.bin');if(typeof outcome==='string')throw Error('Failure not detected');failures.push({type,...outcome});await set([.3,300,-6]);
+    else await page.unroute('**/assets/*.bin');if(typeof outcome==='string'||JSON.stringify(outcome.active?.state)!==JSON.stringify([.05,300,3]))throw Error('Failure/stale-frame identity contract not met');failures.push({type,...outcome});await set([.3,0,-6]);
   }
   await save('failures',failures);
   // Context loss has a real WebGL lifecycle; wait for restore rather than simulating a callback.

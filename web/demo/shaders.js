@@ -16,8 +16,10 @@ vec2 bracket(int row,int n,float x){int lo=0,hi=n-1;for(int k=0;k<8;k++){int m=(
 vec4 bilinear(sampler2D tex,vec2 a,vec2 b,int offset){ivec2 ij=ivec2(int(b.x),int(a.x)+offset);return mix(mix(texelFetch(tex,ij,0),texelFetch(tex,ij+ivec2(1,0),0),b.y),mix(texelFetch(tex,ij+ivec2(0,1),0),texelFetch(tex,ij+ivec2(1,1),0),b.y),a.y);}
 vec3 sampleSky(sampler2D tex,vec3 d,float endpoint){float az=abs(degrees(atan(d.y,d.x)));vec3 w=bilinear(tex,bracket(0,counts.x,d.z),bracket(1,counts.y,az),0).rgb;
 float h=transportCap&&heights.x>=12.?targetHeight:endpoint;float r=radians(h);vec3 s=vec3(cos(r),0,sin(r)),e=vec3(-sin(r),0,cos(r));float psi=degrees(atan(length(vec2(dot(d,e),d.y)),dot(d,s)));if(psi>12.)return w;
-float chi=mod(degrees(atan(d.y,dot(d,e)))+360.,360.);vec2 a=bracket(2,counts.z,psi),b=bracket(3,counts.w,chi);ivec2 ij=ivec2(int(b.x),int(a.x)+counts.x);float visible=1.;for(int i=0;i<2;i++)for(int j=0;j<2;j++)visible=min(visible,texelFetch(tex,ij+ivec2(i,j),0).a);if(visible<=0.)return w;
-float blend=smoothstep(0.,1.,(12.-psi)/4.)*smoothstep(0.,sin(radians(.05)),visible);return mix(w,bilinear(tex,a,b,counts.x).rgb,blend);}
+float chi=mod(degrees(atan(d.y,dot(d,e)))+360.,360.);vec2 a=bracket(2,counts.z,psi),b=bracket(3,counts.w,chi);ivec2 ij=ivec2(int(b.x),int(a.x)+counts.x);
+// Interpolated corner confidence gives identical edge values in adjacent cells.
+float coverage=0.;vec3 weighted=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec4 v=texelFetch(tex,ij+ivec2(j,i),0);float weight=(i==0?1.-a.y:a.y)*(j==0?1.-b.y:b.y)*smoothstep(0.,sin(radians(.05)),v.a);coverage+=weight;weighted+=weight*v.rgb;}
+float blend=smoothstep(0.,1.,(12.-psi)/4.)*smoothstep(0.,1.,coverage);return mix(w,weighted/max(coverage,1e-30),blend);}
 vec3 heightMix(sampler2D a,sampler2D b,vec3 d){vec3 x=sampleSky(a,d,heights.x),y=sampleSky(b,d,heights.y);return heightMode==1?exp(mix(log(max(x,vec3(1e-30))),log(max(y,vec3(1e-30))),heightWeight)):mix(x,y,heightWeight);}
 float harmonic(float d0,float d1,float h0,float h1){if(d0*d1<=0.)return 0.;float w1=2.*h1+h0,w2=h1+2.*h0;return (w1+w2)/(w1/d0+w2/d1);}
 vec3 harmonic3(vec3 a,vec3 b,float h0,float h1){return vec3(harmonic(a.x,b.x,h0,h1),harmonic(a.y,b.y,h0,h1),harmonic(a.z,b.z,h0,h1));}

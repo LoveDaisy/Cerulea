@@ -13,6 +13,8 @@ import skycolor
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = 'cce32968f89c24d85aec0775bb6a07bf96091fd0'
 FORMAT = 'cerulea-xyz-log8-v1'
+DISPLAY = 'core-aces-srgb-v1'
+RECONSTRUCTION = 'xyz-cap-coverage-v1'
 
 
 def digest(data: bytes) -> str:
@@ -35,6 +37,8 @@ def identity() -> dict:
     # Archives have no .git; the job launcher supplies the archive commit explicitly.
     commit = os.environ.get('WEB_DEMO_ARCHIVE_COMMIT')
     if commit is None:
+        if not (ROOT/'.git').exists():
+            raise ValueError('Archive source requires WEB_DEMO_ARCHIVE_COMMIT; do not inherit a parent repository')
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit):
         raise ValueError('A full source commit is required')

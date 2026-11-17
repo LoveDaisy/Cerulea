@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), canvas=$('sky');
 const FORMAT='cerulea-xyz-log8-v1', CPU_LIMIT=32, GPU_LIMIT=24, FETCH_LIMIT=4;
 performance.setResourceTimingBufferSize(5000);
 let gl,program,axisTexture,manifest,active,requested,epoch=0,serial=0,pumping=false,lost=false,disposed=false,raf=0;
-const cpu=new Map(),gpu=new Map(),waiters=new Map(),listeners=new AbortController();
+const cpu=new Map(),gpu=new Map(),waiters=new Map(),flightControllers=new Set(),listeners=new AbortController();
 const stats={loadedBytes:0,cpuBytes:0,deletedTextures:0,createdTextures:0,inflight:0,maxInflight:0,commits:0,stale:0};
 let sampleSize=0, fixedExposure=1;
 const loc=n=>gl.getUniformLocation(program,n);
@@ -21,11 +21,11 @@ function resolve(state){
   if(scenes.some(s=>!s))throw Error('清单缺少场景');
   return {state:[...state],scenes,heights:[hs[ih],hs[ih+1]],weight:(h-hs[ih])/(hs[ih+1]-hs[ih]),nodes,interval:ia-start};
 }
-function texture(data,w,h,unit=0){
+function texture(data,w,h,unit=0,byteOutput=false){
   const t=gl.createTexture();if(!t)throw Error('纹理分配失败');
   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
   for(const [p,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,p,v);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,w,h,0,gl.RGBA,gl.FLOAT,data);return t;
+  gl.texImage2D(gl.TEXTURE_2D,0,byteOutput?gl.RGBA8:gl.RGBA32F,w,h,0,gl.RGBA,byteOutput?gl.UNSIGNED_BYTE:gl.FLOAT,data);return t;
 }
 function deleteTexture(t){gl.deleteTexture(t);stats.deletedTextures++;}
 function initGL(){
@@ -44,7 +44,7 @@ function initGL(){
   gl.uniform4i(loc('counts'),...arrays.map(a=>a.length));
 }
 function validateManifest(m){
-  if(m.format!==FORMAT||m.display!=='core-aces-srgb-v1')throw Error('数据／显示版本不匹配');
+  if(m.format!==FORMAT||m.display!=='core-aces-srgb-v1'||m.reconstruction!=='xyz-cap-coverage-v1')throw Error('数据／显示版本不匹配');
   const axes=[m.mu,m.azimuth,m.psi,m.chi,m.heights,m.aods];
   const endpoints=[[0,1],[0,180],[0,12],[0,360],[-6,90],[0,.3]];
   axes.forEach((a,i)=>{if(!Array.isArray(a)||a.length<2||a.length>256||a[0]!==endpoints[i][0]||a.at(-1)!==endpoints[i][1]||a.some((x,j)=>!Number.isFinite(x)||(j&&x<=a[j-1])))throw Error('清单网格无效');});
@@ -60,8 +60,9 @@ function trimCPU(){while(cpu.size>CPU_LIMIT){const [key,v]=cpu.entries().next().
 async function load(scene){
   if(cpu.has(scene.file))return touch(cpu,scene.file);
   stats.inflight++;stats.maxInflight=Math.max(stats.maxInflight,stats.inflight);
+  const controller=new AbortController();flightControllers.add(controller);const timeout=setTimeout(()=>controller.abort(),15000);
   try{
-    const r=await fetch(scene.file,{cache:'no-store'});if(!r.ok)throw Error(`天空资产 HTTP ${r.status}`);
+    const r=await fetch(scene.file,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error(`天空资产 HTTP ${r.status}`);
     const bytes=await r.arrayBuffer();stats.loadedBytes+=bytes.byteLength;
     if(bytes.byteLength!==scene.bytes||await sha256(bytes)!==scene.sha256)throw Error('天空资产校验失败，请重新部署完整数据');
     const header=new Float32Array(bytes.slice(0,24));if(![...header].every(Number.isFinite)||[...header.slice(3)].some(x=>x<=0))throw Error('编码头无效');
@@ -77,7 +78,7 @@ async function load(scene){
     }
     if(!data.every(Number.isFinite))throw Error('解码出现非有限值');
     const value={scene,data,width,height};if(!disposed){cpu.set(scene.file,value);stats.cpuBytes+=data.byteLength;trimCPU();}return value;
-  }finally{stats.inflight--;}
+  }finally{clearTimeout(timeout);flightControllers.delete(controller);stats.inflight--;}
 }
 function upload(v){if(gpu.has(v.scene.file))return touch(gpu,v.scene.file);const tex=texture(v.data,v.width,v.height);stats.createdTextures++;const obj={scene:v.scene,tex};gpu.set(v.scene.file,obj);return obj;}
 function trimGPU(){const keep=new Set(active?.scenes.map(s=>s.file));for(const [key,v] of gpu){if(gpu.size<=GPU_LIMIT)break;if(!keep.has(key)){deleteTexture(v.tex);gpu.delete(key);}}}
@@ -129,6 +130,7 @@ function setState(state){
   if(!manifest||disposed)return Promise.reject(Error('取景器尚未就绪'));
   try{resolve(state);}catch(e){return Promise.reject(e);}
   for(const [id,w] of waiters){w.resolve(false);waiters.delete(id);}
+  for(const controller of flightControllers)controller.abort();
   const id=++serial;requested={id,state:[...state]};
   $('status').textContent=`正在加载：${stateText(state)}。${active?'当前仍显示左上所列场景。':'尚未呈现。'}`;$('retry').hidden=true;
   const promise=new Promise((resolve,reject)=>waiters.set(id,{resolve,reject}));void pump();return promise;
@@ -136,22 +138,23 @@ function setState(state){
 function update(){return setState([Number($('aod').value),Number($('ozone').value),Number($('height').value)]);}
 function sample(directions,displayOutput=false,overrideExposure=null){
   if(!active||lost)throw Error('无可采样场景');
-  if(!gl.getExtension('EXT_color_buffer_float'))throw Error('审计需要 EXT_color_buffer_float');
+  if(!displayOutput&&!gl.getExtension('EXT_color_buffer_float'))throw Error('XYZ 审计需要 EXT_color_buffer_float');
   const n=directions.length;if(!n||n>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('采样数量无效');
   const pts=new Float32Array(n*4);directions.forEach((v,i)=>pts.set(v,i*4));let dt,target,fb;
-  try{dt=texture(pts,n,1,9);target=texture(null,n,1,10);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target,0);
+  try{dt=texture(pts,n,1,9);target=texture(null,n,1,10,displayOutput);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target,0);
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('审计帧缓冲不可用');
     gl.uniform1i(loc('probeDirections'),9);gl.uniform1i(loc('probing'),1);gl.uniform1i(loc('floatOutput'),displayOutput?0:1);sampleSize=n;draw();
     if(overrideExposure!==null){gl.uniform1f(loc('exposure'),overrideExposure);gl.drawArrays(gl.TRIANGLES,0,3);}
-    const pixels=new Float32Array(n*4);gl.readPixels(0,0,n,1,gl.RGBA,gl.FLOAT,pixels);
+    const pixels=displayOutput?new Uint8Array(n*4):new Float32Array(n*4);gl.readPixels(0,0,n,1,gl.RGBA,displayOutput?gl.UNSIGNED_BYTE:gl.FLOAT,pixels);
     if(gl.getError()!==gl.NO_ERROR)throw Error('GPU 回读失败');
-    return Array.from({length:n},(_,i)=>Array.from(pixels.slice(i*4,i*4+3)));
+    return Array.from({length:n},(_,i)=>Array.from(pixels.slice(i*4,i*4+3),v=>displayOutput?v/255:v));
   }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.uniform1i(loc('probing'),0);gl.uniform1i(loc('floatOutput'),0);if(dt)gl.deleteTexture(dt);if(target)gl.deleteTexture(target);if(fb)gl.deleteFramebuffer(fb);sampleSize=0;draw();}
 }
-function dispose(){disposed=true;epoch++;serial++;requested=null;for(const w of waiters.values())w.resolve(false);waiters.clear();cancelAnimationFrame(raf);listeners.abort();if(gl&&!lost){for(const v of gpu.values())deleteTexture(v.tex);gl.deleteTexture(axisTexture);gl.deleteProgram(program);}gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;}
+function dispose(){disposed=true;epoch++;serial++;requested=null;for(const c of flightControllers)c.abort();for(const w of waiters.values())w.resolve(false);waiters.clear();cancelAnimationFrame(raf);listeners.abort();if(gl&&!lost){for(const v of gpu.values())deleteTexture(v.tex);gl.deleteTexture(axisTexture);gl.deleteProgram(program);}gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;}
 on(window,'resize',resize);on(document,'visibilitychange',()=>{if(!document.hidden)schedule();});
 on(window,'pagehide',e=>{if(!e.persisted)dispose();});
-on(canvas,'webglcontextlost',e=>{e.preventDefault();lost=true;epoch++;active=null;gpu.clear();$('rendered').textContent='GPU 上下文已丢失，当前无有效场景';$('status').textContent='正在等待 GPU 恢复，恢复后重新加载当前输入。';});
+on(window,'pageshow',e=>{if(e.persisted){resize();if(!active&&!lost&&manifest)update().catch(fail);}});
+on(canvas,'webglcontextlost',e=>{e.preventDefault();lost=true;epoch++;for(const c of flightControllers)c.abort();active=null;gpu.clear();$('rendered').textContent='GPU 上下文已丢失，当前无有效场景';$('status').textContent='正在等待 GPU 恢复，恢复后重新加载当前输入。';});
 on(canvas,'webglcontextrestored',()=>{try{lost=false;initGL();resize();update().catch(fail);}catch(e){fail(e);}});
 for(const id of ['height','aod','ozone'])on($(id),'input',()=>{labels();update().catch(fail);});
 for(const id of ['ev','yaw','pitch','fov','exposureMode'])on($(id),'input',schedule);

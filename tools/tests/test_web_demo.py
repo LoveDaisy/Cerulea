@@ -50,6 +50,48 @@ def test_outside_domain(state):
     with pytest.raises(ValueError): state_name(state)
 
 
+def test_unique_ray_contract_and_worker_uses_reduced_input(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from tools.web_demo import generate
+    from tools.web_demo.representation import unique_rays,view_grid
+    z=np.array([80.,80.,80.,80.]);a=np.array([0.,360.,30.,330.])
+    zz,aa,idx,inv=unique_rays(z,a)
+    assert len(zz)==2
+    np.testing.assert_allclose(np.cos(np.radians(aa[inv])),np.cos(np.radians(a)),rtol=0,atol=1e-15)
+    calls=[]
+    def fake_solve(atmo,sun,z,a,**kwargs):
+        calls.append(len(z));rad=(2+np.cos(np.radians(z))+np.cos(np.radians(a)))[:,None]*np.ones((1,len(atmo.wl)))
+        return SimpleNamespace(radiance=rad,effective={},options={},approximation='hybrid-sos')
+    monkeypatch.setattr(generate,'solve',fake_solve)
+    for sub in ('assets','xyz','rows'):(tmp_path/sub).mkdir()
+    row=generate.worker(([.3,300,3],str(tmp_path),False,True,True,False))
+    assert calls==[row['n_solved_views']] and row['n_solved_views']<row['n_views']
+    assert row['n_views']==len(view_grid(3,cap_dense=True,compact=True)[0])
+
+
+def test_cap_visibility_is_continuous_across_cells():
+    from tools.web_demo.representation import cap_cosine
+    mu,az,p,c=axes(cap_dense=True,compact=True);h=-6
+    w=np.full((len(mu),len(az),3),2.)
+    cap=np.full((len(p),len(c),3),3.);cap[cap_cosine(h,p,c)<0]=0
+    psi=np.radians(np.array([6.5-1e-7,6.5+1e-7]));chi=np.radians(15);hr=np.radians(h)
+    rays=np.c_[np.cos(psi)*np.cos(hr)-np.sin(psi)*np.cos(chi)*np.sin(hr),
+                np.sin(psi)*np.sin(chi),np.cos(psi)*np.sin(hr)+np.sin(psi)*np.cos(chi)*np.cos(hr)]
+    values=sample(w,cap,rays,h,cap_dense=True,compact=True)
+    # A cell-min visibility gate jumps from world=2 to cap=3 at this boundary.
+    np.testing.assert_allclose(values,3,rtol=0,atol=2e-6)
+
+
+def test_wire_versions_and_archive_identity_are_explicit(tmp_path,monkeypatch):
+    from tools.web_demo import common
+    text=(Path(__file__).parents[2]/'web/demo/app.js').read_text()
+    for value in (common.FORMAT,common.DISPLAY,common.RECONSTRUCTION):assert value in text
+    monkeypatch.setattr(common,'ROOT',tmp_path)
+    monkeypatch.setattr(common.skycolor,'__file__',str(tmp_path/'skycolor/__init__.py'))
+    monkeypatch.delenv('WEB_DEMO_ARCHIVE_COMMIT',raising=False)
+    with pytest.raises(ValueError,match='Archive source requires'):common.identity()
+
+
 def test_reference_is_independent():
     text=(Path(__file__).parents[1]/'web_demo/references.py').read_text()
     assert 'from .representation' not in text and 'decode(' not in text and 'assets' not in text
