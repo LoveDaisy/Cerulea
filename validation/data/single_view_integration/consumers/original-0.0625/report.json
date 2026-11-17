@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "approximation": "hybrid-sos",
+  "options": {
+    "sun_zenith_deg": 89.9375,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "hybrid-sos",
+    "n_gauss": 3,
+    "chunk": 512,
+    "sos": {}
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    },
+    "sos": {
+      "n_mu": 32,
+      "n_modes": 12,
+      "n_moments": 32,
+      "tol": 0.001,
+      "max_orders": 40,
+      "delta_m": true,
+      "n_moments_optics": 32,
+      "orders_run": 10,
+      "converged": true
+    }
+  },
+  "exposure": 0.9800333333359695,
+  "display_ev": [
+    0,
+    4
+  ],
+  "invariants": {},
+  "comparisons": {
+    "single": {
+      "max_relative_l2": 0.32039738996158434,
+      "max_active_channel_relative": 0.6617906153609414,
+      "max_absolute": 0.0009615457783300682,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.33870689406099475,
+      "display_max_codes": [
+        11.298799322278,
+        9.584948897962803
+      ]
+    },
+    "actual_total": {
+      "max_relative_l2": 0.05253129461255445,
+      "max_active_channel_relative": 0.05825901652792804,
+      "max_absolute": 0.0009615457783300682,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.040555925737755,
+      "display_max_codes": [
+        2.318734081612033,
+        3.3989193835038116
+      ]
+    },
+    "fixed_higher_total": {
+      "max_relative_l2": 0.05253129461255445,
+      "max_active_channel_relative": 0.05825901652792804,
+      "max_absolute": 0.0009615457783300682,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.040555925737755,
+      "display_max_codes": [
+        2.318734081612033,
+        3.3989193835038116
+      ]
+    }
+  },
+  "higher_order_bitwise_equal": true,
+  "wall_s": 6.300850523984991
+}

@@ -1,0 +1,19 @@
+anchor-clear-direction {'max_relative_l2': 6.08225443761791e-07, 'max_active_channel_relative': 1.2976510096958248e-06, 'max_absolute': 2.0275812962627926e-08, 'zero_reference_nonzero_actual': 0}
+anchor-dome {'max_relative_l2': 1.1632647811244577e-06, 'max_active_channel_relative': 1.5989810942979594e-06, 'max_absolute': 1.3441579069239928e-07, 'zero_reference_nonzero_actual': 0}
+anchor-cloud-clear {'max_relative_l2': 6.171061449561689e-07, 'max_active_channel_relative': 8.75769002062357e-07, 'max_absolute': 1.9827758056950584e-08, 'zero_reference_nonzero_actual': 0}
+anchor-twilight {'max_relative_l2': 2.9914213597101616e-07, 'max_active_channel_relative': 4.794513522534381e-07, 'max_absolute': 2.1276817122194863e-12, 'zero_reference_nonzero_actual': 0}
+anchor-altitude {'max_relative_l2': 3.5718438522178426e-06, 'max_active_channel_relative': 4.381263014588996e-06, 'max_absolute': 5.48408449919241e-08, 'zero_reference_nonzero_actual': 0}
+anchor-mie-clear {'max_relative_l2': 6.62135766777871e-07, 'max_active_channel_relative': 1.443321403928831e-06, 'max_absolute': 2.362507751929588e-08, 'zero_reference_nonzero_actual': 0}
+/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in divide
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in add
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+anchor-mie-dusty {'max_relative_l2': 4.2207731271384143e-07, 'max_active_channel_relative': 8.194741885671121e-07, 'max_absolute': 2.410557765550325e-09, 'zero_reference_nonzero_actual': 0}
+  clear_direction: 10.3 s
+  sos: 10.0 s
+  dome: 10.6 s
+  cloud: 10.6 s
+  twilight: 24.1 s
+  mc: 66.0 s
+  altitude: 14.1 s
+migration passed; unrelated arrays preserved bitwise

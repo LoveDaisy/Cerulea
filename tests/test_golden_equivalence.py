@@ -1,16 +1,11 @@
-"""Golden bit-exact regression fixtures for the architecture refactor.
+"""Golden bit-exact regression fixtures for structural equivalence.
 
-Every structural migration step of task-architecture-refactor must reproduce
-these arrays with ``np.array_equal`` (equivalence criterion A of the task
-plan: pure structural wrapping must not change any bit).  The fixtures were
-generated from the pre-refactor baseline by
-``tests/data/make_golden_fixtures.py``; regenerate only with an explicit,
-recorded reason in the task progress log -- never to make a failing
-comparison pass.
-
-All scenarios are pinned at ``elevation_km=0`` so the structural criterion
-stays decoupled from the altitude-truncation semantics change, which is
-verified separately (see ``docs/twilight/TWILIGHT_ALTITUDE_AUDIT.md``).
+Structural changes must reproduce these arrays with ``np.array_equal``.
+Independent numerical-correctness migrations may advance named fields only
+with recorded evidence; the single-view correction and original bytes are
+archived in validation/data/single_view_integration. This is a regression
+contract, not independent physical truth. Most scenarios use elevation zero;
+the explicit altitude fixture separately protects domain truncation.
 """
 from __future__ import annotations
 

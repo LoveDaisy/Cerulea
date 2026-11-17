@@ -1,0 +1,13 @@
+{
+  "name": "dusty-1",
+  "preset": "dusty",
+  "sun": 1.0,
+  "aod": null,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false,
+  "wavelengths": null,
+  "views": null
+}

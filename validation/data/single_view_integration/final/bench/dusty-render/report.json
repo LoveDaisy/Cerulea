@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "gates": {
+    "single_warm_30s": true,
+    "difficult_ray_2s": true,
+    "single_peak_1GiB": true
+  },
+  "records": [
+    {
+      "approximation": "spherical-single",
+      "solve_s": [
+        108.92441325000254,
+        23.498372156987898,
+        23.341157398012,
+        23.539513937023003
+      ],
+      "display_s": [
+        0.15401420602574944,
+        0.1532391170039773,
+        0.1563548229751177,
+        0.1512367800460197
+      ],
+      "samples": [
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        }
+      ],
+      "peak_ru_maxrss": 483052,
+      "warm_median_s": 23.498372156987898,
+      "warm_range_s": [
+        23.341157398012,
+        23.539513937023003
+      ]
+    },
+    {
+      "approximation": "hybrid-sos",
+      "solve_s": [
+        24.496519263018854,
+        23.759906922990922,
+        22.87007035902934,
+        22.95094730204437
+      ],
+      "display_s": [
+        0.16202569898450747,
+        0.15042564901523292,
+        0.17534140398493037,
+        0.18133083899738267
+      ],
+      "samples": [
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        },
+        {
+          "source_positions": 785260,
+          "source_calls": 70
+        }
+      ],
+      "peak_ru_maxrss": 595636,
+      "warm_median_s": 22.95094730204437,
+      "warm_range_s": [
+        22.87007035902934,
+        23.759906922990922
+      ]
+    }
+  ],
+  "difficult_ray_s": [
+    0.0480825400154572,
+    0.047015510994242504,
+    0.04677929150057025
+  ],
+  "ru_maxrss": 595636,
+  "rss_unit": "KiB",
+  "wall_s": 274.95357810298447
+}

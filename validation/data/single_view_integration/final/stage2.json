@@ -1,0 +1,17 @@
+[
+  {
+    "label": "consumers",
+    "exit_code": 0,
+    "wall_s": 491.7934966470348
+  },
+  {
+    "label": "physics",
+    "exit_code": 1,
+    "wall_s": 661.4202648409992
+  },
+  {
+    "label": "bench",
+    "exit_code": 0,
+    "wall_s": 405.8034591220203
+  }
+]

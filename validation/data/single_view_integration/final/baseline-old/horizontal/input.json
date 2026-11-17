@@ -1,0 +1,11 @@
+{
+  "name": "horizontal",
+  "preset": "clear",
+  "sun": 0.125,
+  "aod": 0.3,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": true,
+  "coarse": false
+}

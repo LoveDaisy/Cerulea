@@ -4,15 +4,16 @@ Run from the repository root:
 
     uv run python tests/data/make_golden_fixtures.py
 
-The fixtures pin the pre-refactor baseline of task-architecture-refactor:
-every structural migration step must reproduce them with ``np.array_equal``
-(equivalence criterion A of the task plan).  Regenerate only with an
-explicit, recorded reason in the task progress log -- never to make a
-failing comparison pass.
+The fixtures preserve the architecture-refactor's bit-exact structural
+contract. Numerical baselines advance only for independently justified
+correctness migrations, never merely to make a failing comparison pass.
+The 2026-11-17 single-view migration, original bytes and per-field unchanged
+proofs live in validation/data/single_view_integration; its guarded entry is
+``python -m validation.single_view_migrate``.
 
-All scenarios are pinned at ``elevation_km=0`` so the structural criterion
-stays decoupled from the altitude-truncation semantics change, which is
-verified separately (see ``docs/twilight/TWILIGHT_ALTITUDE_AUDIT.md``).
+Most scenarios are pinned at ``elevation_km=0``; the explicit altitude fixture
+separately protects domain truncation (see
+``docs/twilight/TWILIGHT_ALTITUDE_AUDIT.md``).
 """
 from __future__ import annotations
 

@@ -1,0 +1,199 @@
+{
+  "mode": "bench",
+  "cases": {
+    "clear-render": {
+      "status": "passed",
+      "gates": {
+        "single_warm_30s": true,
+        "difficult_ray_2s": true,
+        "single_peak_1GiB": true
+      },
+      "records": [
+        {
+          "approximation": "spherical-single",
+          "solve_s": [
+            22.2774662640295,
+            15.107412935001776,
+            14.954159974004142,
+            14.961552786990069
+          ],
+          "display_s": [
+            0.1585773869883269,
+            0.15730386803625152,
+            0.1555129640037194,
+            0.1586433899938129
+          ],
+          "samples": [
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            }
+          ],
+          "peak_ru_maxrss": 410592,
+          "warm_median_s": 14.961552786990069,
+          "warm_range_s": [
+            14.954159974004142,
+            15.107412935001776
+          ]
+        },
+        {
+          "approximation": "hybrid-sos",
+          "solve_s": [
+            15.53222953400109,
+            15.447631540009752,
+            15.446177482954226,
+            15.296141539991368
+          ],
+          "display_s": [
+            0.16213976201834157,
+            0.1825303139630705,
+            0.1642310029710643,
+            0.1482429460156709
+          ],
+          "samples": [
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            },
+            {
+              "source_positions": 539336,
+              "source_calls": 32
+            }
+          ],
+          "peak_ru_maxrss": 410780,
+          "warm_median_s": 15.446177482954226,
+          "warm_range_s": [
+            15.296141539991368,
+            15.447631540009752
+          ]
+        }
+      ],
+      "difficult_ray_s": [
+        0.035766374989179894,
+        0.03489808097947389,
+        0.03499444350018166
+      ],
+      "ru_maxrss": 410780,
+      "rss_unit": "KiB",
+      "wall_s": 130.54851629695622
+    },
+    "dusty-render": {
+      "status": "passed",
+      "gates": {
+        "single_warm_30s": true,
+        "difficult_ray_2s": true,
+        "single_peak_1GiB": true
+      },
+      "records": [
+        {
+          "approximation": "spherical-single",
+          "solve_s": [
+            108.92441325000254,
+            23.498372156987898,
+            23.341157398012,
+            23.539513937023003
+          ],
+          "display_s": [
+            0.15401420602574944,
+            0.1532391170039773,
+            0.1563548229751177,
+            0.1512367800460197
+          ],
+          "samples": [
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            }
+          ],
+          "peak_ru_maxrss": 483052,
+          "warm_median_s": 23.498372156987898,
+          "warm_range_s": [
+            23.341157398012,
+            23.539513937023003
+          ]
+        },
+        {
+          "approximation": "hybrid-sos",
+          "solve_s": [
+            24.496519263018854,
+            23.759906922990922,
+            22.87007035902934,
+            22.95094730204437
+          ],
+          "display_s": [
+            0.16202569898450747,
+            0.15042564901523292,
+            0.17534140398493037,
+            0.18133083899738267
+          ],
+          "samples": [
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            },
+            {
+              "source_positions": 785260,
+              "source_calls": 70
+            }
+          ],
+          "peak_ru_maxrss": 595636,
+          "warm_median_s": 22.95094730204437,
+          "warm_range_s": [
+            22.87007035902934,
+            23.759906922990922
+          ]
+        }
+      ],
+      "difficult_ray_s": [
+        0.0480825400154572,
+        0.047015510994242504,
+        0.04677929150057025
+      ],
+      "ru_maxrss": 595636,
+      "rss_unit": "KiB",
+      "wall_s": 274.95357810298447
+    }
+  },
+  "complete": true,
+  "passed": true
+}

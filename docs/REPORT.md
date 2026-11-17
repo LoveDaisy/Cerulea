@@ -6,7 +6,10 @@ This report explains the physics and the recorded figures. Use
 retain their original experimental conditions; the engine benchmarks in §3.1
 predate the AOD550 anchor-optics correction. This is a historical physics narrative,
 not a current capability/accuracy promise. Use the [approximation story](physics/APPROXIMATIONS.md)
-for current branches and [figure catalogue](../figures/README.md) for present-version images.
+for current branches and [figure catalogue](../figures/README.md) for versioned images.
+Spherical-single-dependent figures and numerical magnitudes here predate the
+[single-view integration correction](physics/SINGLE_VIEW_INTEGRATION.md);
+their original source is preserved, not relabelled as corrected-production output.
 
 ## 1. The question
 

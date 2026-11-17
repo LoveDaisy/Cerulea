@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "approximation": "spherical-single",
+  "options": {
+    "sun_zenith_deg": 90.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": false,
+    "approximation": "spherical-single",
+    "n_gauss": 3,
+    "chunk": 512
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    }
+  },
+  "exposure": 0.18209706006527906,
+  "display_ev": [
+    0,
+    4
+  ],
+  "invariants": {},
+  "comparisons": {
+    "single": {
+      "max_relative_l2": 0.07383167742763277,
+      "max_active_channel_relative": 0.47649000696047417,
+      "max_absolute": 0.009811421598644593,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.11175989719438449,
+      "display_max_codes": [
+        5.812825321479466,
+        5.6823534789792
+      ]
+    },
+    "actual_total": {
+      "max_relative_l2": 0.07383167742763277,
+      "max_active_channel_relative": 0.47649000696047417,
+      "max_absolute": 0.009811421598644593,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.11175989719438449,
+      "display_max_codes": [
+        5.812825321479466,
+        5.6823534789792
+      ]
+    },
+    "fixed_higher_total": {
+      "max_relative_l2": 0.07383167742763277,
+      "max_active_channel_relative": 0.47649000696047417,
+      "max_absolute": 0.009811421598644593,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.11175989719438449,
+      "display_max_codes": [
+        5.812825321479466,
+        5.6823534789792
+      ]
+    }
+  },
+  "higher_order_bitwise_equal": true,
+  "wall_s": 7.246055220020935
+}

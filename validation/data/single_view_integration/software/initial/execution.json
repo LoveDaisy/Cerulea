@@ -1,0 +1,121 @@
+{
+  "records": [
+    {
+      "label": "full-durations",
+      "source_head": "7510be43f36f86436c1d82c65f1e662b15070720",
+      "command": [
+        "/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-n",
+        "12",
+        "--dist=loadgroup",
+        "--durations=0",
+        "--durations-min=0"
+      ],
+      "exit_code": 1,
+      "load_average": [
+        51.8740234375,
+        46.3359375,
+        27.7529296875
+      ],
+      "wall_s": 509.1080583331641,
+      "deadline_s": 900,
+      "log": "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/full-durations.log"
+    },
+    {
+      "label": "fast1",
+      "source_head": "7510be43f36f86436c1d82c65f1e662b15070720",
+      "command": [
+        "/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-n",
+        "12",
+        "--dist=loadgroup",
+        "--durations=0",
+        "--durations-min=0"
+      ],
+      "exit_code": 0,
+      "load_average": [
+        79.44921875,
+        52.5771484375,
+        31.0927734375
+      ],
+      "wall_s": 58.8526309998706,
+      "deadline_s": 300,
+      "log": "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast1.log"
+    },
+    {
+      "label": "fast2",
+      "source_head": "7510be43f36f86436c1d82c65f1e662b15070720",
+      "command": [
+        "/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-n",
+        "12",
+        "--dist=loadgroup",
+        "--durations=0",
+        "--durations-min=0"
+      ],
+      "exit_code": 0,
+      "load_average": [
+        69.62841796875,
+        57.06298828125,
+        34.27880859375
+      ],
+      "wall_s": 54.0745592918247,
+      "deadline_s": 300,
+      "log": "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast2.log"
+    },
+    {
+      "label": "fast3",
+      "source_head": "7510be43f36f86436c1d82c65f1e662b15070720",
+      "command": [
+        "/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-n",
+        "12",
+        "--dist=loadgroup",
+        "--durations=0",
+        "--durations-min=0"
+      ],
+      "exit_code": 0,
+      "load_average": [
+        39.69140625,
+        50.99072265625,
+        33.1025390625
+      ],
+      "wall_s": 38.365316916955635,
+      "deadline_s": 300,
+      "log": "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast3.log"
+    },
+    {
+      "label": "weights-regen",
+      "source_head": "7510be43f36f86436c1d82c65f1e662b15070720",
+      "command": [
+        "/Users/zhangjiajie/Codes/cerulea-wt-single-integration/.venv/bin/python",
+        "tools/make_scheduling_weights.py",
+        "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/full-durations.log",
+        "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast1.log",
+        "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast2.log",
+        "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/fast3.log"
+      ],
+      "exit_code": 0,
+      "load_average": [
+        39.69140625,
+        50.99072265625,
+        33.1025390625
+      ],
+      "wall_s": 1.1203388748690486,
+      "deadline_s": 120,
+      "log": "/Users/zhangjiajie/Codes/Sky Color Simulation/scratchpad/task-single-view-integration-fix/measurements-initial/weights-regen.log"
+    }
+  ]
+}

@@ -627,3 +627,67 @@ recorded 249.7 tracks the input listings' quiet window (observed fast
 wall ~31 s today, below the 38-63 s window-loaded band), not a per-test
 cost regression.  AGENTS.md test-section literals synced to 389/582 in
 the same commit.
+
+## Single-view integration correction (2026-11-18)
+
+The corrected view integral intentionally changes single-dependent numerical
+baselines; old measurements above retain their generating tree. Current
+collection is **634 = 439 fast + 195 slow**, derived by explicit full and default
+serial `--collect-only` runs in `task-single-view-integration-fix`. New analytic,
+polynomial and migration-contract anchors are fast; the full-spectrum
+chunk/subset and source-phase bitwise checks are author-marked slow. Dynamic
+research-boundary inventory cases also grow with new validation/test modules.
+
+Native macOS measurements used source `7510be4`, BLAS threads=1, 12-worker
+xdist/loadgroup, and `nice=10`; each command had an owned-process-group deadline
+(full 900 s, fast 300 s). The full listing executed **634 items, zero skips**:
+**633 passed +1 expected slow-mirror failure**, 509.108 s outer (508.88 s pytest).
+`make_scheduling_weights.py` accepted exactly that documented transition and no
+other failure. All golden/behaviour tests passed with unchanged assertions.
+
+The three exhaustive fast listings each passed **439**, with outer walls
+**58.853 /54.075 /38.365 s** (pytest 58.54/53.84/38.15). This is a loaded window,
+not quiet certification: post-command one-minute load averages ranged 39.7–79.4.
+The generator wrote **17 module groups, 271 individual nodes, 4838.1 s total**,
+slow mirror **195**, informational **`fast_predicted_wall_s=241.31`**. It did not
+change markers, budgets or tolerances. [Raw listings and execution metadata](data/single_view_integration/software/initial/execution.json)
+retain their actual source identity, commands, wall/deadline and load readings.
+
+The preceding **634-item** measurements are now a **superseded numerical-tree
+record**, not final acceptance: the subsequent near-tangent actual-origin
+counterexample required `c443843`. Its two new fast node-tau regressions make
+the final collection **636 = 441 fast +195 slow**. The original 28-case numerical
+package is retained unchanged; fresh 30-case proofs/18 consumer scenes are in
+`data/single_view_integration/final/`.
+
+### Final corrected tree (2026-11-18)
+
+Fresh exhaustive measurements on `a161d0f` (same final numerical kernel
+`c443843`, actual-origin fix included) used the same native macOS 12-worker
+shape, BLAS threads=1, `nice=10` and owned-process-group deadlines:
+
+| entry | result | outer wall |
+|---|---|---:|
+| full listing | **636 passed, zero skips, exit0** | **458.001 s** (457.78 pytest) |
+| fast K=3 | **441 passed ×3, exit0** | **43.429 /49.090 /73.119 s** |
+
+The generator succeeded with **17 module groups, 271 individual nodes, 5124.0 s
+total**, slow mirror **195**, informational **`fast_predicted_wall_s=257.96`**.
+[Raw final-tree listings and journal](data/single_view_integration/final/software/initial/execution.json)
+record the real source head and commands. Post-command one-minute load averages
+were 12.9–28.1; these are loaded-window measurements, not a quiet certificate or
+an attribution of per-test intrinsic cost. The fast dev-loop remains below its
+standing 360s regression line; no physical/test budget, tolerance or marker was
+weakened to obtain the pass.
+
+**Final formal pair**, consecutive runs on `898f92a` with the regenerated
+weights: **636 passed, zero skips, exit0** in both runs, outer walls
+**410.492 /413.964 s** (pytest 410.10/413.53). The owned runner fingerprinted all
+tracked production/test/validation/raw-data inputs (excluding documentation and
+software-acceptance bookkeeping); inputs were unchanged before/after both runs.
+[Pair logs, input hashes and journal](data/single_view_integration/final/software/formal/execution.json)
+retain the actual measured source head. The subsequent changes are acceptance
+records/documentation only, not changed numeric/test inputs. This closes final
+software acceptance; it is not a new quiet-window or absolute-physics claim.
+Numerical/consumer/cost proofs remain separate in
+[SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).

@@ -135,6 +135,12 @@ declared in each module's ``CAPABILITIES``.
 
 ## What each backend consumes, and what it still approximates
 
+The 2026-11-17 [single-view integration correction](SINGLE_VIEW_INTEGRATION.md)
+changes the deterministic view prefix/outer quadrature, not this solar-source
+physics. Same-object aerosol layers now reuse identical pure phase queries
+within one vertex batch, preserving layer addition order bitwise. Historical
+closure values below retain their original generating tree and budgets.
+
 | backend | solar side | retained approximation |
 |---|---|---|
 | `rt.single` | per-scattering-point `scatter` kernel; phase from the *apparent* beam direction | straight viewing rays; view-path optical depth from the shell quadrature with the aerosol `HorizontalField` applied to the view-side coefficients only (solar columns stay radial) |

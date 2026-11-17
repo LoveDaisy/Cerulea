@@ -1,0 +1,13 @@
+{
+  "name": "pristine-60",
+  "preset": "pristine",
+  "sun": 60.0,
+  "aod": null,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false,
+  "wavelengths": null,
+  "views": null
+}

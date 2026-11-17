@@ -1,0 +1,11 @@
+{
+  "name": "clear-aod30-du300-sun0.25",
+  "preset": "clear",
+  "sun": 0.25,
+  "aod": 0.3,
+  "ozone": 300.0,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false
+}

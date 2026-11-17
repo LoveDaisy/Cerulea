@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "verify",
+    "exit_code": 0,
+    "wall_s": 657.4629108579829
+  },
+  {
+    "mode": "tau",
+    "exit_code": 0,
+    "wall_s": 540.785318840004
+  }
+]

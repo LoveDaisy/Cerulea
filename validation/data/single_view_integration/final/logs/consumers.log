@@ -1,0 +1,24 @@
+pristine-60 passed 9.223s
+clear-30 passed 10.676s
+clear-aod30-du0-sun0 passed 9.839s
+clear-aod30-du0-sun0.125 passed 10.563s
+clear-aod30-du0-sun0.25 passed 11.067s
+clear-aod30-du300-sun0 passed 11.237s
+clear-aod30-du300-sun0.125 passed 11.196s
+clear-aod30-du300-sun0.25 passed 11.083s
+hazy-3 passed 11.447s
+/tmp/single-view-integration-fix-c443843/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in divide
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+/tmp/single-view-integration-fix-c443843/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in add
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+dusty-1 passed 245.894s
+twilight-6 passed 8.731s
+twilight-9 passed 86.934s
+high-sun0 passed 10.951s
+high-sun-6 passed 10.697s
+observer-only passed 7.036s
+/tmp/single-view-integration-fix-c443843/new/validation/single_view_integration.py:208: RuntimeWarning: a non-uniform aerosol HorizontalField affects the first-order term only; the plane-parallel SOS multiple scattering assume a horizontally uniform atmosphere
+  result = solve(atmo, 90.-case.sun, dirs[:, 0], dirs[:, 1], approximation=approximation)
+horizontal passed 8.117s
+grazing-sea passed 8.247s
+grazing-high passed 8.350s

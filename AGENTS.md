@@ -17,15 +17,16 @@ uv sync        # 从 uv.lock 重建 .venv；不要 pip install 进环境
 ### 测试
 
 ```bash
-uv run pytest -q                      # 默认 = 快层 dev loop（389 项，~38-63s 窗载依赖，
+uv run pytest -q                      # 默认 = 快层 dev loop（441 项，本次 43–74s 窗载依赖；
                                       # 12-worker xdist / LPT（longest-processing-time
                                       # 优先调度）；slow 标记项被
                                       # 过滤，显式 -m/-k/::nodeid 退让）
 SKYCOLOR_FULL_SUITE=1 uv run pytest -q -n 12 --dist=loadgroup
-                                      # 全层验收入口（582 项全人口，零 skip）
+                                      # 全层验收入口（636 项全人口，零 skip）
 SKYCOLOR_FULL_SUITE=1 uv run pytest -n 0 -q tests/test_validation_harness.py
                                       # 结构测试串行诊断（env=1 全量含 slow 成员）
-uv run python -m validation.run_all   # 六项物理校验，单池 8 worker，实测约 4 min；
+uv run python -m validation.run_all   # 六项物理校验，单池 8 worker；
+                                      # single积分修复后的完整证据见数值方法报告；
                                       # 既有物理 FAIL 预期 exit=1（不经 pytest，
                                       # 与分层无关）
 ```
@@ -86,9 +87,11 @@ uv run python -m experiments.approximations.compare
 - `atmosphere.py`：`Atmosphere` 是 facade：物理介质在 frozen `Medium`（`skycolor/medium.py`），
   观察场景在 frozen `Scene`（`skycolor/scene.py`）。`at_altitude(z0)` 已改为一致截断
   （`z_bounds` 自 z0 起、地面=z0、不重标定任何柱量）。后续审计发现太阳遮挡
-  仍按海平面，已改为 single/SOS/MC/cloud 均用 `r_bounds[0]`；−6° 天顶确定性高低站比
-  由历史 1.208× 变为 1.027×。旧引擎 1.01× 也属修复前记录，当前结果及参考条件见
-  `docs/twilight/TWILIGHT_ALTITUDE_AUDIT.md`；剩余差异的物理根因尚未确定。
+  仍按海平面，已改为 single/SOS/MC/cloud 均用 `r_bounds[0]`。M13报告的
+  1.208×→1.027×及旧引擎1.01×都是具名历史模型条件（见
+  `docs/twilight/TWILIGHT_ALTITUDE_AUDIT.md`），不能当当前生产目标。
+  当前声明输入的高站/海平面对照见 `docs/physics/SINGLE_VIEW_INTEGRATION.md`；
+  剩余差异的物理根因尚未确定。
 - `geometry.py` / `refraction.py`：太阳弦长是暮光的关键。M10 修复后（M 编号注册表见
   `docs/ROADMAP.md`），太阳在局部水平以下时走“远侧 perigee→space + 近侧 perigee→point”
   （`up + 2*down`）。不要重做。
@@ -96,7 +99,9 @@ uv run python -m experiments.approximations.compare
   溯源记录，四近似组合契约）；`SkyResult` 是溯源契约。
 - `solar_source.py`：统一有限太阳盘源（n(r) 场、连续折射柱量、几何束），全部后端共用。
 - `rt/single.py`：球面几何精确一次散射，从观察者半径 `r0` 开始积分；照明来自统一太阳源
-  `SolarSource`。`RefractionGeometry` 已降级为遗留数据管线/测试锚角色（生产零消费者；
+  `SolarSource`。节点消光前缀用GL8独立积分，默认G3/K7外积分按误差指标局部细化，
+  `n_gauss` 是细分段基础阶数而非每原壳固定点数；有限精度/消费者/成本证据的唯一权威是
+  `docs/physics/SINGLE_VIEW_INTEGRATION.md`。`RefractionGeometry` 已降级为遗留数据管线/测试锚角色（生产零消费者；
   `tools/build_data.py` 打包 `skycolor/data/refraction.csv` 仍用 refraction 模块）。
 - `scene.py` / `constants.py`：frozen 观测场景 + 唯一太阳输入解析器 `resolve_sun`
   （CLI 与库共用，防双折射）；物理常数与工作波长网格（`WL_DEFAULT`/`WL_COARSE`）的

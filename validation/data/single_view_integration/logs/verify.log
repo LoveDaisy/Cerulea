@@ -1,0 +1,32 @@
+pristine-60 passed 17.054s
+clear-30 passed 14.983s
+clear-aod30-du0-sun0 passed 15.126s
+clear-aod30-du0-sun0.125 passed 19.358s
+clear-aod30-du0-sun0.25 passed 18.042s
+clear-aod30-du300-sun0 passed 16.702s
+clear-aod30-du300-sun0.125 passed 20.167s
+clear-aod30-du300-sun0.25 passed 20.142s
+hazy-3 passed 19.223s
+/tmp/single-view-integration-fix-2ec2f60/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in divide
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+/tmp/single-view-integration-fix-2ec2f60/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in add
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+dusty-1 passed 97.930s
+twilight-6 passed 18.205s
+twilight-9 passed 18.691s
+high-sun0 passed 16.962s
+high-sun-6 passed 20.086s
+observer-only passed 16.863s
+horizontal passed 20.197s
+original-0 passed 20.591s
+original-0.0625 passed 20.389s
+original-0.125 passed 20.389s
+original-0.1875 passed 20.909s
+original-0.25 passed 20.951s
+anchor-clear-direction passed 12.193s
+anchor-dome passed 13.859s
+anchor-cloud-clear passed 9.987s
+anchor-twilight passed 13.969s
+anchor-altitude passed 10.853s
+anchor-mie-clear passed 15.694s
+anchor-mie-dusty passed 16.321s

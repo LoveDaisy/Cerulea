@@ -1,6 +1,13 @@
 # Production figures
 
-This is the **selected current-production set**, not the old candidate pool.
+This is the **selected versioned production set**, not the old candidate pool.
+After the 2026-11-17 [single-view correction](../docs/physics/SINGLE_VIEW_INTEGRATION.md),
+images depending on spherical single retain their **historical** solve versions
+below; they are not numerical images of the corrected kernel. The exact
+[reuse/recompute table](../validation/data/single_view_integration/README.md#old-assets-and-web-revalidation-handoff)
+separates unaffected plane-only figures from affected spherical/hybrid/MC/cloud
+assets. Recompute spectra before creating new current versions; zero-solve
+redrawing old NPZ is not revalidation.
 Just want to look at the figures? Read them with their captions in the
 reader-level walkthrough [docs/physics/MAINLINE.zh.md](../docs/physics/MAINLINE.zh.md)
 (Chinese); everything below the guide line is provenance — versions, commands,
@@ -42,7 +49,8 @@ uv run python -m experiments.approximations.compare \
 # Or reproduce the committed images from their saved source spectra
 uv run python -m experiments.approximations.compare \
   --from-npz experiments/approximations/data/representative.npz --publish-figures
-# The low-sun scene via CLI, numerically and pixel-equivalent
+# The low-sun scene via CLI: a NEW current solve, no longer pixel-equivalent
+# to the pinned pre-correction images above
 uv run python -m skycolor.cli render --sun-elevation 3 --sun-azimuth 0 \
   --preset clear --aod 0.05 --n-zenith 25 --n-azimuth 37 \
   --approximation hybrid-sos --camera perspective --size 640x320 \

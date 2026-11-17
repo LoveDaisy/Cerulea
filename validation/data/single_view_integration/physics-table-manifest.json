@@ -1,0 +1,12 @@
+{
+  "check2_illuminance.csv": {
+    "old_sha256": "6bad0a90c19d4a6af482503705503fc5afc84fa211ba302aba3476ab4c215a8a",
+    "new_sha256": "22a645a49ebb21c015615599635e9057caf330a6d9bb0ceb091fce74dcf47e88",
+    "source_commit": "2ec2f60a924155907f935fe346913b48043826e6"
+  },
+  "check3_cie110_luminance.csv": {
+    "old_sha256": "f7b57baa1da1d153e7b4fb63011178496b94ed3c67db1a00b26ffca26dffc0d4",
+    "new_sha256": "434e3e266905dc2bcd0176fbe23408383f8a7de757a5b2b6caf94a81c027bc88",
+    "source_commit": "2ec2f60a924155907f935fe346913b48043826e6"
+  }
+}

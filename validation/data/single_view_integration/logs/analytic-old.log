@@ -1,0 +1,514 @@
+.FFF.FFF.FFF.FFF.FFF.FFFFFFFFF.                                          [100%]
+=================================== FAILURES ===================================
+____________________ test_constant_medium_analytic[1-1-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 1, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....2294245007141) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09512294245007141
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[1-1-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 1, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6065306597126334) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6065306597126334
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[1-1-10.0] ____________________
+
+constant_light = None, depth = 10.0, shells = 1, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....7946999085467) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.06737946999085467
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[1-4-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 4, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....6010381697643) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09516010381697643
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[1-4-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 4, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6304774073932665) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6304774073932665
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[1-4-10.0] ____________________
+
+constant_light = None, depth = 10.0, shells = 4, order = 1
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.7802786454438567) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.7802786454438567
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[3-1-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 1, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....0655884752849) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09480655884752849
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[3-1-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 1, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6071869784461651) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6071869784461651
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[3-1-10.0] ____________________
+
+constant_light = None, depth = 10.0, shells = 1, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.7061654438481225) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.7061654438481225
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[3-4-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 4, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....7423868258616) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09507423868258616
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+____________________ test_constant_medium_analytic[3-4-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 4, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6261283574431837) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6261283574431837
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[3-4-10.0] ____________________
+
+constant_light = None, depth = 10.0, shells = 4, order = 3
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.9040362269865475) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.9040362269865475
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-1-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 1, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.09480616143664) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09480616143664
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-1-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 1, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6089605730123003) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6089605730123003
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-1-10.0] ___________________
+
+constant_light = None, depth = 10.0, shells = 1, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.8053403107492072) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.8053403107492072
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-4-0.1] ____________________
+
+constant_light = None, depth = 0.1, shells = 4, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0....7340055552294) == 0.09516258196404043 ± 1.9e-06
+E         
+E         comparison failed
+E         Obtained: 0.09507340055552294
+E         Expected: 0.09516258196404043 ± 1.9e-06
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-4-1.0] ____________________
+
+constant_light = None, depth = 1.0, shells = 4, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.6262145676434558) == 0.6321205588285577 ± 1.3e-05
+E         
+E         comparison failed
+E         Obtained: 0.6262145676434558
+E         Expected: 0.6321205588285577 ± 1.3e-05
+
+tests/test_single_integration.py:51: AssertionError
+___________________ test_constant_medium_analytic[12-4-10.0] ___________________
+
+constant_light = None, depth = 10.0, shells = 4, order = 12
+
+    @pytest.mark.parametrize("depth", [0., .1, 1., 10.])
+    @pytest.mark.parametrize("shells", [1, 4])
+    @pytest.mark.parametrize("order", [1, 3, 12])
+    def test_constant_medium_analytic(constant_light, depth, shells, order):
+        atmo = homogeneous(depth, shells)
+        actual = single.sky_radiance(atmo, 90., [0.], [0.], n_gauss=order)[0, 0]
+        # Adaptive outer integration must converge even when the requested base
+        # rule is GL1; this assertion fails on the original GL-weight accumulator.
+>       assert actual == pytest.approx(-np.expm1(-depth), rel=2e-5, abs=2e-14)
+E       assert np.float64(0.9152251016239202) == 0.9999546000702375 ± 2.0e-05
+E         
+E         comparison failed
+E         Obtained: 0.9152251016239202
+E         Expected: 0.9999546000702375 ± 2.0e-05
+
+tests/test_single_integration.py:51: AssertionError
+__________________ test_observer_and_spherical_chord[0.0-0.0] __________________
+
+constant_light = None, zenith = 0.0, elevation = 0.0
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0....8391425266396) == 0.0198013266932447 ± 4.0e-07
+E         
+E         comparison failed
+E         Obtained: 0.01978391425266396
+E         Expected: 0.0198013266932447 ± 4.0e-07
+
+tests/test_single_integration.py:63: AssertionError
+_________________ test_observer_and_spherical_chord[0.0-60.0] __________________
+
+constant_light = None, zenith = 60.0, elevation = 0.0
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0....3261128320155) == 0.039201518080321934 ± 7.8e-07
+E         
+E         comparison failed
+E         Obtained: 0.03913261128320155
+E         Expected: 0.039201518080321934 ± 7.8e-07
+
+tests/test_single_integration.py:63: AssertionError
+_________________ test_observer_and_spherical_chord[0.0-90.0] __________________
+
+constant_light = None, zenith = 90.0, elevation = 0.0
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0.7560813557228523) == 0.8954090177258037 ± 1.8e-05
+E         
+E         comparison failed
+E         Obtained: 0.7560813557228523
+E         Expected: 0.8954090177258037 ± 1.8e-05
+
+tests/test_single_integration.py:63: AssertionError
+__________________ test_observer_and_spherical_chord[2.4-0.0] __________________
+
+constant_light = None, zenith = 0.0, elevation = 2.4
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0....8391425266396) == 0.0198013266932447 ± 4.0e-07
+E         
+E         comparison failed
+E         Obtained: 0.01978391425266396
+E         Expected: 0.0198013266932447 ± 4.0e-07
+
+tests/test_single_integration.py:63: AssertionError
+_________________ test_observer_and_spherical_chord[2.4-60.0] __________________
+
+constant_light = None, zenith = 60.0, elevation = 2.4
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0....3261467422408) == 0.03920152148339324 ± 7.8e-07
+E         
+E         comparison failed
+E         Obtained: 0.03913261467422408
+E         Expected: 0.03920152148339324 ± 7.8e-07
+
+tests/test_single_integration.py:63: AssertionError
+_________________ test_observer_and_spherical_chord[2.4-90.0] __________________
+
+constant_light = None, zenith = 90.0, elevation = 2.4
+
+    @pytest.mark.parametrize("zenith", [0., 60., 90.])
+    @pytest.mark.parametrize("elevation", [0., 2.4])
+    def test_observer_and_spherical_chord(constant_light, zenith, elevation):
+        atmo = homogeneous(.02, 4, elevation, duplicate=True)
+        r0, top = R_EARTH + elevation * 1000., atmo.r_bounds[-1]
+        mu = np.cos(np.deg2rad(zenith))
+        # Rationalised ray/sphere intersection: independent of production's p,u.
+        length = (top**2 - r0**2) / (np.sqrt(r0**2 * mu**2 + top**2 - r0**2) + r0 * mu)
+        actual = single.sky_radiance(atmo, 90., [zenith], [42.])[0, 0]
+>       assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
+E       assert np.float64(0.7560907140610731) == 0.8954534774152166 ± 1.8e-05
+E         
+E         comparison failed
+E         Obtained: 0.7560907140610731
+E         Expected: 0.8954534774152166 ± 1.8e-05
+
+tests/test_single_integration.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-1-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-1-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-1-10.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-4-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-4-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[1-4-10.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-1-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-1-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-1-10.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-4-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-4-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[3-4-10.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-1-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-1-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-1-10.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-4-0.1]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-4-1.0]
+FAILED tests/test_single_integration.py::test_constant_medium_analytic[12-4-10.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[0.0-0.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[0.0-60.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[0.0-90.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[2.4-0.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[2.4-60.0]
+FAILED tests/test_single_integration.py::test_observer_and_spherical_chord[2.4-90.0]
+24 failed, 7 passed in 0.79s

@@ -1,0 +1,20 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.11 (main, Oct  7 2025, 15:34:39) [Clang 20.1.4 ]",
+  "numpy": "2.5.4",
+  "root": "/tmp/single-view-integration-fix-b151c60/old",
+  "source_sha256": {
+    "skycolor/rt/single.py": "2b738297566986cf11d91a5333bc77adc648ef72506bd6e7e347e83f36730d87",
+    "skycolor/solar_source.py": "77305a500e0e733636afff49d640881881d6d5c91fe5f2afeb37ce266caae1bf",
+    "skycolor/rt/solver.py": "2509ea28311366c6fc613f36f42b94051d5d6fdc85f217627cc2a3ddda1fa6a0",
+    "validation/_view_reference.py": "7402adbf695efb8afa868991a876359530e86bea616f32ac7a625d50de648811",
+    "validation/single_view_integration.py": "fb4d8625ad1375ce3db220f04fc0351b0fc0d8f0b1191dc506f6e046906654cd"
+  },
+  "argv": [
+    "/tmp/single-view-integration-fix-b151c60/old/validation/single_view_integration.py",
+    "--mode",
+    "bench",
+    "--out",
+    "/tmp/single-view-integration-fix-b151c60/evidence/bench-old"
+  ]
+}

@@ -14,9 +14,11 @@ through CIE colorimetry → optional chromatic adaptation → tone mapping.
 [Four approximation branches](docs/physics/APPROXIMATIONS.md) share one source
 and production entry; the default is spherical first order + plane SOS.
 
-![Current production sky, sun 3 degrees above the geometric horizon](figures/sky_03.png)
+![Versioned production example, sun 3 degrees above the geometric horizon](figures/sky_03.png)
 
 Fixed-exposure diffuse sky, no sun marker or ground. [Parameters and version](figures/README.md).
+This pinned image predates the [single-view numerical correction](docs/physics/SINGLE_VIEW_INTEGRATION.md);
+new CLI solves use the corrected kernel and are not pixel-equivalent to this old asset.
 
 ## Phenomena represented (not accuracy certifications)
 
@@ -44,7 +46,7 @@ assumes `uv run`, which uses that locked environment.
 
 ```bash
 uv sync          # creates .venv from uv.lock, exactly reproducible
-uv run pytest -q                          # fast dev-loop tier (~50 s)
+uv run pytest -q                          # fast dev-loop tier (timings: validation/FAST_SUITE.md)
 SKYCOLOR_FULL_SUITE=1 uv run pytest -q -n 12 --dist=loadgroup   # full suite
 ```
 

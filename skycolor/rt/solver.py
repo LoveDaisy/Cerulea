@@ -63,6 +63,7 @@ from .multiple import CAPABILITIES as _SOS_CAPABILITIES
 from .result import SkyResult
 from .single import CAPABILITIES as _SINGLE_CAPABILITIES
 from .single import sky_radiance as _single
+from .single import integration_policy as _single_integration_policy
 from .twilight import CAPABILITIES as _MC_CAPABILITIES
 from .twilight import QUALITY as _MC_QUALITY
 
@@ -102,7 +103,11 @@ class SingleConfig:
 
     ``None`` fields fall back to the historical wrapper defaults
     (``n_gauss=3``, ``chunk=512``).  ``chunk`` here is the single-kernel
-    ray block size and is unrelated to :attr:`SOSConfig.chunk`.
+    ray-block upper bound (internal blocks cap at 32 rays), unrelated to
+    :attr:`SOSConfig.chunk`. ``n_gauss`` is the base outer rule order on
+    adaptively refined segments, not a fixed number of points per original
+    atmospheric shell. The paired rule and extinction prefixes are recorded
+    under ``effective['view_integration']``.
     """
     n_gauss: int | None = None
     chunk: int | None = None
@@ -473,6 +478,7 @@ def _record_single_terms(atmo, req: "_Request",
     options["chunk"] = int(req.chunk)
     effective["single"] = {"n_gauss": int(req.n_gauss),
                            "chunk": int(req.chunk)}
+    effective["view_integration"] = _single_integration_policy(req.n_gauss, req.chunk)
     approximations["single"] = _component(
         "rt.single.sky_radiance", _SINGLE_CAPABILITIES, atmo.refraction)
 

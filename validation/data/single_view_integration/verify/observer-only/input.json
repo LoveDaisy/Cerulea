@@ -1,0 +1,13 @@
+{
+  "name": "observer-only",
+  "preset": "clear",
+  "sun": 0.0,
+  "aod": 0.05,
+  "ozone": null,
+  "altitude": 2.4,
+  "truncate": false,
+  "horizontal": false,
+  "coarse": false,
+  "wavelengths": null,
+  "views": null
+}

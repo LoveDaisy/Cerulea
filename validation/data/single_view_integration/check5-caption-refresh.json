@@ -1,0 +1,7 @@
+{
+  "verdict": "FAIL",
+  "same_number_gate": true,
+  "note": "This check isolates first-order scattering, not the full twilight engine. Illuminated upper-atmosphere segments can remain nonzero at deep points; exact zeros alone use the plotting/logarithm floor. A deficit against the total V-band reference does not identify a unique physical cause. At -18 deg the reference includes natural night sky (airglow), which this model does not contain.",
+  "source_sha256": "ad7973b1d0b9366284bbe6e9e9a6c487f4b88b60151d944a2446c272dea37ab7",
+  "figure_sha256": "e93eeb860be023ca4d9b738a5e80a5c4322e5a253c7ddf21bfa41bfb9c8b023c"
+}

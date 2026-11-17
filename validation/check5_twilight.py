@@ -28,11 +28,10 @@ Caveats
   natural night sky (airglow), not scattered twilight.  The model contains
   no airglow, so the -18 deg comparison measures the total absence of both
   multiple scattering and night-sky emission.
-* The model is a single-scattering code.  At -12 deg and below the zenith
-  line of sight lies entirely inside the Earth's shadow, so the model returns
-  exactly zero.  This is not a numerical failure; it is the physical
-  consequence of having no multiple scattering.  We quantify the deficit
-  rather than hiding it.
+* This check isolates single scattering, not the full twilight engine.
+  Illuminated upper-atmosphere segments can remain nonzero at -12 deg;
+  exact zeros are plotted at FLOOR only to make the logarithm defined.
+  The deep deficit does not by itself identify a unique missing process.
 
 Tolerances
 ----------
@@ -117,7 +116,7 @@ def run():
     ax.grid(alpha=0.3, which="both")
     ax.legend(fontsize=8)
     ax.axhline(FLOOR, color="C3", lw=0.8, ls=":")
-    ax.text(-18.5, FLOOR * 2.0, "model returns exactly 0 below -12 deg (shown at floor)",
+    ax.text(-18.5, FLOOR * 2.0, "exact-zero single-scattering values shown at plotting floor",
             fontsize=7, color="C3")
     fig.savefig(C.FIG / "check5_twilight.png", dpi=150)
     plt.close(fig)
@@ -129,12 +128,12 @@ def run():
         reference_mag_arcsec2={f"{h:+.0f}": m for h, m in zip(elevations, ref_mag)},
         floor=FLOOR,
         note=(
-            "At -6 deg the single-scattering model is within 10% of the "
-            "measured Paranal value.  At -9 deg it is ~24x too dark, and at "
-            "-12/-18 deg it is exactly zero because the zenith line of sight "
-            "is entirely in the Earth's shadow.  The missing multiple "
-            "scattering is the cause; at -18 deg the reference is the natural "
-            "night sky, which the model does not include at all."
+            "This check isolates first-order scattering, not the full twilight "
+            "engine. Illuminated upper-atmosphere segments can remain nonzero "
+            "at deep points; exact zeros alone use the plotting/logarithm floor. "
+            "A deficit against the total V-band reference does not identify "
+            "a unique physical cause. At -18 deg the reference includes natural "
+            "night sky (airglow), which this model does not contain."
         ),
     )
     summary = (
@@ -158,10 +157,10 @@ def main():
         note = "extrapolated fit" if h in (-3.0, -18.0) else "fit, 95<=zeta<=105"
         lines.append(f"  {h:8.0f} deg {m:11.3e} {r:11.3e} {ratio:>10s}   {note}")
     lines.append("")
-    lines.append("  The model has no multiple scattering.  At -12 deg and below the")
-    lines.append("  zenith line of sight is entirely in shadow, so the single-scattering")
-    lines.append("  radiance is exactly zero.  At -18 deg the reference is the natural")
-    lines.append("  night sky (airglow), which the model does not include either.")
+    lines.append("  This check isolates first order, not the full twilight engine.")
+    lines.append("  Deep first order can be nonzero; only exact zeros use the log floor.")
+    lines.append("  At -18 deg the reference includes natural night sky (airglow),")
+    lines.append("  which this model does not include.")
     return C.run_standalone(result, lines)
 
 

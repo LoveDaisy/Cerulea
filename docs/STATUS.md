@@ -1,6 +1,6 @@
 # Status
 
-Current production behavior and limits (2026-11-08, unified production/presentation entry).
+Current production behavior and limits (2026-11-17, single-view numerical correction).
 Methods and frozen evidence are linked in [the documentation guide](README.md);
 completed work and proposed next scopes are in [ROADMAP.md](ROADMAP.md).
 
@@ -12,7 +12,7 @@ A reader-level mainline narrative (Chinese) lives in [physics/MAINLINE.zh.md](ph
 |---|---|
 | Spectral radiance, 380–780 nm | Rayleigh + Mie + O₃ + NO₂, spherical first-order geometry |
 | Solar source | One unified finite-disk source for every backend: apparent directions, continuous refracted columns, occultation, 16′ disk and gain (`skycolor/solar_source.py`, contract in [physics/SOLAR_SOURCE.md](physics/SOLAR_SOURCE.md)) |
-| Single scattering | Unified source at every scattering point; viewing rays remain geometric (retained approximation) |
+| Single scattering | Unified source at every scattering point; real-node GL8 extinction prefixes and adaptive G3/K7 outer integration; viewing rays remain geometric ([method and finite evidence](physics/SINGLE_VIEW_INTEGRATION.md)) |
 | Multiple scattering | Successive orders, delta-M scaled diffuse moments (raw-extinction sun), plane-parallel diffuse field; per-disk-beam Fourier source |
 | Deep twilight (below −8°) | Spherical MC split estimator; unified-source first order + straight-flight higher orders |
 | Aerosols | Eight-member Mie library, analytic Legendre moments, RH growth; AOD550 invariant under wavelength slicing |
@@ -34,12 +34,15 @@ shared-physics validation blind spots: [ARCHITECTURE.md](ARCHITECTURE.md).
 ## Validation snapshot
 
 The [approximation story](physics/APPROXIMATIONS.md) separates orders,
-propagation and numerics using two real current-production scenes; the
+propagation and numerics using two pinned historical-production scenes; the
 [curated figure catalogue](../figures/README.md) owns versions and display
-parameters. These examples explain behavior, not absolute accuracy.
+parameters. Spherical-single-dependent images retain their old source identity
+and need new spectra before being called current after the
+[single-view correction](physics/SINGLE_VIEW_INTEGRATION.md). These examples
+explain behavior, not absolute accuracy.
 
 The latest committed [six-check results](../validation/results.json) are
-**3 PASS / 3 FAIL** (unified solar source; see [physics/SOLAR_SOURCE.md](physics/SOLAR_SOURCE.md)). Passing regression tests do not close these physical gaps.
+**3 PASS / 3 FAIL** (2026-11-17 single-view correction; [old/new attribution](physics/SINGLE_VIEW_INTEGRATION.md), shared-source limits in [physics/SOLAR_SOURCE.md](physics/SOLAR_SOURCE.md)). Passing regression tests do not close these physical gaps.
 Use `SKYCOLOR_FULL_SUITE=1 uv run pytest --collect-only -q` for the current
 full-population test count (plain `uv run pytest -q` collects the fast tier
 only); the M18 full run is preserved
@@ -48,11 +51,11 @@ in [CURVED_TRANSPORT_AUDIT.md](twilight/CURVED_TRANSPORT_AUDIT.md).
 | Check | Recorded result |
 |---|---|
 | 1 — Rayleigh optical depth | PASS; RMS 0.48% vs Bodhaine (1999) |
-| 2 — Direct/diffuse illuminance | PASS; DNI +4–6%, DHI +6.8%/+3.0% vs CIE 110 at scene-mapped turbidity (ruler-fix; contract analysis in [RULER_AUDIT](../validation/RULER_AUDIT.md)) |
-| 3 — CIE relative luminance | FAIL; upper sky RMS 10.6%, sun-side horizon +142% at sun 45° |
-| 4 — Horizon chromaticity | PASS, marginal; Δxy = 0.0184 |
+| 2 — Direct/diffuse illuminance | PASS; DNI unchanged apart from platform roundoff; DHI +7.4%/+3.4% vs CIE 110 at scene-mapped turbidity (unchanged ruler-fix contract in [RULER_AUDIT](../validation/RULER_AUDIT.md)) |
+| 3 — CIE relative luminance | FAIL; upper sky RMS 10.6%, sun-side horizon +147% at sun 45° |
+| 4 — Horizon chromaticity | PASS; Δxy = 0.0170 |
 | 5 — Twilight, first order only | FAIL in deep twilight; does not test the full engine |
-| 6 — Koomen twilight | FAIL; −6° deterministic 0.55×, −9°/−12° engine 1.15×/0.75× — the contact-band disk correction (fourth iteration of the paired-source refinement) raised the deep-twilight MC next-event-estimation (NEE) variance: the old 2×8 disk under-integrated partially occulted beams; deterministic single scattering unchanged |
+| 6 — Koomen twilight | FAIL; −6° deterministic 0.55×, −9°/−12° engine 1.16×/0.75×. Deep points remain low-budget seed results, not converged references; the view-integral correction changes their deterministic first order, not MC higher orders or stderr. |
 
 Read-only audit of the reference contracts behind checks 2/3/6 (premises,
 definitions, solar-axis conventions, transcription): 2026-11-10, see
@@ -76,10 +79,11 @@ cloud energy balance; their scope is described in the method documents.
 ## Twilight exploration: what changed
 
 Two production defects were fixed: raised-ground solar occlusion (M13) and
-wavelength-dependent AOD550 renormalisation (M16). For the clear, refraction-on,
-−6° zenith comparison, the deterministic 2.4 km/sea-level ratio is now **1.027**;
-its old 1.208 and low-budget engine 1.01 values precede the occlusion fix.
-[Altitude audit and reference conditions](twilight/TWILIGHT_ALTITUDE_AUDIT.md).
+wavelength-dependent AOD550 renormalisation (M16). The altitude audit's
+**1.208 → 1.027** deterministic 2.4 km/sea-level ratio and low-budget engine
+1.01 are historical model conditions, not today's numerical baseline.
+[Original altitude audit](twilight/TWILIGHT_ALTITUDE_AUDIT.md);
+[current declared-input response and old/new comparison](physics/SINGLE_VIEW_INTEGRATION.md#consumers-component-total-display-and-interpolation-are-different).
 
 The following references use a unified finite-disk solar source, 81 wavelengths,
 eight independent seeds and a −6° zenith view. Values are cd m⁻²; ± denotes

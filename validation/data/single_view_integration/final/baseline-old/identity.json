@@ -1,0 +1,16 @@
+{
+  "production_commit": "3d9834eb0d399a4e4fc494ca2069f3cc433c7ae1",
+  "segments": [
+    {
+      "cases": "original 21",
+      "identity": "identity-v1.json"
+    },
+    {
+      "cases": [
+        "grazing-sea",
+        "grazing-high"
+      ],
+      "identity": "identity-grazing.json"
+    }
+  ]
+}
