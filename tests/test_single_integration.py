@@ -63,6 +63,63 @@ def test_observer_and_spherical_chord(constant_light, zenith, elevation):
     assert actual == pytest.approx(-np.expm1(-.02 * length / 1000.), rel=2e-5)
 
 
+@pytest.mark.parametrize("zenith", [0., 60., 90.])
+def test_actual_tau_at_every_source_node(monkeypatch, zenith):
+    atmo = homogeneous(.1, 4, elevation=2.4, duplicate=True)
+    positions = []
+    class ObservedSource(ConstantSource):
+        def scatter(self, xyz, directions, **kwargs):
+            positions.append(xyz.copy())
+            return super().scatter(xyz, directions, **kwargs)
+    original_exp = np.exp
+    def checked_exp(negative_tau):
+        origin = np.array([0., 0., R_EARTH+2400.])
+        distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+        expected = distances.reshape(negative_tau.shape)*.1/1000.
+        np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+        return original_exp(negative_tau)
+    monkeypatch.setattr(single, 'SolarSource', ObservedSource)
+    monkeypatch.setattr(single.np, 'exp', checked_exp)
+    single.sky_radiance(atmo, 90., [zenith], [37.])
+    assert positions
+
+
+def test_prefix_integrates_polynomials_to_real_nodes():
+    gx, gw, nodes, _, _, prefix = single._view_rules(3)
+    for k in range(8):
+        np.testing.assert_allclose(prefix @ gx**k, (nodes**(k+1)-(-1.)**(k+1))/(k+1),
+                                   rtol=0., atol=3e-15)
+
+
+def test_refinement_limit_is_not_silent_fallback(constant_light, monkeypatch):
+    monkeypatch.setattr(single, '_MAX_REFINEMENTS', 0)
+    with pytest.raises(RuntimeError, match='did not converge'):
+        single.sky_radiance(homogeneous(10.), 90., [0.], [0.], n_gauss=1)
+
+
+@pytest.mark.parametrize('name,value', [('n_gauss', 0), ('n_gauss', 1.5), ('chunk', 0)])
+def test_invalid_integration_settings(name, value):
+    with pytest.raises(ValueError, match='positive integer'):
+        single.sky_radiance(homogeneous(1.), 90., [0.], [0.], **{name: value})
+
+
+@pytest.mark.slow(reason='cost: estimated 15 s cold source; full-spectrum numerical anchor')
+def test_chunk_permutation_and_wavelength_subset():
+    from skycolor import presets
+    from skycolor.constants import WL_COARSE
+    atmo = presets.clear(WL_COARSE, aod=.3)
+    z, a = np.array([90., 89., 0.]), np.array([0., 180., 90.])
+    full = single.sky_radiance(atmo, 89.875, z, a, chunk=32)
+    perm = np.array([2, 0, 1])
+    reordered = single.sky_radiance(atmo, 89.875, z[perm], a[perm], chunk=1)
+    np.testing.assert_allclose(reordered, full[perm], rtol=1e-10, atol=0.)
+    subset = atmo._restrict(np.array([14, 34, 54]))
+    small = single.sky_radiance(subset, 89.875, z, a)
+    # Refinement is spectrum-driven; different channel selections need not
+    # choose identical intervals. They must agree to the numerical policy.
+    np.testing.assert_allclose(small, full[:, [14, 34, 54]], rtol=5e-5, atol=0.)
+
+
 def test_zero_length_path(constant_light):
     atmo = homogeneous(1.)
     atmo.r_bounds[:] = R_EARTH

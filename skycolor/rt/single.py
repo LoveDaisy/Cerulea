@@ -35,6 +35,15 @@ _MAX_REFINEMENTS = 18
 _MAX_SEGMENTS_PER_RAY = 16384
 
 
+def integration_policy(n_gauss: int, chunk: int) -> dict:
+    """Effective numerical policy (limits/indicators, not observed error)."""
+    return dict(extinction_order=8, extinction_check_order=4,
+                outer_low_order=int(n_gauss), outer_high_order=max(6, 2*int(n_gauss)),
+                relative_indicator=_VIEW_RTOL, tau_absolute_indicator=_TAU_ATOL,
+                ray_block_limit=min(int(chunk), 32), max_refinements=_MAX_REFINEMENTS,
+                max_segments_per_ray=_MAX_SEGMENTS_PER_RAY)
+
+
 def _quadrature_points(ub: np.ndarray, n_gauss: int):
     """Legacy diagnostic node builder, not an attenuation accumulator.
 
@@ -80,7 +89,7 @@ def _view_rules(order):
         ic = np.polynomial.legendre.legint(c)
         integrals.append(np.polynomial.legendre.legval(nodes, ic)
                          - np.polynomial.legendre.legval(-1., ic))
-    prefix = np.asarray(integrals).T @ projection.T
+    prefix = np.einsum('kn,jk->nj', np.asarray(integrals), projection)
     return gx, gw, nodes, lw, hw, prefix
 
 
