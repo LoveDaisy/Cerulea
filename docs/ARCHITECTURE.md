@@ -232,6 +232,15 @@ actually run) + `effective` (clamped discretisation/settings as returned
 by the kernels).  Statistical, convergence and physical-approximation
 information stay separate; there is no single "confidence" number.
 
+Spherical single integration uses real-node GL8 extinction prefixes and adaptive
+outer quadrature (default nested G3/K7). `SingleConfig.n_gauss` is the base rule
+on a refined segment, not a fixed sample count per original shell. `chunk` is
+an upper bound; internal blocks cap at 32 rays. The same numerical policy is
+recorded under `effective['view_integration']` on hybrid, MC and internal-cloud
+routes; it is not a measured physical-error bound. Refinement exhaustion raises
+`RuntimeError`, with no legacy fallback. [Method, independent evidence, migration
+and remaining numerical domain](physics/SINGLE_VIEW_INTEGRATION.md).
+
 ```python
 from skycolor.rt.solver import solve, MCConfig, SOSConfig
 

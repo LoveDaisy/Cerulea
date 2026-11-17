@@ -58,6 +58,21 @@ def recheck(root):
         verification[case.name] = m
     if len(verification) != 28:
         raise ValueError('frozen verification population is not 28')
+    tau_manifest = load(root/'tau/manifest.json')
+    for name, digest in tau_manifest['files_sha256'].items():
+        if hashlib.sha256((root/'tau'/name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f'frozen production tau evidence changed: {name}')
+    tau_probes = {}
+    for name in verification:
+        with np.load(root/'tau'/name/'tau.npz') as a:
+            diff = abs(a['actual']-a['reference'])
+            active = a['reference'] <= 30.
+            budget = 1e-7+1e-8*abs(a['reference'])
+            if not np.array_equal(active, a['active']) or not np.all(diff[active] <= budget[active]):
+                raise ValueError(f'actual production tau gate failed: {name}')
+            tau_probes[name] = dict(max_abs_tau=float(diff.max()),
+                                    max_contributing_abs_tau=float(diff[active].max(initial=0.)),
+                                    max_contributing_normalised_error=float((diff/budget)[active].max(initial=0.)))
     consumers, routes = {}, {}
     for case in sorted((root/'consumers').iterdir()):
         if not case.is_dir() or case.name.startswith('original-'):
@@ -113,7 +128,7 @@ def recheck(root):
                                 new_tolerance=y['tolerance'], old_passed=x['passed'], new_passed=y['passed'],
                                 attribution='single-dependent' if affected else 'unaffected, platform-roundoff control',
                                 derived_mc_relative_tolerance=derived))
-    return dict(verification=verification, consumers=consumers, routes=routes, physics=physics,
+    return dict(verification=verification, production_tau=tau_probes, consumers=consumers, routes=routes, physics=physics,
                 altitude_response=altitude_response,
                 interpolation=load(root/'consumers/interpolation.json'),
                 bench=load(root/'bench/report.json'), old_bench=load(root/'bench-old/report.json'),
@@ -142,6 +157,10 @@ def main():
               'display_0_4EV', [max((v[component]['display_max_codes'][i], k)for k,v in values.items())for i in [0,1]])
     for key, value in result['routes'].items():
         print('ROUTE', key, json.dumps(value))
+    print('PRODUCTION_TAU_WORST_CONTRIBUTING', max(
+        (r['max_contributing_abs_tau'], k) for k, r in result['production_tau'].items()))
+    print('PRODUCTION_TAU_WORST_NORMALISED', max(
+        (r['max_contributing_normalised_error'], k) for k, r in result['production_tau'].items()))
     print('ALTITUDE_RESPONSE_-6_WL81_Y_HIGH_SEA', result['altitude_response'])
     print('PHYSICAL_CHECKS', [(r['key'], r['verdict']) for r in load(args.data_dir/'physics-new/results.json')['checks']])
     print('RECHECK_PASS')

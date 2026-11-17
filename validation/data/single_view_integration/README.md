@@ -17,6 +17,8 @@ a continuous-domain proof, or a web/publication acceptance record.
 
 | Path | Meaning |
 |---|---|
+| `tau/` | 28 actual production-node tau vs DOP853 probes, 65 stratified samples/unique zenith, own execution identity/hash manifest |
+| `hardware-later-topology.json` | Same host's CPU topology collected later, not a timing-window load certificate |
 | `verify/` | 28 input JSONs, production/finer spectra, two-level GL and Simpson references, tau cross-checks, raw errors, statuses |
 | `baseline-old/` | Old 21-case source spectra and actual hybrid/single consumer fields; MC/cloud/plane route probes |
 | `consumers/` | Corrected paired fields, route arrays, unchanged-order checks, fixed-exposure deltas and sunrise interpolation |

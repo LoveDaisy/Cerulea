@@ -9,8 +9,10 @@
 近似契约（`spherical-single` / `plane-sos` / `hybrid-sos` / `spherical-mc`）
 的定义单源在近似图，本文只使用不复制。
 
-每层的插图与数据由当前生产代码经统一入口（`rt.solver.solve` /
-`render.solve_dome`）真实算出。数字档案是
+每层的插图与数据由其**记录版本的生产代码**经统一入口（`rt.solver.solve` /
+`render.solve_dome`）真实算出。2026-11-17 的[single积分修复](SINGLE_VIEW_INTEGRATION.md)
+之后，含球面一次项的 L5/L6 数据与图仍是历史版本，不是当前核的新结果；
+plane-only 图不受此根因影响。[逐项重验清单](../../validation/data/single_view_integration/README.md#old-assets-and-web-revalidation-handoff)。数字档案是
 [layerstory 主题](../../experiments/layerstory/README.md) 的
 `layer_story_v3.npz`：原阶梯 11 次生产 solve（10 确定性 + 1 MC 单 seed，
 其原始提交档 `layer_story.npz` 逐位保留）外加 2026-11-12 一次预注册的

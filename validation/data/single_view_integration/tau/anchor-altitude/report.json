@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "samples": 65,
+  "max_abs_tau": 1.7734722024265182e-09,
+  "max_contributing_abs_tau": 1.7734722024265182e-09,
+  "max_contributing_normalised_error": 0.01751681467524278,
+  "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+}

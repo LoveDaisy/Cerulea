@@ -6,6 +6,11 @@
 **W m⁻² sr⁻¹ nm⁻¹**。不同支路用不同传播近似、散射阶次和数值算法去逼近它；
 多算一项不等于已证明更接近观测。当前质量边界只在[STATUS](../STATUS.md)维护。
 
+> 版本边界（2026-11-17）：下文图像、表格与耗时保留 `6627c00` 的真实历史条件，
+> **不是** [single 视线积分修复](SINGLE_VIEW_INTEGRATION.md)后的数值或图片。
+> 分支/物理近似说明仍适用；含球面一次项的资产须重新求解并生成新版本，不能只从旧NPZ重画后贴新来源。
+> 具体依赖和可复用的plane/高阶分量见[重验清单](../../validation/data/single_view_integration/README.md#old-assets-and-web-revalidation-handoff)。
+
 ## 先分开七个维度
 
 1. **介质**：US1976空气、O₃/NO₂、Mie气溶胶及廓线，另有有限的水平场/均匀云扩展。

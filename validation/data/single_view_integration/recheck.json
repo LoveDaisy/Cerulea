@@ -421,6 +421,148 @@
       ]
     }
   },
+  "production_tau": {
+    "anchor-altitude": {
+      "max_abs_tau": 1.7734722024265182e-09,
+      "max_contributing_abs_tau": 1.7734722024265182e-09,
+      "max_contributing_normalised_error": 0.01751681467524278
+    },
+    "anchor-clear-direction": {
+      "max_abs_tau": 7.028240212036962e-10,
+      "max_contributing_abs_tau": 7.028240212036962e-10,
+      "max_contributing_normalised_error": 0.006827043684490745
+    },
+    "anchor-cloud-clear": {
+      "max_abs_tau": 5.9371224880866436e-09,
+      "max_contributing_abs_tau": 5.9371224880866436e-09,
+      "max_contributing_normalised_error": 0.05856972475894847
+    },
+    "anchor-dome": {
+      "max_abs_tau": 3.389740446668732e-08,
+      "max_contributing_abs_tau": 3.389740446668732e-08,
+      "max_contributing_normalised_error": 0.33397633189401826
+    },
+    "anchor-mie-clear": {
+      "max_abs_tau": 5.842202227546167e-08,
+      "max_contributing_abs_tau": 5.842202227546167e-08,
+      "max_contributing_normalised_error": 0.5601390269747648
+    },
+    "anchor-mie-dusty": {
+      "max_abs_tau": 2.4551169985898014e-09,
+      "max_contributing_abs_tau": 2.4551169985898014e-09,
+      "max_contributing_normalised_error": 0.02036319677400911
+    },
+    "anchor-twilight": {
+      "max_abs_tau": 3.3897576745545166e-08,
+      "max_contributing_abs_tau": 3.3897576745545166e-08,
+      "max_contributing_normalised_error": 0.333976332714409
+    },
+    "clear-30": {
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808
+    },
+    "clear-aod30-du0-sun0": {
+      "max_abs_tau": 6.473270275364484e-08,
+      "max_contributing_abs_tau": 1.7077287139954933e-08,
+      "max_contributing_normalised_error": 0.04280306333738662
+    },
+    "clear-aod30-du0-sun0.125": {
+      "max_abs_tau": 6.473274538620899e-08,
+      "max_contributing_abs_tau": 1.707729424538229e-08,
+      "max_contributing_normalised_error": 0.04287844274931684
+    },
+    "clear-aod30-du0-sun0.25": {
+      "max_abs_tau": 6.473274538620899e-08,
+      "max_contributing_abs_tau": 1.707729424538229e-08,
+      "max_contributing_normalised_error": 0.04287844274931684
+    },
+    "clear-aod30-du300-sun0": {
+      "max_abs_tau": 3.4076148125450345e-08,
+      "max_contributing_abs_tau": 3.4076148125450345e-08,
+      "max_contributing_normalised_error": 0.15192267110125993
+    },
+    "clear-aod30-du300-sun0.125": {
+      "max_abs_tau": 3.407613746730931e-08,
+      "max_contributing_abs_tau": 3.407613746730931e-08,
+      "max_contributing_normalised_error": 0.15192267110125993
+    },
+    "clear-aod30-du300-sun0.25": {
+      "max_abs_tau": 3.694472283655159e-08,
+      "max_contributing_abs_tau": 3.694472283655159e-08,
+      "max_contributing_normalised_error": 0.15192267110125993
+    },
+    "dusty-1": {
+      "max_abs_tau": 1.957501183369459e-08,
+      "max_contributing_abs_tau": 1.957501183369459e-08,
+      "max_contributing_normalised_error": 0.060739418770670274
+    },
+    "hazy-3": {
+      "max_abs_tau": 2.378894947696608e-08,
+      "max_contributing_abs_tau": 2.378894947696608e-08,
+      "max_contributing_normalised_error": 0.10278484339674028
+    },
+    "high-sun-6": {
+      "max_abs_tau": 3.172041207477605e-08,
+      "max_contributing_abs_tau": 3.172041207477605e-08,
+      "max_contributing_normalised_error": 0.24597913264722876
+    },
+    "high-sun0": {
+      "max_abs_tau": 3.145316584962643e-08,
+      "max_contributing_abs_tau": 3.145316584962643e-08,
+      "max_contributing_normalised_error": 0.24597913264722876
+    },
+    "horizontal": {
+      "max_abs_tau": 2.6531655095141105e-08,
+      "max_contributing_abs_tau": 2.6531655095141105e-08,
+      "max_contributing_normalised_error": 0.10781261714124428
+    },
+    "observer-only": {
+      "max_abs_tau": 3.145316584962643e-08,
+      "max_contributing_abs_tau": 3.145316584962643e-08,
+      "max_contributing_normalised_error": 0.24597913264722876
+    },
+    "original-0": {
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654
+    },
+    "original-0.0625": {
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654
+    },
+    "original-0.125": {
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654
+    },
+    "original-0.1875": {
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654
+    },
+    "original-0.25": {
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654
+    },
+    "pristine-60": {
+      "max_abs_tau": 2.282437794320913e-08,
+      "max_contributing_abs_tau": 2.282437794320913e-08,
+      "max_contributing_normalised_error": 0.18411911080133023
+    },
+    "twilight-6": {
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808
+    },
+    "twilight-9": {
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808
+    }
+  },
   "consumers": {
     "clear-30": {
       "single": {

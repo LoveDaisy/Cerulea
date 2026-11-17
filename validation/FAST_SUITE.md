@@ -627,3 +627,18 @@ recorded 249.7 tracks the input listings' quiet window (observed fast
 wall ~31 s today, below the 38-63 s window-loaded band), not a per-test
 cost regression.  AGENTS.md test-section literals synced to 389/582 in
 the same commit.
+
+## Single-view integration correction (2026-11-18)
+
+The corrected view integral intentionally changes single-dependent numerical
+baselines; old measurements above retain their generating tree. Current
+collection is **634 = 439 fast + 195 slow**, derived by explicit full and default
+serial `--collect-only` runs in `task-single-view-integration-fix`. New analytic,
+polynomial and migration-contract anchors are fast; the full-spectrum
+chunk/subset and source-phase bitwise checks are author-marked slow. Dynamic
+research-boundary inventory cases also grow with new validation/test modules.
+
+Native macOS full-tier listing, three fast listings, weight regeneration and the
+final formal pair are pending at this checkpoint. No old timing or certification
+is relabelled as a measurement of this numerical tree. Numerical/consumer/cost
+proofs are separate in [SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).

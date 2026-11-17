@@ -24,6 +24,7 @@ Setup and run commands live in [the project README](../README.md) and
 | [Mainline story](physics/MAINLINE.zh.md) | Reader-level chapter arc (Chinese) from coarse physics to the produced image, with figures |
 | [Layer story](physics/LAYER_STORY.md) | The progressive ladder: each rung adds one ingredient from Rayleigh to the measured sky; figures and data via the [layerstory theme](../experiments/layerstory/README.md) |
 | [Approximation story](physics/APPROXIMATIONS.md) | Shared target, branch map and actual controlled comparison; [production figures](../figures/README.md) own versions/commands |
+| [Single-view integration](physics/SINGLE_VIEW_INTEGRATION.md) | Real-node extinction prefixes, thick-path outer quadrature, independent finite evidence, baseline migration and old-asset revalidation |
 | [physics/](physics/README.md) | Aerosol/Mie, clouds, refraction, successive orders and independent MC methods |
 | [twilight/](twilight/README.md) | Production twilight engine, historical profile sweeps and M13–M18 audit sequence |
 | [validation/results.json](../validation/results.json) | Latest committed six-check regression snapshot, including existing failures |
