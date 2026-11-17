@@ -81,3 +81,25 @@ def test_pack_population_and_integrity(tmp_path):
     (assets/rows[0]['file']).write_bytes(blob[:-1]+b'x')
     with pytest.raises(ValueError,match='hash differs'):verify(tmp_path)
 
+
+def test_resume_requires_exact_identity_and_reuses_verified_entity(tmp_path,monkeypatch):
+    import sys,json
+    from tools.web_demo import generate
+    from tools.web_demo.common import FORMAT,digest,dump
+    for sub in ('rows','xyz','assets'):(tmp_path/sub).mkdir()
+    state=[.3,300,-6];name=state_name(state)
+    states=tmp_path/'states.json';dump(states,[state]);source=identity()
+    spec=dict(source=source,states=[state],dense=False,cap_dense=False,spectra=False,format=FORMAT)
+    dump(tmp_path/'run.json',spec)
+    mu,az,p,c=axes();blob=encode(np.ones((len(mu),len(az),3)),np.ones((len(p),len(c),3)))
+    (tmp_path/'assets'/(name+'.bin')).write_bytes(blob)
+    np.savez_compressed(tmp_path/'xyz'/(name+'.npz'),state=state)
+    row=dict(state=state,file=name+'.bin',bytes=len(blob),sha256=digest(blob),
+             xyz_sha256=digest((tmp_path/'xyz'/(name+'.npz')).read_bytes()))
+    dump(tmp_path/'rows'/(name+'.json'),row)
+    monkeypatch.setattr(sys,'argv',['generate','--resume','--out',str(tmp_path),'--states',str(states),'--workers','1'])
+    generate.main()
+    assert json.loads((tmp_path/'report.json').read_text())['resumed_nodes']==1
+    spec['source']['core_sha256']='old';dump(tmp_path/'run.json',spec)
+    with pytest.raises(ValueError,match='Resume source/configuration differs'):generate.main()
+

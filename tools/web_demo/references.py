@@ -45,6 +45,13 @@ def worker(job):
     ad,du,h = state
     diagnostic = diagnostic_rays()
     d,visible,pitch = camera_rays(h)
+    local_count=0
+    if not pilot and h == -6 and ad == .3:
+        # Extra worst-region mesh independent of atlas nodes; count is recorded.
+        e,a=np.meshgrid(np.radians(np.linspace(.031,5.931,121)),
+                        np.radians(np.linspace(.13,11.93,18)),indexing='ij')
+        local=np.c_[np.cos(e).ravel()*np.cos(a).ravel(),np.cos(e).ravel()*np.sin(a).ravel(),np.sin(e).ravel()]
+        diagnostic=np.r_[diagnostic,local];local_count=len(local)
     rays = diagnostic if pilot else np.r_[diagnostic,d[visible]]
     z = np.degrees(np.arccos(np.clip(rays[:,2],0,1)))
     a = np.degrees(np.arctan2(rays[:,1],rays[:,0]))%360
@@ -56,9 +63,9 @@ def worker(job):
         coarse = solve(presets.clear(WL_COARSE[::2],aod=ad,ozone_du=du),90-h,z,a,approximation='hybrid-sos')
         fields['coarse_radiance'] = coarse.radiance
     np.savez_compressed(Path(output)/f'reference-{idx:02d}.npz', **fields)
-    row = dict(name=f'reference-{idx:02d}',state=list(state),diagnostic_count=len(diagnostic),
+    row = dict(name=f'reference-{idx:02d}',state=list(state),diagnostic_count=len(diagnostic),local_count=local_count,
                width=128,height=56,pitch=pitch,yaw=0,hfov=100,wall_s=time.perf_counter()-start,
-               exposure=float(1/np.percentile(xyz[:,1],99)),effective=jsonable(result.effective),
+               exposure=float(1/np.percentile(xyz[:,1] if pilot else xyz[len(diagnostic):,1],99)),effective=jsonable(result.effective),
                options=jsonable(result.options),approximation=result.approximation)
     print(row['name'],state,row['wall_s'],flush=True)
     return row
@@ -69,11 +76,13 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--workers',type=int,default=8)
     p.add_argument('--pilot',action='store_true')
+    p.add_argument('--states',type=Path,help='Explicit finite states, independent of candidate nodes')
     args=p.parse_args()
     if not 1<=args.workers<=8: p.error('workers must be in 1..8')
     source=identity();args.out.mkdir(parents=True,exist_ok=False)
     dump(args.out/'source.json',source)
-    start=time.perf_counter();states=PILOT if args.pilot else CASES
+    import json
+    start=time.perf_counter();states=json.loads(args.states.read_text()) if args.states else (PILOT if args.pilot else CASES)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows=list(pool.map(worker,[(i,s,str(args.out),args.pilot) for i,s in enumerate(states)]))
     dump(args.out/'report.json',dict(source=source,rows=rows,total_wall_s=time.perf_counter()-start,

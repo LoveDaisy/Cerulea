@@ -22,7 +22,7 @@ def digest(data: bytes) -> str:
 def tree_hash(directory: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(directory.rglob('*')):
-        if p.is_file() and '__pycache__' not in p.parts:
+        if p.is_file() and not {'__pycache__','node_modules'}.intersection(p.parts):
             h.update(str(p.relative_to(directory)).encode() + b'\0' + p.read_bytes())
     return h.hexdigest()
 

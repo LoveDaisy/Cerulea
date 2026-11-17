@@ -59,6 +59,7 @@ def main():
     p.add_argument('--dense', action='store_true')
     p.add_argument('--cap-dense', action='store_true')
     p.add_argument('--spectra', action='store_true')
+    p.add_argument('--resume', action='store_true', help='Reuse only checksum-verified nodes under identical run specification')
     args = p.parse_args()
     if not 1 <= args.workers <= 8:
         p.error('workers must be in 1..8')
@@ -68,19 +69,39 @@ def main():
     names = [state_name(s) for s in states]
     if len(set(names)) != len(names):
         raise ValueError('Duplicate states')
-    args.out.mkdir(parents=True, exist_ok=False)
-    for sub in ('assets','xyz','rows'):
-        (args.out/sub).mkdir()
-    dump(args.out/'source.json', source)
+    spec=dict(source=source,states=states,dense=args.dense,cap_dense=args.cap_dense,spectra=args.spectra,format=FORMAT)
+    if args.resume:
+        if json.loads((args.out/'run.json').read_text())!=spec:
+            raise ValueError('Resume source/configuration differs; choose a NEW directory')
+    else:
+        args.out.mkdir(parents=True, exist_ok=False)
+        for sub in ('assets','xyz','rows'):
+            (args.out/sub).mkdir()
+        dump(args.out/'source.json', source)
+        dump(args.out/'run.json',spec)
     start = time.perf_counter()
-    rows = []
+    rows = [];pending=[]
+    for s,name in zip(states,names):
+        try:
+            if not args.resume:raise ValueError('New node')
+            row=json.loads((args.out/'rows'/f'{name}.json').read_text())
+            data=(args.out/'assets'/row['file']).read_bytes()
+            if row['state']!=s or row['file']!=name+'.bin' or len(data)!=row['bytes'] or digest(data)!=row['sha256']:
+                raise ValueError('Resume row mismatch')
+            if digest((args.out/'xyz'/f'{name}.npz').read_bytes())!=row['xyz_sha256']:
+                raise ValueError('Resume raw node mismatch')
+            decode(data,args.dense,args.cap_dense)
+            rows.append(row)
+        except (OSError,ValueError,KeyError):
+            pending.append(s)
+    reused=len(rows)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.cap_dense,args.spectra)) for s in states]
+        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.cap_dense,args.spectra)) for s in pending]
         for job in as_completed(jobs):
             rows.append(job.result())
     rows.sort(key=lambda r:tuple(r['state']))
     report = dict(format=FORMAT, source=source, dense=args.dense, cap_dense=args.cap_dense, rows=rows,
-                  total_wall_s=time.perf_counter()-start, workers=args.workers,
+                  total_wall_s=time.perf_counter()-start, workers=args.workers, resumed_nodes=reused,
                   spectral='41 nodes; solar-normalized cubic to 81-node CIE',
                   physical_inputs='clear: sea level, HinterlandAerosol, exponential 1.5 km; '
                                   'ozone 0/300 DU; hybrid-sos production defaults; refraction on')
