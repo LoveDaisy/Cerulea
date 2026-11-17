@@ -16,7 +16,7 @@ import numpy as np
 from skycolor import color
 from .single_view_integration import metrics, relative, write_json, comparison_exposure, comparison_metrics
 
-DATA = Path(__file__).parent/'data/single_view_integration'
+DATA = Path(__file__).parent/'data/single_view_integration/final'
 
 
 def load(path):
@@ -56,8 +56,8 @@ def recheck(root):
             if not np.all(abs(np.array(t['ode'])-t['quad']) <= 1e-7+1e-8*abs(np.array(t['quad']))):
                 raise ValueError(f'independent inner tau failed: {case.name}')
         verification[case.name] = m
-    if len(verification) != 28:
-        raise ValueError('frozen verification population is not 28')
+    if len(verification) != 30:
+        raise ValueError('frozen final verification population is not 30')
     tau_manifest = load(root/'tau/manifest.json')
     for name, digest in tau_manifest['files_sha256'].items():
         if hashlib.sha256((root/'tau'/name).read_bytes()).hexdigest() != digest:
@@ -100,8 +100,8 @@ def recheck(root):
                             else:
                                 r[key] = comparison_metrics(a[key], b[key], new['wl'], route_exposure)
                         routes[case.name+'/'+filename] = r
-    if len(consumers) != 16:
-        raise ValueError('full-spectrum consumer population is not 16')
+    if len(consumers) != 18:
+        raise ValueError('full-spectrum final consumer population is not 18')
     altitude_response = {}
     for version, directory in [('old', 'baseline-old'), ('new', 'consumers')]:
         with np.load(root/directory/'high-sun-6/spectra.npz') as high, np.load(
@@ -132,7 +132,7 @@ def recheck(root):
                 altitude_response=altitude_response,
                 interpolation=load(root/'consumers/interpolation.json'),
                 bench=load(root/'bench/report.json'), old_bench=load(root/'bench-old/report.json'),
-                scope='28 conditional numerical cases; 16 full-spectrum consumer scenes. '
+                scope='30 conditional numerical cases; 18 full-spectrum consumer scenes. '
                       'The five original 3-wavelength debug colour outputs are historical non-certifying data. '
                       'Bench camera arrays are timing outputs, not common-exposure image comparisons.')
 

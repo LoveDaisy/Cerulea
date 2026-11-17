@@ -1,0 +1,22 @@
+clear-render spherical-single 0 22.2774662640295
+clear-render spherical-single 1 15.107412935001776
+clear-render spherical-single 2 14.954159974004142
+clear-render spherical-single 3 14.961552786990069
+clear-render hybrid-sos 0 15.53222953400109
+clear-render hybrid-sos 1 15.447631540009752
+clear-render hybrid-sos 2 15.446177482954226
+clear-render hybrid-sos 3 15.296141539991368
+clear-render passed 130.549s
+/tmp/single-view-integration-fix-c443843/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in divide
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+/tmp/single-view-integration-fix-c443843/new/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in add
+  whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+dusty-render spherical-single 0 108.92441325000254
+dusty-render spherical-single 1 23.498372156987898
+dusty-render spherical-single 2 23.341157398012
+dusty-render spherical-single 3 23.539513937023003
+dusty-render hybrid-sos 0 24.496519263018854
+dusty-render hybrid-sos 1 23.759906922990922
+dusty-render hybrid-sos 2 22.87007035902934
+dusty-render hybrid-sos 3 22.95094730204437
+dusty-render passed 274.954s

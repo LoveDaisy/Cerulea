@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.11 (main, Oct  7 2025, 15:34:39) [Clang 20.1.4 ]",
+  "numpy": "2.5.4",
+  "root": "/tmp/single-view-integration-fix-c443843/old",
+  "source_sha256": {
+    "skycolor/rt/single.py": "2b738297566986cf11d91a5333bc77adc648ef72506bd6e7e347e83f36730d87",
+    "skycolor/solar_source.py": "77305a500e0e733636afff49d640881881d6d5c91fe5f2afeb37ce266caae1bf",
+    "skycolor/rt/solver.py": "2509ea28311366c6fc613f36f42b94051d5d6fdc85f217627cc2a3ddda1fa6a0",
+    "validation/_view_reference.py": "b2aebff67efd5f96bdc99a4fc12316b1564e336dad32ffdc68bd9d7cb4a2d99a",
+    "validation/single_view_integration.py": "1837b02acd9f4b1c574d7e1c27e0f19d66ab298df8844f643a46d7c1d281ac8d"
+  },
+  "argv": [
+    "/tmp/single-view-integration-fix-c443843/old/validation/single_view_integration.py",
+    "--mode",
+    "baseline",
+    "--case",
+    "grazing-sea",
+    "--case",
+    "grazing-high",
+    "--out",
+    "/tmp/single-view-integration-fix-c443843/evidence/baseline-extra"
+  ]
+}

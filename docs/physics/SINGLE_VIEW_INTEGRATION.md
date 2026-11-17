@@ -1,10 +1,11 @@
 # Single-view integration
 
-Numerical method and finite-domain evidence, 2026-11-17. This report owns the
+Numerical method and finite-domain evidence, 2026-11-18. This report owns the
 view-integral correction; [STATUS](../STATUS.md) owns current physical limits.
-The production numerical kernel is `2ec2f60` (exact source hashes in the
-[evidence identity](../../validation/data/single_view_integration/verify/identity.json)).
-Later reporting/test/documentation changes do not relabel those frozen runs.
+The final production numerical kernel is `c443843` (exact source hashes in the
+[evidence identity](../../validation/data/single_view_integration/final/verify/identity.json)).
+The original `2ec2f60` v1 package remains unchanged in the parent evidence directory;
+it is not relabelled as a final-kernel run.
 
 ## What was wrong
 
@@ -19,6 +20,21 @@ under-resolved thick horizon segments. The research audit of `479cd06` diagnosed
 both; it was not a production fix. The new analytic regressions were actually
 run against the old production kernel: **24 failed / 7 passed**. The log is
 [frozen](../../validation/data/single_view_integration/logs/analytic-old.log).
+
+## Near-tangent observer origin
+
+A subsequent real-node probe found a second boundary in the same view-integral
+contract: at zenith 89.9999993°, cancellation in `sqrt(r0**2-p**2)` put the first
+segment about **.047 m ahead of the observer**. Constant beta=1e-4 then had a
+**4.72e-6 node-tau error**. A constant-medium total can hide this because both
+the integration start and tau zero shift together. The
+[old red regressions](../../validation/data/single_view_integration/final/logs/grazing-regression-old.log)
+therefore check actual-node tau, not just total radiance. Production now pins
+all at/below-observer boundaries to the exact observer coordinate for outward
+views, including duplicates. The independent reference instead uses a rationalised
+distance-form sphere intersection. Both new regressions are green; final
+references, consumers, costs and physical checks were regenerated as a new
+30-case package, rather than reusing v1's execution identity.
 
 ## One production kernel
 
@@ -91,7 +107,7 @@ those definitions, not their absolute physical accuracy.
 The registry is `validation.single_view_integration.cases`; every case has exact
 input JSON, wavelengths, directions, raw spectra and status in the
 [versioned package](../../validation/data/single_view_integration/README.md).
-There are **28 cases**, not a full Cartesian product:
+There are **30 cases**, not a full Cartesian product:
 
 - 5 original cases: AOD=.30, DU=0, sun elevations 0/.0625/.125/.1875/.25°, four
   near-horizon zeniths × three azimuths, 450/550/650 nm;
@@ -100,6 +116,8 @@ There are **28 cases**, not a full Cartesian product:
   2.4 km stations at day/twilight, observer-only altitude, and a radial field
   (`r=30 km`, near=1, far=.2, cosine transition=10 km). Each includes the four
   declared directions plus exact sunward/aureole directions when applicable;
+- 2 added full-spectrum near-tangent scenes: sea level and truncated 2.4 km,
+  sun30°, AOD.30, DU300, zenith 89.9999993° at azimuths 0/90/180°;
 - 7 exact-input anchors for the five affected golden fixtures and the two Mie
   single-radiance arrays, including the golden's seven-wavelength grid.
 
@@ -110,7 +128,7 @@ also require relative error `<=5e-3`; raw absolute/relative differences and zero
 are retained. DOP853/QUADPACK tau checks use `1e-7 + 1e-8*|tau|`.
 No daylight absolute tolerance masks twilight signals.
 
-All 28 reference cases passed. The zero-solve recheck derives these numbers from
+All 30 reference cases passed. The zero-solve recheck derives these numbers from
 arrays, checks reference validity again, and checks the frozen file hashes:
 
 | quantity | worst observed | case |
@@ -120,10 +138,10 @@ arrays, checks reference validity again, and checks the frozen file hashes:
 
 Separate `validation.single_view_tau` probes sample actual production prefixes
 against independent DOP853 at 65 stratified real source nodes per unique zenith.
-All **28 cases passed**; maximum contributing tau error is **5.84220e-8**, or
+All **30 cases passed**; maximum contributing tau error is **5.84220e-8**, or
 **0.56014** of the declared `1e-7+1e-8*|tau|` budget. Maximum over all sampled
 columns, including those darker than exp(−30), is 6.47327e-8. The
-[tau package](../../validation/data/single_view_integration/tau/manifest.json)
+[tau package](../../validation/data/single_view_integration/final/tau/manifest.json)
 has its own execution identity and hashes; this is not a global all-node bound.
 Arbitrary high-frequency custom profiles, the continuous preset/parameter domain,
 and absolute solar-source accuracy remain unproven. A finite paired-rule test can
@@ -131,7 +149,7 @@ miss a feature not sampled by either rule.
 
 ## Consumers: component, total, display and interpolation are different
 
-The full-spectrum colour/display population is **16 scenes**, not the original
+The full-spectrum colour/display population is **18 scenes**, not the original
 three-wavelength debug population. The historical debug colour numbers remain
 in the raw archive but are **not colourimetric certification**. Current consumer
 commands exclude those debug cases. Each scene's exposure is set once from the
@@ -140,15 +158,18 @@ comparisons, with the same production colour pipeline. Values below are maximum
 fractional 8-bit display-code differences, not rounded pixel disagreements or an
 aesthetic acceptance judgment.
 
-| old → new, 16 scenes | maximum spectral L2 | maximum XYZ L2 | display 0/+4 EV |
+| old → new, 18 scenes | maximum spectral L2 | maximum XYZ L2 | display 0/+4 EV |
 |---|---:|---:|---:|
-| single component | 27.475% (dusty) | 32.492% (hazy) | 12.356 / 14.401 codes |
-| actual total | 7.383% | 11.176% | 7.683 / 8.430 codes |
+| single component | 27.724% (grazing-sea) | 32.492% (hazy) | 18.900 / 22.537 codes |
+| actual total | 13.150% | 13.731% | 7.683 / 8.430 codes |
 | total with frozen old higher orders | same | same | same |
 
-The maximum total spectral/XYZ difference is the observer-only altitude scene,
-which uses spherical-single rather than an unsupported off-bottom plane term.
-Other population totals are real hybrid-SOS solves, including the declared
+The maximum total spectral/XYZ difference is the new grazing-sea scene. The
+larger maximum than v1 reflects the expanded population, not an error increase
+caused by the centimetre-scale origin correction alone. The
+observer-only altitude scene uses spherical-single rather than an unsupported
+off-bottom plane term. Other population totals are real hybrid-SOS solves,
+including the declared
 −9° hybrid comparison; this is not a claim that hybrid is accurate there.
 
 Actual route probes are separate, not a frozen-higher-order substitution:
@@ -189,12 +210,12 @@ perspective image is 320×140, not 44800 independently solved rays.
 
 | warm median of 3 | old single | new single | new hybrid-SOS | new single peak RSS |
 |---|---:|---:|---:|---:|
-| clear, sun3° | 3.736 s | **14.599 s** | 15.123 s | 463.4 MiB |
-| dusty, sun1° | 5.408 s | **23.344 s** | 23.688 s | 473.9 MiB |
+| clear, sun3° | 3.736 s | **14.962 s** | 15.446 s | 401.0 MiB |
+| dusty, sun1° | 5.408 s | **23.498 s** | 22.951 s | 471.7 MiB |
 
-New single cold calls are 22.212/107.602 s (include optics/source startup);
+New single cold calls are 22.277/108.924 s (include optics/source startup);
 hybrid follows the same atmosphere and is warm. Difficult-ray medians are about
-.0402/.0457 s/ray. Source evaluation counts are 539336/785260 per dome. Display
+.0350/.0470 s/ray. Source evaluation counts are 539336/785260 per dome. Display
 costs, K=3 ranges, platform RSS units, exact call order and all raw samples are
 in the bench reports. RSS is a process high-water upper bound (it can include
 preceding scenes), not an isolated incremental allocation measurement. The new
@@ -220,7 +241,7 @@ fixture changes are a correctness migration, not numerical equivalence to the
 known-wrong old kernel; no assertion was relaxed.
 
 Six physical checks were actually rerun: **3 PASS /3 FAIL /0 SKIP**, with the
-same failure set {3,5,6}. [The recheck JSON](../../validation/data/single_view_integration/recheck.json)
+same failure set {3,5,6}. [The recheck JSON](../../validation/data/single_view_integration/final/recheck.json)
 contains every metric's old/new/reference/tolerance/pass status and attribution.
 Check1 and check2 direct-beam metrics are unchanged except cross-platform
 roundoff (largest examples at ~1e-14 relative). DHI changes by about .5%/.4%;
@@ -258,12 +279,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   uv run python -m validation.single_view_integration --mode verify --out <new-verify-dir>
 uv run python -m validation.single_view_tau --out <new-tau-dir>
 uv run python -m validation.single_view_integration --mode consumers \
-  --baseline-dir validation/data/single_view_integration/baseline-old --out <new-consumer-dir>
+  --baseline-dir validation/data/single_view_integration/final/baseline-old --out <new-consumer-dir>
 uv run python -m validation.single_view_integration --mode bench --out <new-bench-dir>
 uv run python -m validation.single_view_report --out <new-zero-solve-recheck-dir>
 # Only after independent gates; does write named regression arrays:
 uv run python -m validation.single_view_migrate \
-  --proof-dir validation/data/single_view_integration/verify --out <new-migration-dir>
+  --proof-dir validation/data/single_view_integration/final/verify \
+  --original-dir validation/data/single_view_integration/regression-old --out <new-migration-dir>
 SKYCOLOR_FULL_SUITE=1 uv run pytest -q -n 12 --dist=loadgroup
 uv run python -m validation.run_all   # expected existing physical FAILs, exit 1
 ```

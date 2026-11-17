@@ -1,5 +1,13 @@
 # Single-view numerical evidence
 
+**Version boundary:** the top-level `verify/`, `tau/`, `consumers/`, `bench/` and
+`recheck.json` are the immutable **v1** executions on `2ec2f60`. The later real
+near-tangent observer-origin counterexample required a new kernel and a new,
+separate [final package](final/README.md) (30 numerical cases, 18 full-spectrum
+consumer scenes). Current `single_view_report` defaults to that final package.
+Nothing in v1 is relabelled as a run of the corrected final kernel; use the
+report implementation at `7510be4` in an isolated export to replay v1 itself.
+
 Authority: [method/report](../../../docs/physics/SINGLE_VIEW_INTEGRATION.md).
 This is a finite conditional numerical audit, not absolute physical validation,
 a continuous-domain proof, or a web/publication acceptance record.

@@ -1,0 +1,6 @@
+{
+  "zenith": 89.9999993,
+  "beta_per_m": 0.0001,
+  "max_actual_node_tau_error": 4.716355123335347e-06,
+  "required_synthetic_abs_tolerance": 2e-12
+}

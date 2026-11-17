@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "approximation": "hybrid-sos",
+  "options": {
+    "sun_zenith_deg": 60.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "hybrid-sos",
+    "n_gauss": 3,
+    "chunk": 512,
+    "sos": {}
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "sos": {
+      "n_mu": 32,
+      "n_modes": 12,
+      "n_moments": 32,
+      "tol": 0.001,
+      "max_orders": 40,
+      "delta_m": true,
+      "n_moments_optics": 32,
+      "orders_run": 10,
+      "converged": true
+    }
+  },
+  "wall_s": 13.051792878017295
+}

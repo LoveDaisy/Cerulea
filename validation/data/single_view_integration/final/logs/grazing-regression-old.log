@@ -1,0 +1,156 @@
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_actual_tau_at_every_source_node[89.999999] ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101d2af90>
+zenith = 89.999999
+
+    @pytest.mark.parametrize("zenith", [0., 60., 89.999999, 89.9999993, 90.])
+    def test_actual_tau_at_every_source_node(monkeypatch, zenith):
+        atmo = homogeneous(.1, 4, elevation=2.4, duplicate=True)
+        positions = []
+        class ObservedSource(ConstantSource):
+            def scatter(self, xyz, directions, **kwargs):
+                positions.append(xyz.copy())
+                return super().scatter(xyz, directions, **kwargs)
+        original_exp = np.exp
+        def checked_exp(negative_tau):
+            if len(positions) == 1:
+                # First grid's actual source positions; later iterations reuse
+                # unchanged source nodes instead of resampling the entire grid.
+                origin = np.array([0., 0., R_EARTH+2400.])
+                distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+                expected = distances.reshape(negative_tau.shape)*.1/1000.
+                np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+            return original_exp(negative_tau)
+        monkeypatch.setattr(single, 'SolarSource', ObservedSource)
+        monkeypatch.setattr(single.np, 'exp', checked_exp)
+>       single.sky_radiance(atmo, 90., [zenith], [37.])
+
+tests/test_single_integration.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+skycolor/rt/single.py:290: in sky_radiance
+    out[sl] = _integrate_block(atmo, source, d, d0, ub, r0, order, optics)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skycolor/rt/single.py:218: in _integrate_block
+    base = unattenuated*np.exp(-tau)
+                        ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+negative_tau = array([[[ -0.11151595],
+        [ -0.63621546],
+        [ -1.59688357],
+        [ -2.82256461],
+        [ -4.04824565]...      [-10.20577585],
+        [-10.5342273 ],
+        [-10.86267875],
+        [-11.12011345],
+        [-11.26071963]]])
+
+    def checked_exp(negative_tau):
+        if len(positions) == 1:
+            # First grid's actual source positions; later iterations reuse
+            # unchanged source nodes instead of resampling the entire grid.
+            origin = np.array([0., 0., R_EARTH+2400.])
+            distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+            expected = distances.reshape(negative_tau.shape)*.1/1000.
+>           np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+E           AssertionError: 
+E           Not equal to tolerance rtol=0, atol=2e-12
+E           
+E           Mismatched elements: 28 / 28 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0, 0]: 0.11151594666297975 (ACTUAL), 0.11151732298158318 (DESIRED)
+E            [0, 1, 0]: 0.6362154639885214 (ACTUAL), 0.6362168403071243 (DESIRED)
+E            [0, 2, 0]: 1.5968835700096669 (ACTUAL), 1.5968849463282706 (DESIRED)
+E            [0, 3, 0]: 2.8225646082848836 (ACTUAL), 2.822565984603487 (DESIRED)
+E            [0, 4, 0]: 4.0482456465601 (ACTUAL), 4.048247022878705 (DESIRED)
+E           Max absolute difference among violations: 1.37631861e-06
+E           Max relative difference among violations: 1.23417472e-05
+E            ACTUAL: array([[[ 0.111516],
+E                   [ 0.636215],
+E                   [ 1.596884],...
+E            DESIRED: array([[[ 0.111517],
+E                   [ 0.636217],
+E                   [ 1.596885],...
+
+tests/test_single_integration.py:82: AssertionError
+_______________ test_actual_tau_at_every_source_node[89.9999993] _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1079a5f40>
+zenith = 89.9999993
+
+    @pytest.mark.parametrize("zenith", [0., 60., 89.999999, 89.9999993, 90.])
+    def test_actual_tau_at_every_source_node(monkeypatch, zenith):
+        atmo = homogeneous(.1, 4, elevation=2.4, duplicate=True)
+        positions = []
+        class ObservedSource(ConstantSource):
+            def scatter(self, xyz, directions, **kwargs):
+                positions.append(xyz.copy())
+                return super().scatter(xyz, directions, **kwargs)
+        original_exp = np.exp
+        def checked_exp(negative_tau):
+            if len(positions) == 1:
+                # First grid's actual source positions; later iterations reuse
+                # unchanged source nodes instead of resampling the entire grid.
+                origin = np.array([0., 0., R_EARTH+2400.])
+                distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+                expected = distances.reshape(negative_tau.shape)*.1/1000.
+                np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+            return original_exp(negative_tau)
+        monkeypatch.setattr(single, 'SolarSource', ObservedSource)
+        monkeypatch.setattr(single.np, 'exp', checked_exp)
+>       single.sky_radiance(atmo, 90., [zenith], [37.])
+
+tests/test_single_integration.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+skycolor/rt/single.py:290: in sky_radiance
+    out[sl] = _integrate_block(atmo, source, d, d0, ub, r0, order, optics)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skycolor/rt/single.py:218: in _integrate_block
+    base = unattenuated*np.exp(-tau)
+                        ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+negative_tau = array([[[ -0.11151595],
+        [ -0.63621546],
+        [ -1.59688357],
+        [ -2.82256461],
+        [ -4.04824565]...      [-10.20577585],
+        [-10.5342273 ],
+        [-10.86267875],
+        [-11.12011345],
+        [-11.26071963]]])
+
+    def checked_exp(negative_tau):
+        if len(positions) == 1:
+            # First grid's actual source positions; later iterations reuse
+            # unchanged source nodes instead of resampling the entire grid.
+            origin = np.array([0., 0., R_EARTH+2400.])
+            distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+            expected = distances.reshape(negative_tau.shape)*.1/1000.
+>           np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+E           AssertionError: 
+E           Not equal to tolerance rtol=0, atol=2e-12
+E           
+E           Mismatched elements: 28 / 28 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0, 0]: 0.11151594666297975 (ACTUAL), 0.11152066008594784 (DESIRED)
+E            [0, 1, 0]: 0.6362154639885214 (ACTUAL), 0.6362201774114888 (DESIRED)
+E            [0, 2, 0]: 1.5968835700096669 (ACTUAL), 1.596888283432635 (DESIRED)
+E            [0, 3, 0]: 2.8225646082848836 (ACTUAL), 2.8225693217078516 (DESIRED)
+E            [0, 4, 0]: 4.0482456465601 (ACTUAL), 4.048250359983069 (DESIRED)
+E           Max absolute difference among violations: 4.71342297e-06
+E           Max relative difference among violations: 4.22650204e-05
+E            ACTUAL: array([[[ 0.111516],
+E                   [ 0.636215],
+E                   [ 1.596884],...
+E            DESIRED: array([[[ 0.111521],
+E                   [ 0.63622 ],
+E                   [ 1.596888],...
+
+tests/test_single_integration.py:82: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_integration.py::test_actual_tau_at_every_source_node[89.999999]
+FAILED tests/test_single_integration.py::test_actual_tau_at_every_source_node[89.9999993]
+2 failed, 3 passed, 40 deselected in 0.98s

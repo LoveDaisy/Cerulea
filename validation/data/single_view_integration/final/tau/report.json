@@ -1,0 +1,246 @@
+{
+  "cases": {
+    "pristine-60": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 2.282437794320913e-08,
+      "max_contributing_abs_tau": 2.282437794320913e-08,
+      "max_contributing_normalised_error": 0.18411911080133023,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-30": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du0-sun0": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 6.473270275364484e-08,
+      "max_contributing_abs_tau": 1.7077287139954933e-08,
+      "max_contributing_normalised_error": 0.04280306333738662,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du0-sun0.125": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 6.473274538620899e-08,
+      "max_contributing_abs_tau": 1.707729424538229e-08,
+      "max_contributing_normalised_error": 0.04287844274931684,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du0-sun0.25": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 6.473274538620899e-08,
+      "max_contributing_abs_tau": 1.707729424538229e-08,
+      "max_contributing_normalised_error": 0.04287844274931684,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du300-sun0": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 3.4076148125450345e-08,
+      "max_contributing_abs_tau": 3.4076148125450345e-08,
+      "max_contributing_normalised_error": 0.15192267110125993,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du300-sun0.125": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 3.407613746730931e-08,
+      "max_contributing_abs_tau": 3.407613746730931e-08,
+      "max_contributing_normalised_error": 0.15192267110125993,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "clear-aod30-du300-sun0.25": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 3.695230432754215e-08,
+      "max_contributing_abs_tau": 3.695230432754215e-08,
+      "max_contributing_normalised_error": 0.15192267110125993,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "hazy-3": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 2.378894947696608e-08,
+      "max_contributing_abs_tau": 2.378894947696608e-08,
+      "max_contributing_normalised_error": 0.10278484339674028,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "dusty-1": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.957501183369459e-08,
+      "max_contributing_abs_tau": 1.957501183369459e-08,
+      "max_contributing_normalised_error": 0.060739418770670274,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "twilight-6": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "twilight-9": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 2.982972402421069e-08,
+      "max_contributing_abs_tau": 2.982972402421069e-08,
+      "max_contributing_normalised_error": 0.2166842472372808,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "high-sun0": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 3.145316584962643e-08,
+      "max_contributing_abs_tau": 3.145316584962643e-08,
+      "max_contributing_normalised_error": 0.24597913264722876,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "high-sun-6": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 3.172041207477605e-08,
+      "max_contributing_abs_tau": 3.172041207477605e-08,
+      "max_contributing_normalised_error": 0.24597913264722876,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "observer-only": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 3.145316584962643e-08,
+      "max_contributing_abs_tau": 3.145316584962643e-08,
+      "max_contributing_normalised_error": 0.24597913264722876,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "horizontal": {
+      "status": "passed",
+      "samples": 325,
+      "max_abs_tau": 2.6531655095141105e-08,
+      "max_contributing_abs_tau": 2.6531655095141105e-08,
+      "max_contributing_normalised_error": 0.10781261714124428,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "grazing-sea": {
+      "status": "passed",
+      "samples": 65,
+      "max_abs_tau": 2.8484304692710793e-08,
+      "max_contributing_abs_tau": 2.8484304692710793e-08,
+      "max_contributing_normalised_error": 0.08326484162762156,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "grazing-high": {
+      "status": "passed",
+      "samples": 65,
+      "max_abs_tau": 4.2509516795519176e-08,
+      "max_contributing_abs_tau": 4.2509516795519176e-08,
+      "max_contributing_normalised_error": 0.25540877818710406,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "original-0": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "original-0.0625": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "original-0.125": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "original-0.1875": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "original-0.25": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 1.21217098580928e-08,
+      "max_contributing_abs_tau": 1.21217098580928e-08,
+      "max_contributing_normalised_error": 0.03271811954613654,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-clear-direction": {
+      "status": "passed",
+      "samples": 65,
+      "max_abs_tau": 7.028240212036962e-10,
+      "max_contributing_abs_tau": 7.028240212036962e-10,
+      "max_contributing_normalised_error": 0.006827043684490745,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-dome": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 3.389740446668732e-08,
+      "max_contributing_abs_tau": 3.389740446668732e-08,
+      "max_contributing_normalised_error": 0.33397633189401826,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-cloud-clear": {
+      "status": "passed",
+      "samples": 65,
+      "max_abs_tau": 5.9371224880866436e-09,
+      "max_contributing_abs_tau": 5.9371224880866436e-09,
+      "max_contributing_normalised_error": 0.05856972475894847,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-twilight": {
+      "status": "passed",
+      "samples": 195,
+      "max_abs_tau": 3.3897576745545166e-08,
+      "max_contributing_abs_tau": 3.3897576745545166e-08,
+      "max_contributing_normalised_error": 0.333976332714409,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-altitude": {
+      "status": "passed",
+      "samples": 65,
+      "max_abs_tau": 1.7734608226405157e-09,
+      "max_contributing_abs_tau": 1.7734608226405157e-09,
+      "max_contributing_normalised_error": 0.017516702275622322,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-mie-clear": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 5.842202227546167e-08,
+      "max_contributing_abs_tau": 5.842202227546167e-08,
+      "max_contributing_normalised_error": 0.5601390269747648,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    },
+    "anchor-mie-dusty": {
+      "status": "passed",
+      "samples": 260,
+      "max_abs_tau": 2.4551169985898014e-09,
+      "max_contributing_abs_tau": 2.4551169985898014e-09,
+      "max_contributing_normalised_error": 0.02036319677400911,
+      "scope": "65 stratified production nodes per unique zenith, initial resolved mesh; radial HorizontalField makes azimuth rotations equivalent"
+    }
+  },
+  "passed": true,
+  "complete": true
+}

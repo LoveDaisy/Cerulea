@@ -653,6 +653,14 @@ slow mirror **195**, informational **`fast_predicted_wall_s=241.31`**. It did no
 change markers, budgets or tolerances. [Raw listings and execution metadata](data/single_view_integration/software/initial/execution.json)
 retain their actual source identity, commands, wall/deadline and load readings.
 
-The final two-run full-tier formal pair is pending on the regenerated table.
+The preceding **634-item** measurements are now a **superseded numerical-tree
+record**, not final acceptance: the subsequent near-tangent actual-origin
+counterexample required `c443843`. Its two new fast node-tau regressions make
+the final collection **636 = 441 fast +195 slow**. The original 28-case numerical
+package is retained unchanged; fresh 30-case proofs/18 consumer scenes are in
+`data/single_view_integration/final/`.
+
+A new final-tree full listing, fast K=3 listings, regeneration and formal pair
+are pending. No old software run is relabelled as a run of the new kernel.
 Numerical/consumer/cost proofs remain separate in
 [SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).

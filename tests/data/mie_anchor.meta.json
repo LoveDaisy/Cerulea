@@ -5,7 +5,7 @@
   "provenance": "pre-sidecar generation; file mtime is the generation time. Kernel-level coef_* arrays are scalar-path truth. Preset-level arrays were regenerated from the batched production tree during the table-anchor slimming (task-cold-optics progress 2026-11-10 21:05 entry); scalar equivalence at that point was evidenced by the dev-period ref_checkpoint (24/24), which retires with the task scratchpad per the D3 ruling.",
   "regeneration_rule": "regenerate only with an explicit recorded reason in the task progress log -- never to make a failing comparison pass (same rule as the golden fixtures)",
   "single_view_migration": {
-    "git_head": "20d3ae08365f01163c9143231de56a7130942c2e",
+    "git_head": "c44384327cd5f28b9f77b760cc04c3d1999467d2",
     "changed_fields": [
       "clear_single",
       "dusty_single"

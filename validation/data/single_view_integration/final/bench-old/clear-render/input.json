@@ -1,0 +1,11 @@
+{
+  "name": "clear-render",
+  "preset": "clear",
+  "sun": 3.0,
+  "aod": 0.05,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false
+}

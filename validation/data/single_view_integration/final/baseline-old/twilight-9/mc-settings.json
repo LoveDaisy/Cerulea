@@ -1,0 +1,31 @@
+{
+  "options": {
+    "sun_zenith_deg": 99.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "spherical-mc",
+    "n_gauss": 3,
+    "chunk": 512,
+    "quality": "low",
+    "seed": 1729,
+    "grid": null
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "mc": {
+      "quality": "low",
+      "seed": 1729,
+      "grid": null,
+      "n_zen_run": 6,
+      "n_az_run": 8,
+      "n_anchor_run": 5,
+      "n_photons_run": 3999984,
+      "bandwidth": 0.06981317007977188
+    }
+  }
+}

@@ -84,9 +84,9 @@
           "unit": "%"
         },
         {
-          "dev": 7.354951459807274,
+          "dev": 7.354951459809393,
           "dev_kind": "rel_pct",
-          "model": 9.805393194552861,
+          "model": 9.805393194553055,
           "name": "DHI illuminance, h=30deg (CIE 110, scene-mapped TL)",
           "passed": true,
           "reference": 9.133619885454387,
@@ -94,9 +94,9 @@
           "unit": "klx"
         },
         {
-          "dev": 3.368826356935678,
+          "dev": 3.368826356936878,
           "dev_kind": "rel_pct",
-          "model": 11.626026981954746,
+          "model": 11.626026981954881,
           "name": "DHI illuminance, h=60deg (CIE 110, scene-mapped TL)",
           "passed": true,
           "reference": 11.247130679233722,
@@ -153,9 +153,9 @@
           "unit": ""
         },
         {
-          "dev": 10.603568691688647,
+          "dev": 10.603568691689036,
           "dev_kind": "abs",
-          "model": 10.603568691688647,
+          "model": 10.603568691689036,
           "name": "RMS dev, theta<=60deg, h=45deg",
           "passed": true,
           "reference": 0.0,
@@ -163,9 +163,9 @@
           "unit": "%"
         },
         {
-          "dev": 33.002114790421324,
+          "dev": 33.002114790423775,
           "dev_kind": "abs",
-          "model": 33.002114790421324,
+          "model": 33.002114790423775,
           "name": "RMS dev, 60-75deg, h=45deg",
           "passed": false,
           "reference": 0.0,
@@ -173,9 +173,9 @@
           "unit": "%"
         },
         {
-          "dev": 76.51208820251058,
+          "dev": 76.51208820250993,
           "dev_kind": "abs",
-          "model": 76.51208820251058,
+          "model": 76.51208820250993,
           "name": "RMS dev, 75-90deg horizon, h=45deg",
           "passed": false,
           "reference": 0.0,
@@ -183,9 +183,9 @@
           "unit": "%"
         },
         {
-          "dev": 36.220885934072356,
+          "dev": 36.22088593407252,
           "dev_kind": "abs",
-          "model": 36.220885934072356,
+          "model": 36.22088593407252,
           "name": "RMS dev, whole sky, h=45deg",
           "passed": false,
           "reference": 0.0,
@@ -222,9 +222,9 @@
       "key": "check4",
       "metrics": [
         {
-          "dev": 0.0069929131909255106,
+          "dev": 0.006992913190930185,
           "dev_kind": "abs",
-          "model": 0.29825563388188747,
+          "model": 0.2982556338818922,
           "name": "mean delta x, horizon",
           "passed": true,
           "reference": 0.29126272069096204,
@@ -232,9 +232,9 @@
           "unit": "xy"
         },
         {
-          "dev": 0.009778421993781747,
+          "dev": 0.009778421993786151,
           "dev_kind": "abs",
-          "model": 0.3225319575942205,
+          "model": 0.3225319575942249,
           "name": "mean delta y, horizon",
           "passed": true,
           "reference": 0.3127535356004388,
@@ -242,9 +242,9 @@
           "unit": "xy"
         },
         {
-          "dev": 0.01701430819954815,
+          "dev": 0.01701430819955266,
           "dev_kind": "abs",
-          "model": 0.01701430819954815,
+          "model": 0.01701430819955266,
           "name": "RMS delta xy, horizon",
           "passed": true,
           "reference": 0.0,
@@ -252,9 +252,9 @@
           "unit": "xy"
         },
         {
-          "dev": 0.009764019499317683,
+          "dev": 0.009764019499320088,
           "dev_kind": "abs",
-          "model": 0.009764019499317683,
+          "model": 0.009764019499320088,
           "name": "RMS delta u'v', horizon",
           "passed": true,
           "reference": 0.0,
