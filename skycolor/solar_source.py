@@ -2036,6 +2036,27 @@ class SolarSource:
         self.n_points += len(x)
         return out
 
+    @staticmethod
+    def _aerosol_phases(atmo, phase_mu, wavelengths):
+        """Same-object layers share a pure phase query within this vertex batch.
+
+        Profiles/fractions remain separate and their addition order is unchanged.
+        The cache dies with this query: it cannot alias mutable scene state or
+        reuse phases at different apparent directions/wavelengths.
+        """
+        cache = {}
+        for layer in atmo.aerosols:
+            key = id(layer.aerosol)
+            if key not in cache:
+                value = np.asarray(layer.aerosol.phase(phase_mu.ravel(), wavelengths))
+                if value.ndim == 1:
+                    value = np.broadcast_to(value.reshape(phase_mu.shape+(1,)),
+                                            phase_mu.shape+(len(wavelengths),))
+                else:
+                    value = value.reshape(phase_mu.shape+(len(wavelengths),))
+                cache[key] = value
+            yield cache[key]
+
     def _scatter_coarse_chunk(self, x_chunk, backward_chunk, pos, directions,
                               weights, iw, wavelengths, atmo, ray_fraction,
                               aerosol_fractions, out):
@@ -2065,16 +2086,7 @@ class SolarSource:
             phase = p_ray[..., None] * ray_fraction[pos, None, :]
         else:
             phase = p_ray * ray_fraction[pos, None]
-        for j, layer in enumerate(atmo.aerosols):
-            aerosol_phase = np.asarray(
-                layer.aerosol.phase(phase_mu.ravel(), wavelengths))
-            if aerosol_phase.ndim == 1:
-                aerosol_phase = np.broadcast_to(
-                    aerosol_phase.reshape(phase_mu.shape + (1,)),
-                    phase_mu.shape + (len(wavelengths),))
-            else:
-                aerosol_phase = aerosol_phase.reshape(
-                    phase_mu.shape + (len(wavelengths),))
+        for j, aerosol_phase in enumerate(self._aerosol_phases(atmo, phase_mu, wavelengths)):
             if iw is None:
                 phase = phase + aerosol_phase * aerosol_fractions[pos, j, None, :]
             else:
@@ -2134,16 +2146,7 @@ class SolarSource:
             phase = p_ray[..., None] * ray_fraction[gpos, None, :]
         else:
             phase = p_ray * ray_fraction[gpos, None]
-        for j, layer in enumerate(atmo.aerosols):
-            aerosol_phase = np.asarray(
-                layer.aerosol.phase(phase_mu.ravel(), wavelengths))
-            if aerosol_phase.ndim == 1:
-                aerosol_phase = np.broadcast_to(
-                    aerosol_phase.reshape(phase_mu.shape + (1,)),
-                    phase_mu.shape + (len(wavelengths),))
-            else:
-                aerosol_phase = aerosol_phase.reshape(
-                    phase_mu.shape + (len(wavelengths),))
+        for j, aerosol_phase in enumerate(self._aerosol_phases(atmo, phase_mu, wavelengths)):
             if iw is None:
                 phase = phase + aerosol_phase * aerosol_fractions[gpos, j, None, :]
             else:

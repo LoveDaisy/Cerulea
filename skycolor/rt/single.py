@@ -39,7 +39,8 @@ _MAX_RAY_BLOCK = 32
 def integration_policy(n_gauss: int, chunk: int) -> dict:
     """Effective numerical policy (limits/indicators, not observed error)."""
     return dict(extinction_order=8, extinction_check_order=4,
-                outer_low_order=int(n_gauss), outer_high_order=max(6, 2*int(n_gauss)),
+                outer_low_order=int(n_gauss), outer_high_order=(7 if n_gauss == 3 else max(6, 2*int(n_gauss))),
+                outer_pair=('G3/K7' if n_gauss == 3 else 'Gauss/Gauss'),
                 relative_indicator=_VIEW_RTOL, tau_absolute_indicator=_TAU_ATOL,
                 ray_block_limit=min(int(chunk), _MAX_RAY_BLOCK), max_refinements=_MAX_REFINEMENTS,
                 max_segments_per_ray=_MAX_SEGMENTS_PER_RAY)
@@ -78,9 +79,24 @@ def _view_rules(order):
     whereas the full GL8 weights integrate [-1,1]. They are NOT distances.
     """
     gx, gw = np.polynomial.legendre.leggauss(8)
-    low, lw = np.polynomial.legendre.leggauss(order)
-    high, hw = np.polynomial.legendre.leggauss(max(6, 2*order))
-    nodes = np.concatenate([low, high])
+    if order == 3:
+        # G3/K7 share the three Gauss nodes: seven source evaluations give
+        # degree-5 and degree-11 rules, instead of nine for separate G3/G6.
+        # Standard Kronrod extension, validated by polynomial-moment tests.
+        nodes = np.array([-.96049126870802028342, -.77459666924148337704,
+                          -.43424374934680255800, 0., .43424374934680255800,
+                          .77459666924148337704, .96049126870802028342])
+        lw = np.array([0., 5/9, 0., 8/9, 0., 5/9, 0.])
+        hw = np.array([.10465622602646726519, .26848808986833344073,
+                       .40139741477596222291, .45091653865847414235,
+                       .40139741477596222291, .26848808986833344073,
+                       .10465622602646726519])
+    else:
+        low, low_w = np.polynomial.legendre.leggauss(order)
+        high, high_w = np.polynomial.legendre.leggauss(max(6, 2*order))
+        nodes = np.concatenate([low, high])
+        lw = np.r_[low_w, np.zeros(len(high))]
+        hw = np.r_[np.zeros(order), high_w]
     projection = (np.polynomial.legendre.legvander(gx, 7)
                   * (2*np.arange(8)+1)[None, :] * gw[:, None]/2.)
     integrals = []
@@ -200,8 +216,8 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
         before = cumulative-full-offset[ray]
         tau = before[:, None, :] + partial
         base = unattenuated*np.exp(-tau)
-        low = np.einsum('igw,g->iw', base[:, :order], lw)
-        high = np.einsum('igw,g->iw', base[:, order:], hw)
+        low = np.einsum('igw,g->iw', base, lw)
+        high = np.einsum('igw,g->iw', base, hw)
         error = abs(high-low)
         total, errors, tau_errors = (np.zeros((nr, nw)) for _ in range(3))
         np.add.at(total, ray, high)
@@ -243,7 +259,9 @@ def sky_radiance(atmo, sun_zenith_deg: float, view_zenith_deg, view_azimuth_deg,
     """Single-scattered radiance (n_view,n_wl), W m^-2 sr^-1 nm^-1.
 
     ``n_gauss`` is the base outer Gauss order per refined shell segment. Its
-    paired rule has max(6,2*n_gauss) points; local bisection resolves both view
+    default paired rule is G3/K7 (shared nodes, degree 5/11); non-default
+    orders use separate Gauss rules of order n_gauss/max(6,2*n_gauss).
+    Local bisection resolves both view
     extinction and solar/source variation. Explicit low orders still refine.
     ``chunk`` is a ray-block upper bound, not an accuracy knob. Internal blocks
     cap at 32 rays to bound spectral/source temporaries. Exhausted refinement

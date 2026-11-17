@@ -87,6 +87,59 @@ def test_actual_tau_at_every_source_node(monkeypatch, zenith):
     assert positions
 
 
+def test_phase_reuse_is_only_within_same_object_and_query():
+    from skycolor.solar_source import SolarSource
+    class Aerosol:
+        calls = 0
+        def phase(self, mu, wl):
+            self.calls += 1
+            return np.asarray(mu)[:, None]+np.asarray(wl)[None, :]
+    shared, distinct = Aerosol(), Aerosol()
+    atmo = SimpleNamespace(aerosols=[SimpleNamespace(aerosol=a)
+                                    for a in [shared, shared, distinct]])
+    phases = list(SolarSource._aerosol_phases(atmo, np.array([[.1, .2]]), [450., 550.]))
+    assert phases[0] is phases[1]
+    assert shared.calls == distinct.calls == 1
+    assert np.array_equal(phases[0], phases[2])
+    list(SolarSource._aerosol_phases(atmo, np.array([[.3, .4]]), [450., 550.]))
+    assert shared.calls == distinct.calls == 2
+
+
+@pytest.mark.slow(reason='cost: estimated 15 s cold source; exact same-object phase-reuse anchor')
+def test_phase_reuse_is_bitwise_at_coarse_and_contact_points(monkeypatch):
+    from skycolor import presets
+    from skycolor.solar_source import SolarSource
+    atmo = presets.dusty(np.array([450., 550., 650.]))
+    assert atmo.aerosols[0].aerosol is atmo.aerosols[1].aerosol
+    source = SolarSource(atmo, 90., 0.)
+    xyz = np.array([[0., 0., R_EARTH], [0., 0., R_EARTH+10000.]])
+    backward = np.tile([0., 0., 1.], (2, 1))
+    rf = np.full((2, 3), .4)
+    af = np.broadcast_to(np.array([.2, .4])[None, :, None], (2, 2, 3))
+    assert source._classify_points(xyz)[0].tolist() == [True, False]
+    def uncached(atmo, mu, wavelengths):
+        for layer in atmo.aerosols:
+            yield np.asarray(layer.aerosol.phase(mu.ravel(), wavelengths)).reshape(
+                mu.shape+(len(wavelengths),))
+    for iw in [None, 1]:
+        fractions = dict(ray_fraction=rf if iw is None else rf[:, iw],
+                         aerosol_fractions=af if iw is None else af[..., iw])
+        cached = source.scatter(xyz, backward, iw=iw, **fractions)
+        with monkeypatch.context() as m:
+            m.setattr(SolarSource, '_aerosol_phases', staticmethod(uncached))
+            legacy = source.scatter(xyz, backward, iw=iw, **fractions)
+        assert np.array_equal(cached, legacy)
+
+
+def test_default_nested_pair_polynomial_moments():
+    _, _, nodes, low, high, _ = single._view_rules(3)
+    assert len(nodes) == 7
+    for degree, weights in [(5, low), (11, high)]:
+        for k in range(degree+1):
+            exact = 0. if k % 2 else 2./(k+1)
+            assert np.dot(weights, nodes**k) == pytest.approx(exact, rel=0., abs=5e-16)
+
+
 def test_prefix_integrates_polynomials_to_real_nodes():
     gx, gw, nodes, _, _, prefix = single._view_rules(3)
     for k in range(8):
