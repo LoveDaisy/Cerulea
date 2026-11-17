@@ -638,7 +638,21 @@ polynomial and migration-contract anchors are fast; the full-spectrum
 chunk/subset and source-phase bitwise checks are author-marked slow. Dynamic
 research-boundary inventory cases also grow with new validation/test modules.
 
-Native macOS full-tier listing, three fast listings, weight regeneration and the
-final formal pair are pending at this checkpoint. No old timing or certification
-is relabelled as a measurement of this numerical tree. Numerical/consumer/cost
-proofs are separate in [SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).
+Native macOS measurements used source `7510be4`, BLAS threads=1, 12-worker
+xdist/loadgroup, and `nice=10`; each command had an owned-process-group deadline
+(full 900 s, fast 300 s). The full listing executed **634 items, zero skips**:
+**633 passed +1 expected slow-mirror failure**, 509.108 s outer (508.88 s pytest).
+`make_scheduling_weights.py` accepted exactly that documented transition and no
+other failure. All golden/behaviour tests passed with unchanged assertions.
+
+The three exhaustive fast listings each passed **439**, with outer walls
+**58.853 /54.075 /38.365 s** (pytest 58.54/53.84/38.15). This is a loaded window,
+not quiet certification: post-command one-minute load averages ranged 39.7–79.4.
+The generator wrote **17 module groups, 271 individual nodes, 4838.1 s total**,
+slow mirror **195**, informational **`fast_predicted_wall_s=241.31`**. It did not
+change markers, budgets or tolerances. [Raw listings and execution metadata](data/single_view_integration/software/initial/execution.json)
+retain their actual source identity, commands, wall/deadline and load readings.
+
+The final two-run full-tier formal pair is pending on the regenerated table.
+Numerical/consumer/cost proofs remain separate in
+[SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).
