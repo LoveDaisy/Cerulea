@@ -38,6 +38,8 @@ class Case:
     truncate: bool = True
     horizontal: bool = False
     coarse: bool = False
+    wavelengths: tuple | None = None
+    views: tuple | None = None
 
     def atmosphere(self):
         kwargs = {}
@@ -45,8 +47,9 @@ class Case:
             kwargs['aod'] = self.aod
         if self.ozone is not None:
             kwargs['ozone_du'] = self.ozone
-        a = getattr(presets, self.preset)(
-            np.array([450., 550., 650.]) if self.coarse else WL_COARSE, **kwargs)
+        wavelengths = (np.asarray(self.wavelengths) if self.wavelengths is not None else
+                       np.array([450., 550., 650.]) if self.coarse else WL_COARSE)
+        a = getattr(presets, self.preset)(wavelengths, **kwargs)
         if self.horizontal:
             l = a.aerosols[0]
             a.aerosols = [AerosolLayer(l.aerosol, l.aod550, l.profile,
@@ -59,6 +62,8 @@ class Case:
         return a
 
     def directions(self):
+        if self.views is not None:
+            return np.asarray(self.views, float)
         if self.coarse:
             return np.array([(z, a) for z in [85., 89., 89.5, 90.] for a in [0., 90., 180.]])
         result = [(0., 0.), (60., 90.), (89., 0.), (90., 180.)]
@@ -80,6 +85,19 @@ def cases():
                Case('horizontal', 'clear', .125, .3, horizontal=True)]
     result += [Case(f'original-{h:g}', 'clear', h, .3, 0., coarse=True)
                for h in [0., .0625, .125, .1875, .25]]
+    wl7 = (400., 450., 500., 550., 600., 650., 700.)
+    mie_views = ((0., 0.), (20., 90.), (45., 180.), (70., 270.))
+    result += [Case('anchor-clear-direction', 'clear', 10., .05, views=((60., 120.),)),
+               Case('anchor-dome', 'clear', 12., .05, wavelengths=wl7,
+                    views=tuple((z, a) for z in np.linspace(0., 90., 4)
+                                for a in np.linspace(0., 180., 5))),
+               Case('anchor-cloud-clear', 'pristine', 15., wavelengths=wl7, views=((45., 135.),)),
+               Case('anchor-twilight', 'clear', -6., .05, wavelengths=wl7,
+                    views=((0., 0.), (30., 90.), (70., 180.))),
+               Case('anchor-altitude', 'clear', 5., .05, altitude=2.4,
+                    wavelengths=wl7, views=((45., 135.),)),
+               Case('anchor-mie-clear', 'clear', 10., .05, views=mie_views),
+               Case('anchor-mie-dusty', 'dusty', 10., views=mie_views)]
     return result
 
 
@@ -226,15 +244,25 @@ def consumers(case, out, baseline_dir):
 def bench(case, out):
     # The solve population is 19x37, NOT the output image's 320x140 pixels.
     from skycolor.render import solve_dome, render_result
+    from skycolor.solar_source import SolarSource
+    from unittest.mock import patch
+    samples = []
+    class CountedSource(SolarSource):
+        def scatter(self, xyz, directions, **kwargs):
+            samples.append(len(xyz))
+            return super().scatter(xyz, directions, **kwargs)
     atmo = case.atmosphere()
     records = []
     for approximation in ['spherical-single', 'hybrid-sos']:
-        solves, displays = [], []
+        solves, displays, counts = [], [], []
         for iteration in range(4):
+            samples.clear()
             t = time.perf_counter()
-            presentation = solve_dome(atmo, case.sun, n_zenith=19, n_azimuth=37,
-                                      approximation=approximation)
+            with patch('skycolor.rt.single.SolarSource', CountedSource):
+                presentation = solve_dome(atmo, case.sun, n_zenith=19, n_azimuth=37,
+                                          approximation=approximation)
             solves.append(time.perf_counter()-t)
+            counts.append(dict(source_positions=sum(samples), source_calls=len(samples)))
             t = time.perf_counter()
             image = render_result(presentation, camera='perspective', size=(320, 140),
                                   pitch_deg=14., hfov_deg=100., yaw_deg=180.)
@@ -246,6 +274,7 @@ def bench(case, out):
             print(case.name, approximation, iteration, solves[-1], flush=True)
         np.save(out/f'{approximation}-image.npy', image)
         records.append(dict(approximation=approximation, solve_s=solves, display_s=displays,
+                            samples=counts, peak_ru_maxrss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                             warm_median_s=float(np.median(solves[1:])),
                             warm_range_s=[min(solves[1:]), max(solves[1:])]))
     dirs = np.array([[90., 0.], [89., 180.]])
@@ -255,7 +284,11 @@ def bench(case, out):
         sky_radiance(atmo, 90.-case.sun, dirs[:, 0], dirs[:, 1], chunk=1)
         rays.append((time.perf_counter()-t)/len(dirs))
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return dict(status='passed', records=records, difficult_ray_s=rays,
+    single_peak_bytes = records[0]['peak_ru_maxrss']*(1 if sys.platform == 'darwin' else 1024)
+    gates = dict(single_warm_30s=records[0]['warm_median_s'] <= 30.,
+                 difficult_ray_2s=float(np.median(rays)) <= 2., single_peak_1GiB=single_peak_bytes <= 2**30)
+    return dict(status='passed' if all(gates.values()) else 'failed', gates=gates,
+                records=records, difficult_ray_s=rays,
                 ru_maxrss=rss, rss_unit='bytes' if sys.platform == 'darwin' else 'KiB')
 
 

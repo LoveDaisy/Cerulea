@@ -33,7 +33,7 @@ _VIEW_RTOL = 2e-5
 _TAU_ATOL = 1e-8
 _MAX_REFINEMENTS = 18
 _MAX_SEGMENTS_PER_RAY = 16384
-_MAX_RAY_BLOCK = 64
+_MAX_RAY_BLOCK = 32
 
 
 def integration_policy(n_gauss: int, chunk: int) -> dict:
@@ -130,10 +130,9 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
         return np.zeros((nr, nw))
     gx, gw, nodes, lw, hw, prefix = _view_rules(order)
     cx, cw = np.polynomial.legendre.leggauss(4)
-    def evaluate(left, right, which_ray):
-        # Interval-local invariants survive refinement elsewhere on a ray.
-        # In particular, illumination has no dependence on the observer-side
-        # cumulative optical depth. Only newly created children pay for it.
+    def evaluate_extinction(left, right, which_ray):
+        # Resolve cheap coefficient integrals BEFORE paying for illumination.
+        # A density/table kink must not force repeated solar-source sampling.
         half, mid = (right-left)/2., (right+left)/2.
         ext = _local(atmo, _positions(mid[:, None]+half[:, None]*gx,
                                      which_ray, direction, r0, d0), optics)[0]
@@ -142,6 +141,12 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
                                             which_ray, direction, r0, d0), optics)[0]
         full_error = abs(full - np.einsum('igw,g->iw', coarse_ext, cw)*half[:, None])
         partial = np.einsum('ng,igw->inw', prefix, ext)*half[:, None, None]
+        return full, full_error, partial
+
+    def evaluate_source(left, right, which_ray):
+        # Interval-local illumination survives refinement elsewhere on a ray;
+        # only its observer-side prefix changes, not its physical source.
+        half, mid = (right-left)/2., (right+left)/2.
         u = mid[:, None] + half[:, None]*nodes
         xyz = _positions(u, which_ray, direction, r0, d0)
         _, sca, rf, af = _local(atmo, xyz, optics)
@@ -151,9 +156,40 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
             iw=None, ray_fraction=rf.reshape(-1, nw),
             aerosol_fractions=af.reshape(len(left)*len(nodes), len(optics), nw),
         ).reshape(len(left), len(nodes), nw)
-        return full, full_error, partial, sca*light*half[:, None, None]
+        return sca*light*half[:, None, None]
 
-    full, full_error, partial, unattenuated = evaluate(lo, hi, ray)
+    def bisect(selected):
+        repeat = np.where(selected, 2, 1)
+        left, right, indices = np.repeat(lo, repeat), np.repeat(hi, repeat), np.repeat(ray, repeat)
+        first = np.cumsum(repeat)-repeat
+        middle = (lo+hi)/2.
+        right[first[selected]] = middle[selected]
+        left[first[selected]+1] = middle[selected]
+        return left, right, indices, repeat, np.repeat(selected, repeat)
+
+    full, full_error, partial = evaluate_extinction(lo, hi, ray)
+    for iteration in range(_MAX_REFINEMENTS+1):
+        tau_errors = np.zeros((nr, nw))
+        np.add.at(tau_errors, ray, full_error)
+        bad_tau = np.any(tau_errors > _TAU_ATOL, axis=1)
+        if not np.any(bad_tau):
+            break
+        counts = np.bincount(ray, minlength=nr)
+        split = bad_tau[ray] & np.any(full_error > _TAU_ATOL/(2*counts[ray, None]), axis=1)
+        if (iteration == _MAX_REFINEMENTS or not np.any(split)
+                or np.any(counts+np.bincount(ray[split], minlength=nr) > _MAX_SEGMENTS_PER_RAY)):
+            raise RuntimeError('single view integration did not converge within refinement limit')
+        new_lo, new_hi, new_ray, repeat, children = bisect(split)
+        updated = evaluate_extinction(new_lo[children], new_hi[children], new_ray[children])
+        cached = []
+        for old, new in zip((full, full_error, partial), updated):
+            values = np.repeat(old, repeat, axis=0)
+            values[children] = new
+            cached.append(values)
+        full, full_error, partial = cached
+        lo, hi, ray = new_lo, new_hi, new_ray
+
+    unattenuated = evaluate_source(lo, hi, ray)
     for iteration in range(_MAX_REFINEMENTS+1):
         # Segmented prefix sums: no cross-ray optical depth and no integration
         # over a repeated/zero-length boundary. Subtraction only resets rays.
@@ -186,15 +222,11 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
                 or np.any(counts + np.bincount(ray[split], minlength=nr)
                           > _MAX_SEGMENTS_PER_RAY)):
             raise RuntimeError('single view integration did not converge within refinement limit')
-        # Repeat only the selected intervals; preserves ray/path ordering.
-        repeat = np.where(split, 2, 1)
-        new_lo, new_hi, new_ray = np.repeat(lo, repeat), np.repeat(hi, repeat), np.repeat(ray, repeat)
-        first = np.cumsum(repeat)-repeat
-        mid = (lo+hi)/2.
-        new_hi[first[split]] = mid[split]
-        new_lo[first[split]+1] = mid[split]
-        children = np.repeat(split, repeat)
-        updated = evaluate(new_lo[children], new_hi[children], new_ray[children])
+        # Repeat only selected intervals; preserve ray/path ordering and all
+        # unchanged local integrals. Prefix sums above are never cached.
+        new_lo, new_hi, new_ray, repeat, children = bisect(split)
+        left, right, indices = new_lo[children], new_hi[children], new_ray[children]
+        updated = (*evaluate_extinction(left, right, indices), evaluate_source(left, right, indices))
         cached = []
         for old, new in zip((full, full_error, partial, unattenuated), updated):
             values = np.repeat(old, repeat, axis=0)
@@ -214,7 +246,7 @@ def sky_radiance(atmo, sun_zenith_deg: float, view_zenith_deg, view_azimuth_deg,
     paired rule has max(6,2*n_gauss) points; local bisection resolves both view
     extinction and solar/source variation. Explicit low orders still refine.
     ``chunk`` is a ray-block upper bound, not an accuracy knob. Internal blocks
-    cap at 64 rays to bound spectral/source temporaries. Exhausted refinement
+    cap at 32 rays to bound spectral/source temporaries. Exhausted refinement
     raises RuntimeError, never silently returns the old/under-resolved kernel.
     These indicators are not a rigorous all-profile or physical error bound.
     """
