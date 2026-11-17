@@ -1,0 +1,26 @@
+{
+  "name": "anchor-cloud-clear",
+  "preset": "pristine",
+  "sun": 15.0,
+  "aod": null,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false,
+  "wavelengths": [
+    400.0,
+    450.0,
+    500.0,
+    550.0,
+    600.0,
+    650.0,
+    700.0
+  ],
+  "views": [
+    [
+      45.0,
+      135.0
+    ]
+  ]
+}

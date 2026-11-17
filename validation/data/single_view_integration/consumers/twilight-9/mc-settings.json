@@ -1,0 +1,43 @@
+{
+  "options": {
+    "sun_zenith_deg": 99.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "spherical-mc",
+    "n_gauss": 3,
+    "chunk": 512,
+    "quality": "low",
+    "seed": 1729,
+    "grid": null
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    },
+    "mc": {
+      "quality": "low",
+      "seed": 1729,
+      "grid": null,
+      "n_zen_run": 6,
+      "n_az_run": 8,
+      "n_anchor_run": 5,
+      "n_photons_run": 3999984,
+      "bandwidth": 0.06981317007977188
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "original-0.0625",
+  "preset": "clear",
+  "sun": 0.0625,
+  "aod": 0.3,
+  "ozone": 0.0,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": true
+}

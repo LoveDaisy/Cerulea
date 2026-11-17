@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "approximation": "spherical-single",
+  "options": {
+    "sun_zenith_deg": 90.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": false,
+    "approximation": "spherical-single",
+    "n_gauss": 3,
+    "chunk": 512
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    }
+  },
+  "wall_s": 10.276228270027786
+}

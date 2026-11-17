@@ -1,0 +1,30 @@
+{
+  "name": "anchor-mie-dusty",
+  "preset": "dusty",
+  "sun": 10.0,
+  "aod": null,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false,
+  "wavelengths": null,
+  "views": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      20.0,
+      90.0
+    ],
+    [
+      45.0,
+      180.0
+    ],
+    [
+      70.0,
+      270.0
+    ]
+  ]
+}

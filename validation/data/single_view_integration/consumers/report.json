@@ -1,0 +1,1848 @@
+{
+  "mode": "consumers",
+  "cases": {
+    "pristine-60": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 30.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 9,
+          "converged": true
+        }
+      },
+      "exposure": 0.0587211719653221,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.026792389019680327,
+          "max_active_channel_relative": 0.05544151448056014,
+          "max_absolute": 0.00435249093776513,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.02691508454988695,
+          "display_max_codes": [
+            2.5060213433442775,
+            1.8607497898439007
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.017574263352060093,
+          "max_active_channel_relative": 0.0261799265581147,
+          "max_absolute": 0.00435249093776513,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.0176722780390539,
+          "display_max_codes": [
+            1.4117847812946738,
+            0.6561515721611033
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.017574263352060093,
+          "max_active_channel_relative": 0.0261799265581147,
+          "max_absolute": 0.00435249093776513,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.0176722780390539,
+          "display_max_codes": [
+            1.4117847812946738,
+            0.6561515721611033
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 8.315097015991341
+    },
+    "clear-30": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 60.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 0.022935464251657347,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {
+        "routes.npz:cloud_component": true,
+        "routes.npz:external_total": true,
+        "routes.npz:cloud_only": true,
+        "routes.npz:plane_total": true
+      },
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.05587088523408751,
+          "max_active_channel_relative": 0.13737629052893716,
+          "max_absolute": 0.01609424437871565,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.056774143680057544,
+          "display_max_codes": [
+            3.722418578815589,
+            5.635553704658073
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.03235963096155073,
+          "max_active_channel_relative": 0.0443696847056724,
+          "max_absolute": 0.01609424437871565,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.03459488803099368,
+          "display_max_codes": [
+            2.38015147331835,
+            0.8970561410270783
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.03235963096155073,
+          "max_active_channel_relative": 0.0443696847056724,
+          "max_absolute": 0.01609424437871565,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.03459488803099368,
+          "display_max_codes": [
+            2.38015147331835,
+            0.8970561410270783
+          ]
+        },
+        "routes.npz:cloud_total": {
+          "max_relative_l2": 0.0002738726153748931,
+          "max_active_channel_relative": 0.001040562003473282,
+          "max_absolute": 3.73463921421735e-05,
+          "zero_reference_nonzero_actual": 0
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 8.259388303966261
+    },
+    "clear-aod30-du0-sun0": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 90.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 1.7366966699963537,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.21140044716709258,
+          "max_active_channel_relative": 0.6449623286831199,
+          "max_absolute": 0.00015823675660385896,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.32294593893600676,
+          "display_max_codes": [
+            2.3791280169455304,
+            10.143912859994908
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.010926499007383525,
+          "max_active_channel_relative": 0.024328016970314344,
+          "max_absolute": 0.0001582367566038594,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011203596952883477,
+          "display_max_codes": [
+            0.5164523433553841,
+            0.11582922685105856
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.010926499007383525,
+          "max_active_channel_relative": 0.024328016970314344,
+          "max_absolute": 0.0001582367566038594,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011203596952883477,
+          "display_max_codes": [
+            0.5164523433553841,
+            0.11582922685105856
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 7.046718603000045
+    },
+    "clear-aod30-du0-sun0.125": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.875,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 1.646324674037479,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.2029913403670189,
+          "max_active_channel_relative": 0.6343507029873626,
+          "max_absolute": 0.00018806288967011787,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.30985633136730706,
+          "display_max_codes": [
+            2.3867284925284316,
+            11.31361084767879
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.010878385991348877,
+          "max_active_channel_relative": 0.02583677772098143,
+          "max_absolute": 0.00018806288967011808,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011157804504471165,
+          "display_max_codes": [
+            0.5172621132577532,
+            0.11827323943874202
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.010878385991348877,
+          "max_active_channel_relative": 0.02583677772098143,
+          "max_absolute": 0.00018806288967011808,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011157804504471165,
+          "display_max_codes": [
+            0.5172621132577532,
+            0.11827323943874202
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.752720770018641
+    },
+    "clear-aod30-du0-sun0.25": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.75,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 1.531209275468332,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.1937020868934924,
+          "max_active_channel_relative": 0.595261890215886,
+          "max_absolute": 0.0002243739839114078,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.29361226735122753,
+          "display_max_codes": [
+            2.3962699552502382,
+            12.54181019142917
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.010927583593236333,
+          "max_active_channel_relative": 0.027523923765106373,
+          "max_absolute": 0.00022437398391140714,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011109423367596972,
+          "display_max_codes": [
+            0.5219857119726795,
+            0.12062288357647111
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.010927583593236333,
+          "max_active_channel_relative": 0.027523923765106373,
+          "max_absolute": 0.00022437398391140714,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011109423367596972,
+          "display_max_codes": [
+            0.5219857119726795,
+            0.12062288357647111
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.443015189026482
+    },
+    "clear-aod30-du300-sun0": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 90.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 2.6855048971540034,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.21067219092246112,
+          "max_active_channel_relative": 0.6449714893724796,
+          "max_absolute": 0.0001530419623484102,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.31865407115290706,
+          "display_max_codes": [
+            2.8253677420939267,
+            10.677810040646328
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.01100902418783274,
+          "max_active_channel_relative": 0.024429787504463975,
+          "max_absolute": 0.00015304196234840976,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011400739760243835,
+          "display_max_codes": [
+            0.6058603335850465,
+            0.13824591939077424
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.01100902418783274,
+          "max_active_channel_relative": 0.024429787504463975,
+          "max_absolute": 0.00015304196234840976,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011400739760243835,
+          "display_max_codes": [
+            0.6058603335850465,
+            0.13824591939077424
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.741474261041731
+    },
+    "clear-aod30-du300-sun0.125": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.875,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 2.524927890277571,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.20227880674728213,
+          "max_active_channel_relative": 0.6343543665235157,
+          "max_absolute": 0.00018195198553248024,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.3057830315217623,
+          "display_max_codes": [
+            2.825386596842199,
+            11.862246058848013
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.011612973980525234,
+          "max_active_channel_relative": 0.025938152171469147,
+          "max_absolute": 0.00018195198553247992,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011357442450507115,
+          "display_max_codes": [
+            0.6049983007739801,
+            0.14075422986174702
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.011612973980525234,
+          "max_active_channel_relative": 0.025938152171469147,
+          "max_absolute": 0.00018195198553247992,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011357442450507115,
+          "display_max_codes": [
+            0.6049983007739801,
+            0.14075422986174702
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.782081993005704
+    },
+    "clear-aod30-du300-sun0.25": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.75,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 2.351478497078684,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.193012083714226,
+          "max_active_channel_relative": 0.5952616829732211,
+          "max_absolute": 0.00021715729337074235,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.2898752688388427,
+          "display_max_codes": [
+            2.8270893992451915,
+            13.182386177345036
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.012739796572529912,
+          "max_active_channel_relative": 0.02762488840366914,
+          "max_absolute": 0.00021715729337074344,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011311583962326906,
+          "display_max_codes": [
+            0.6067313994802886,
+            0.14310475390624855
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.012739796572529912,
+          "max_active_channel_relative": 0.02762488840366914,
+          "max_absolute": 0.00021715729337074344,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011311583962326906,
+          "display_max_codes": [
+            0.6067313994802886,
+            0.14310475390624855
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.86585506395204
+    },
+    "hazy-3": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 87.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 12,
+          "converged": true
+        }
+      },
+      "exposure": 0.23232631964816894,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.22568925198094775,
+          "max_active_channel_relative": 0.8855785611846666,
+          "max_absolute": 0.0077913407232829135,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.3249212000252782,
+          "display_max_codes": [
+            12.355926061724576,
+            6.229533508137298
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.05855993684680391,
+          "max_active_channel_relative": 0.060917972617692634,
+          "max_absolute": 0.0077913407232829135,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04782685744879667,
+          "display_max_codes": [
+            2.8072889516519295,
+            3.0207105178138365
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.05855993684680391,
+          "max_active_channel_relative": 0.060917972617692634,
+          "max_absolute": 0.0077913407232829135,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04782685744879667,
+          "display_max_codes": [
+            2.8072889516519295,
+            3.0207105178138365
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 7.181132661004085
+    },
+    "dusty-1": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 8,
+          "converged": true
+        }
+      },
+      "exposure": 2.994651890164359,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.27475180907422186,
+          "max_active_channel_relative": 0.39601101123142224,
+          "max_absolute": 7.504502244712915e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.2808865981417663,
+          "display_max_codes": [
+            3.8271060206319785,
+            6.385542392805623
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.012951826572236792,
+          "max_active_channel_relative": 0.013889976418851606,
+          "max_absolute": 7.504502244712937e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.013210743414667655,
+          "display_max_codes": [
+            0.7574761187319901,
+            0.17360273294136308
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.012951826572236792,
+          "max_active_channel_relative": 0.013889976418851606,
+          "max_absolute": 7.504502244712937e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.013210743414667655,
+          "display_max_codes": [
+            0.7574761187319901,
+            0.17360273294136308
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 93.66887730994495
+    },
+    "twilight-6": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 96.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 9,
+          "converged": true
+        }
+      },
+      "exposure": 99.07838123416012,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.048701120439268934,
+          "max_active_channel_relative": 0.22944002094061536,
+          "max_absolute": 3.4518338192243074e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.07472350096077243,
+          "display_max_codes": [
+            3.92055452620971,
+            1.5024655885329818
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.047403943031676055,
+          "max_active_channel_relative": 0.08297398089539916,
+          "max_absolute": 3.4518338192243074e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.06878727974640568,
+          "display_max_codes": [
+            3.1913610542315505,
+            2.3929811184785525
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.047403943031676055,
+          "max_active_channel_relative": 0.08297398089539916,
+          "max_absolute": 3.4518338192243074e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.06878727974640568,
+          "display_max_codes": [
+            3.1913610542315505,
+            2.3929811184785525
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 7.056498471996747
+    },
+    "twilight-9": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 99.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 9,
+          "converged": true
+        }
+      },
+      "exposure": 1159.8788646653527,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {
+        "mc.npz:multiple": true,
+        "mc.npz:stderr": true
+      },
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.04887599660872963,
+          "max_active_channel_relative": 0.22985937456055375,
+          "max_absolute": 3.915013730616462e-06,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.07709639913954629,
+          "display_max_codes": [
+            8.75237292966064,
+            9.717733432240824
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.048842025057144384,
+          "max_active_channel_relative": 0.152843442492361,
+          "max_absolute": 3.915013730616462e-06,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.07697770068707123,
+          "display_max_codes": [
+            7.6830589755590095,
+            8.429873422607619
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.048842025057144384,
+          "max_active_channel_relative": 0.152843442492361,
+          "max_absolute": 3.915013730616462e-06,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.07697770068707123,
+          "display_max_codes": [
+            7.6830589755590095,
+            8.429873422607619
+          ]
+        },
+        "mc.npz:total": {
+          "max_relative_l2": 0.042114248403707824,
+          "max_active_channel_relative": 0.22985937456055375,
+          "max_absolute": 3.915013730616462e-06,
+          "zero_reference_nonzero_actual": 0
+        },
+        "mc.npz:single": {
+          "max_relative_l2": 0.04887599660872963,
+          "max_active_channel_relative": 0.22985937456055375,
+          "max_absolute": 3.915013730616462e-06,
+          "zero_reference_nonzero_actual": 0
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 71.0616879130248
+    },
+    "high-sun0": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 90.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 8,
+          "converged": true
+        }
+      },
+      "exposure": 0.15432917010483244,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.04216400623478298,
+          "max_active_channel_relative": 0.22403616723759626,
+          "max_absolute": 0.003908493805121621,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.061101635952108664,
+          "display_max_codes": [
+            4.86899769043144,
+            4.708794456213134
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.039641851499480775,
+          "max_active_channel_relative": 0.07718718404970772,
+          "max_absolute": 0.003908493805121621,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.05479417266346918,
+          "display_max_codes": [
+            3.008668530259749,
+            1.1577031688321937
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.039641851499480775,
+          "max_active_channel_relative": 0.07718718404970772,
+          "max_absolute": 0.003908493805121621,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.05479417266346918,
+          "display_max_codes": [
+            3.008668530259749,
+            1.1577031688321937
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.85088518098928
+    },
+    "high-sun-6": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 96.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 7,
+          "converged": true
+        }
+      },
+      "exposure": 16.824161346553826,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.03374909103559331,
+          "max_active_channel_relative": 0.19073745073849088,
+          "max_absolute": 6.203994047344159e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.054905154650247735,
+          "display_max_codes": [
+            4.026275127154733,
+            3.484927581299596
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.03345636659055668,
+          "max_active_channel_relative": 0.09668819060773924,
+          "max_absolute": 6.203994047344159e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.053923729075609945,
+          "display_max_codes": [
+            3.4585842996233422,
+            2.7756892427557918
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.03345636659055668,
+          "max_active_channel_relative": 0.09668819060773924,
+          "max_absolute": 6.203994047344159e-05,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.053923729075609945,
+          "display_max_codes": [
+            3.4585842996233422,
+            2.7756892427557918
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 8.985463457007427
+    },
+    "observer-only": {
+      "status": "passed",
+      "approximation": "spherical-single",
+      "options": {
+        "sun_zenith_deg": 90.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": false,
+        "approximation": "spherical-single",
+        "n_gauss": 3,
+        "chunk": 512
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        }
+      },
+      "exposure": 0.18209706006527906,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.07383167742763277,
+          "max_active_channel_relative": 0.47649000696047417,
+          "max_absolute": 0.009811421598644593,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.11175989719438449,
+          "display_max_codes": [
+            5.812825321479466,
+            5.6823534789792
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.07383167742763277,
+          "max_active_channel_relative": 0.47649000696047417,
+          "max_absolute": 0.009811421598644593,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.11175989719438449,
+          "display_max_codes": [
+            5.812825321479466,
+            5.6823534789792
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.07383167742763277,
+          "max_active_channel_relative": 0.47649000696047417,
+          "max_absolute": 0.009811421598644593,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.11175989719438449,
+          "display_max_codes": [
+            5.812825321479466,
+            5.6823534789792
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 7.246055220020935
+    },
+    "horizontal": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.875,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "exposure": 2.512354635072261,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.1844427291695654,
+          "max_active_channel_relative": 0.6322942564167794,
+          "max_absolute": 0.00036038075081891224,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.27784897044562584,
+          "display_max_codes": [
+            7.901419621552518,
+            14.40112146004067
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.027682534776656862,
+          "max_active_channel_relative": 0.04368581936049386,
+          "max_absolute": 0.0003603807508189127,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011357306042964468,
+          "display_max_codes": [
+            1.2742970477582072,
+            0.6580136281094018
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.027682534776656862,
+          "max_active_channel_relative": 0.04368581936049386,
+          "max_absolute": 0.0003603807508189127,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.011357306042964468,
+          "display_max_codes": [
+            1.2742970477582072,
+            0.6580136281094018
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 8.185480246960651
+    },
+    "original-0": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 90.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 1.022968344692433,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.32519152430838366,
+          "max_active_channel_relative": 0.6633869804785105,
+          "max_absolute": 0.0009148544631213153,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.34358707479029416,
+          "display_max_codes": [
+            11.325665353999092,
+            9.525923144515664
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.05234983700518051,
+          "max_active_channel_relative": 0.05823955690244092,
+          "max_absolute": 0.0009148544631213153,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.040178729720552225,
+          "display_max_codes": [
+            2.3299084015038933,
+            3.3844199168232985
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.05234983700518051,
+          "max_active_channel_relative": 0.05823955690244092,
+          "max_absolute": 0.0009148544631213153,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.040178729720552225,
+          "display_max_codes": [
+            2.3299084015038933,
+            3.3844199168232985
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.357897196023259
+    },
+    "original-0.0625": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.9375,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 0.9800333333359695,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.32039738996158434,
+          "max_active_channel_relative": 0.6617906153609414,
+          "max_absolute": 0.0009615457783300682,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.33870689406099475,
+          "display_max_codes": [
+            11.298799322278,
+            9.584948897962803
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.05253129461255445,
+          "max_active_channel_relative": 0.05825901652792804,
+          "max_absolute": 0.0009615457783300682,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.040555925737755,
+          "display_max_codes": [
+            2.318734081612033,
+            3.3989193835038116
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.05253129461255445,
+          "max_active_channel_relative": 0.05825901652792804,
+          "max_absolute": 0.0009615457783300682,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.040555925737755,
+          "display_max_codes": [
+            2.318734081612033,
+            3.3989193835038116
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.300850523984991
+    },
+    "original-0.125": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.875,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 0.9390446065596403,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.31436992947077824,
+          "max_active_channel_relative": 0.6586558344112936,
+          "max_absolute": 0.0010095278820793866,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.33251624200462243,
+          "display_max_codes": [
+            11.265110776909708,
+            9.644286956829038
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.052674009293085924,
+          "max_active_channel_relative": 0.058237419418344386,
+          "max_absolute": 0.0010095278820793883,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04091280620548954,
+          "display_max_codes": [
+            2.305152972989122,
+            3.410758359218731
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.052674009293085924,
+          "max_active_channel_relative": 0.058237419418344386,
+          "max_absolute": 0.0010095278820793883,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04091280620548954,
+          "display_max_codes": [
+            2.305152972989122,
+            3.410758359218731
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.265739218040835
+    },
+    "original-0.1875": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.8125,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 0.8999266595968959,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.30699096821911614,
+          "max_active_channel_relative": 0.6529102753503947,
+          "max_absolute": 0.0010595614082105822,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.32486220315952835,
+          "display_max_codes": [
+            11.230907952453716,
+            9.702800098201006
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.05281762541297889,
+          "max_active_channel_relative": 0.05822159897511092,
+          "max_absolute": 0.0010595614082105805,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04127247172753001,
+          "display_max_codes": [
+            2.2915287650698386,
+            3.4221489324392906
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.05281762541297889,
+          "max_active_channel_relative": 0.05822159897511092,
+          "max_absolute": 0.0010595614082105805,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04127247172753001,
+          "display_max_codes": [
+            2.2915287650698386,
+            3.4221489324392906
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.147561957011931
+    },
+    "original-0.25": {
+      "status": "passed",
+      "approximation": "hybrid-sos",
+      "options": {
+        "sun_zenith_deg": 89.75,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 10,
+          "converged": true
+        }
+      },
+      "exposure": 0.8626032434256561,
+      "display_ev": [
+        0,
+        4
+      ],
+      "invariants": {},
+      "comparisons": {
+        "single": {
+          "max_relative_l2": 0.2982794645698524,
+          "max_active_channel_relative": 0.6430286693294214,
+          "max_absolute": 0.0011119500154266708,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.3157295780596998,
+          "display_max_codes": [
+            11.196618266127285,
+            9.761127611276455
+          ]
+        },
+        "actual_total": {
+          "max_relative_l2": 0.0529733517712836,
+          "max_active_channel_relative": 0.05822539955756813,
+          "max_absolute": 0.0011119500154266673,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04163898011152214,
+          "display_max_codes": [
+            2.2787761115809877,
+            3.433419821768722
+          ]
+        },
+        "fixed_higher_total": {
+          "max_relative_l2": 0.0529733517712836,
+          "max_active_channel_relative": 0.05822539955756813,
+          "max_absolute": 0.0011119500154266673,
+          "zero_reference_nonzero_actual": 0,
+          "xyz_max_relative_l2": 0.04163898011152214,
+          "display_max_codes": [
+            2.2787761115809877,
+            3.433419821768722
+          ]
+        }
+      },
+      "higher_order_bitwise_equal": true,
+      "wall_s": 6.171995452023111
+    }
+  },
+  "complete": true,
+  "passed": true
+}

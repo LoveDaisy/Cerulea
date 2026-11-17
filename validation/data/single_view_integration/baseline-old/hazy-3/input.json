@@ -1,0 +1,11 @@
+{
+  "name": "hazy-3",
+  "preset": "hazy",
+  "sun": 3.0,
+  "aod": null,
+  "ozone": null,
+  "altitude": 0.0,
+  "truncate": true,
+  "horizontal": false,
+  "coarse": false
+}

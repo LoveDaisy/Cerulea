@@ -111,7 +111,9 @@ def test_phase_reuse_is_bitwise_at_coarse_and_contact_points(monkeypatch):
     from skycolor.solar_source import SolarSource
     atmo = presets.dusty(np.array([450., 550., 650.]))
     assert atmo.aerosols[0].aerosol is atmo.aerosols[1].aerosol
-    source = SolarSource(atmo, 90., 0.)
+    probe = SolarSource(atmo, 90., 0.)
+    critical = float(probe.geometry.critical_curve()(np.array([0.]))[0])
+    source = SolarSource(atmo, 90.-critical, 0.)
     xyz = np.array([[0., 0., R_EARTH], [0., 0., R_EARTH+10000.]])
     backward = np.tile([0., 0., 1.], (2, 1))
     rf = np.full((2, 3), .4)

@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "production": {
+    "max_relative_l2": 9.248035667309769e-06,
+    "max_active_channel_relative": 2.7951222831315686e-05,
+    "max_absolute": 1.7451802268933503e-08,
+    "zero_reference_nonzero_actual": 0
+  },
+  "production_refinement": {
+    "max_relative_l2": 4.606617316311495e-06,
+    "max_active_channel_relative": 4.631621599286372e-06,
+    "max_absolute": 1.87799006692857e-08,
+    "zero_reference_nonzero_actual": 0
+  },
+  "reference_history": [
+    {
+      "subdivisions": 4,
+      "cross_directions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "gl_refinement": 1.909855135712465e-05,
+      "simpson_refinement": 2.904315566886323e-06,
+      "cross_rule": 9.026030250367201e-06
+    }
+  ],
+  "reference_tolerance": 5e-05,
+  "tau_checks": [
+    {
+      "distance_m": 35696.07821596053,
+      "quad": [
+        9.735540874364972,
+        7.3921380683674025,
+        5.657799743780005
+      ],
+      "ode": [
+        9.735540874360373,
+        7.392138068363779,
+        5.6577997437771845
+      ],
+      "quad_error_estimate": 4.486340446705734e-13,
+      "max_abs_difference": 4.5989878572072485e-12,
+      "passed": true
+    },
+    {
+      "distance_m": 321770.10426700604,
+      "quad": [
+        37.44404534309457,
+        27.370951735701443,
+        20.57272894210395
+      ],
+      "ode": [
+        37.444045343087524,
+        27.3709517356959,
+        20.572728942099598
+      ],
+      "quad_error_estimate": 1.2773329918857503e-12,
+      "max_abs_difference": 7.048583938740194e-12,
+      "passed": true
+    }
+  ],
+  "production_pair_s": 6.079220027953852,
+  "wall_s": 20.389167976973113
+}

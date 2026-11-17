@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "approximation": "hybrid-sos",
+  "options": {
+    "sun_zenith_deg": 60.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "hybrid-sos",
+    "n_gauss": 3,
+    "chunk": 512,
+    "sos": {}
+  },
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    },
+    "sos": {
+      "n_mu": 32,
+      "n_modes": 12,
+      "n_moments": 32,
+      "tol": 0.001,
+      "max_orders": 40,
+      "delta_m": true,
+      "n_moments_optics": 32,
+      "orders_run": 10,
+      "converged": true
+    }
+  },
+  "exposure": 0.022935464251657347,
+  "display_ev": [
+    0,
+    4
+  ],
+  "invariants": {
+    "routes.npz:cloud_component": true,
+    "routes.npz:external_total": true,
+    "routes.npz:cloud_only": true,
+    "routes.npz:plane_total": true
+  },
+  "comparisons": {
+    "single": {
+      "max_relative_l2": 0.05587088523408751,
+      "max_active_channel_relative": 0.13737629052893716,
+      "max_absolute": 0.01609424437871565,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.056774143680057544,
+      "display_max_codes": [
+        3.722418578815589,
+        5.635553704658073
+      ]
+    },
+    "actual_total": {
+      "max_relative_l2": 0.03235963096155073,
+      "max_active_channel_relative": 0.0443696847056724,
+      "max_absolute": 0.01609424437871565,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.03459488803099368,
+      "display_max_codes": [
+        2.38015147331835,
+        0.8970561410270783
+      ]
+    },
+    "fixed_higher_total": {
+      "max_relative_l2": 0.03235963096155073,
+      "max_active_channel_relative": 0.0443696847056724,
+      "max_absolute": 0.01609424437871565,
+      "zero_reference_nonzero_actual": 0,
+      "xyz_max_relative_l2": 0.03459488803099368,
+      "display_max_codes": [
+        2.38015147331835,
+        0.8970561410270783
+      ]
+    },
+    "routes.npz:cloud_total": {
+      "max_relative_l2": 0.0002738726153748931,
+      "max_active_channel_relative": 0.001040562003473282,
+      "max_absolute": 3.73463921421735e-05,
+      "zero_reference_nonzero_actual": 0
+    }
+  },
+  "higher_order_bitwise_equal": true,
+  "wall_s": 8.259388303966261
+}
