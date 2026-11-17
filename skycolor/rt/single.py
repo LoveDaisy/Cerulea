@@ -33,6 +33,7 @@ _VIEW_RTOL = 2e-5
 _TAU_ATOL = 1e-8
 _MAX_REFINEMENTS = 18
 _MAX_SEGMENTS_PER_RAY = 16384
+_MAX_RAY_BLOCK = 64
 
 
 def integration_policy(n_gauss: int, chunk: int) -> dict:
@@ -40,7 +41,7 @@ def integration_policy(n_gauss: int, chunk: int) -> dict:
     return dict(extinction_order=8, extinction_check_order=4,
                 outer_low_order=int(n_gauss), outer_high_order=max(6, 2*int(n_gauss)),
                 relative_indicator=_VIEW_RTOL, tau_absolute_indicator=_TAU_ATOL,
-                ray_block_limit=min(int(chunk), 32), max_refinements=_MAX_REFINEMENTS,
+                ray_block_limit=min(int(chunk), _MAX_RAY_BLOCK), max_refinements=_MAX_REFINEMENTS,
                 max_segments_per_ray=_MAX_SEGMENTS_PER_RAY)
 
 
@@ -213,7 +214,7 @@ def sky_radiance(atmo, sun_zenith_deg: float, view_zenith_deg, view_azimuth_deg,
     paired rule has max(6,2*n_gauss) points; local bisection resolves both view
     extinction and solar/source variation. Explicit low orders still refine.
     ``chunk`` is a ray-block upper bound, not an accuracy knob. Internal blocks
-    cap at 32 rays to bound spectral/source temporaries. Exhausted refinement
+    cap at 64 rays to bound spectral/source temporaries. Exhausted refinement
     raises RuntimeError, never silently returns the old/under-resolved kernel.
     These indicators are not a rigorous all-profile or physical error bound.
     """
@@ -221,7 +222,7 @@ def sky_radiance(atmo, sun_zenith_deg: float, view_zenith_deg, view_azimuth_deg,
         raise ValueError('n_gauss must be a positive integer')
     if int(chunk) != chunk or chunk < 1:
         raise ValueError('chunk must be a positive integer')
-    order, block = int(n_gauss), min(int(chunk), 32)
+    order, block = int(n_gauss), min(int(chunk), _MAX_RAY_BLOCK)
     vz = np.atleast_1d(np.asarray(view_zenith_deg, float)).ravel()
     va = np.broadcast_to(np.asarray(view_azimuth_deg, float), vz.shape).ravel()
     out = np.zeros((len(vz), len(atmo.wl)))

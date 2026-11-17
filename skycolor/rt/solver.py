@@ -103,7 +103,7 @@ class SingleConfig:
 
     ``None`` fields fall back to the historical wrapper defaults
     (``n_gauss=3``, ``chunk=512``).  ``chunk`` here is the single-kernel
-    ray-block upper bound (internal blocks cap at 32 rays), unrelated to
+    ray-block upper bound (internal blocks cap at 64 rays), unrelated to
     :attr:`SOSConfig.chunk`. ``n_gauss`` is the base outer rule order on
     adaptively refined segments, not a fixed number of points per original
     atmospheric shell. The paired rule and extinction prefixes are recorded
