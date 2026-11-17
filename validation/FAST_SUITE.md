@@ -660,7 +660,26 @@ the final collection **636 = 441 fast +195 slow**. The original 28-case numerica
 package is retained unchanged; fresh 30-case proofs/18 consumer scenes are in
 `data/single_view_integration/final/`.
 
-A new final-tree full listing, fast K=3 listings, regeneration and formal pair
-are pending. No old software run is relabelled as a run of the new kernel.
+### Final corrected tree (2026-11-18)
+
+Fresh exhaustive measurements on `a161d0f` (same final numerical kernel
+`c443843`, actual-origin fix included) used the same native macOS 12-worker
+shape, BLAS threads=1, `nice=10` and owned-process-group deadlines:
+
+| entry | result | outer wall |
+|---|---|---:|
+| full listing | **636 passed, zero skips, exit0** | **458.001 s** (457.78 pytest) |
+| fast K=3 | **441 passed ×3, exit0** | **43.429 /49.090 /73.119 s** |
+
+The generator succeeded with **17 module groups, 271 individual nodes, 5124.0 s
+total**, slow mirror **195**, informational **`fast_predicted_wall_s=257.96`**.
+[Raw final-tree listings and journal](data/single_view_integration/final/software/initial/execution.json)
+record the real source head and commands. Post-command one-minute load averages
+were 12.9–28.1; these are loaded-window measurements, not a quiet certificate or
+an attribution of per-test intrinsic cost. The fast dev-loop remains below its
+standing 360s regression line; no physical/test budget, tolerance or marker was
+weakened to obtain the pass.
+
+The consecutive full-tier formal pair on this regenerated table is pending.
 Numerical/consumer/cost proofs remain separate in
 [SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).

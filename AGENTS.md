@@ -17,7 +17,7 @@ uv sync        # 从 uv.lock 重建 .venv；不要 pip install 进环境
 ### 测试
 
 ```bash
-uv run pytest -q                      # 默认 = 快层 dev loop（441 项，当前墙钟见 FAST_SUITE.md；
+uv run pytest -q                      # 默认 = 快层 dev loop（441 项，本次 43–74s 窗载依赖；
                                       # 12-worker xdist / LPT（longest-processing-time
                                       # 优先调度）；slow 标记项被
                                       # 过滤，显式 -m/-k/::nodeid 退让）
