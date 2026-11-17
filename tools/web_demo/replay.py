@@ -24,8 +24,8 @@ def reconstruct(manifest, root, state, directions, floating=None):
             if floating:
                 raw=np.load(floating/'xyz'/(state_name(scene['state'])+'.npz'))
                 world,cap=raw['world'],raw['cap']
-            else:world,cap=decode((root/scene['file']).read_bytes(),manifest['dense'])
-            ends.append(sample(world,cap,directions,endpoint,h if hs[ih]>=12 else None,manifest['dense']))
+            else:world,cap=decode((root/scene['file']).read_bytes(),manifest['dense'],manifest.get('cap_dense',False))
+            ends.append(sample(world,cap,directions,endpoint,h if hs[ih]>=12 else None,manifest['dense'],manifest.get('cap_dense',False)))
         if hs[ih+1]<=2:
             mixed=np.exp((1-weight)*np.log(np.maximum(ends[0],1e-30))+weight*np.log(np.maximum(ends[1],1e-30)))
         else:mixed=(1-weight)*ends[0]+weight*ends[1]

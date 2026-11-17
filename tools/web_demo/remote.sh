@@ -13,6 +13,11 @@ case "$1" in
     "$UV" run python -m tools.web_demo.generate --states output/pilot-states.json --out output/pilot-base --workers 2 --spectra
     "$UV" run python -m tools.web_demo.generate --states output/pilot-states.json --out output/pilot-dense --workers 2 --spectra --dense
     ;;
+  cap)
+    mkdir output
+    printf '[[0,300,-6],[0.00625,0,-6],[0.3,300,-6],[0.3,0,-6],[0.05,300,0],[0.3,0,0.5],[0.15,300,45],[0.00625,0,90]]\n' > output/states.json
+    "$UV" run python -m tools.web_demo.generate --states output/states.json --out output/cap --workers 8 --cap-dense
+    ;;
   full)
     "$UV" run python -m tools.web_demo.generate --out output/nodes --workers 8 "${@:2}"
     "$UV" run python -m tools.web_demo.references --out output/references --workers 8

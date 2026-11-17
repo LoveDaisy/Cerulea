@@ -14,21 +14,21 @@ from .representation import SUN_NODES, AOD_NODES, view_grid, colour_weights, spl
 
 
 def worker(job):
-    state, output, dense, spectra = job
+    state, output, dense, cap_dense, spectra = job
     start = time.perf_counter()
     out = Path(output)
     name = state_name(state)
     ad, du, h = state
-    z, a, valid = view_grid(h, dense)
+    z, a, valid = view_grid(h, dense, cap_dense)
     wl = WL_COARSE[::2]
     atmo = presets.clear(wl, aod=ad, ozone_du=du)
     result = solve(atmo, 90-h, z, a, approximation='hybrid-sos')
     xyz = result.radiance @ colour_weights()
     if not np.isfinite(xyz).all() or (xyz < 0).any():
         raise ValueError(f'Invalid XYZ: {state}')
-    world, cap = split(xyz, valid, dense)
+    world, cap = split(xyz, valid, dense, cap_dense)
     blob = encode(world, cap)
-    decoded = decode(blob, dense)
+    decoded = decode(blob, dense, cap_dense)
     node_path = out/'xyz'/f'{name}.npz'
     np.savez_compressed(node_path, world=world, cap=cap, state=state)
     if spectra:
@@ -36,6 +36,11 @@ def worker(job):
                             wl=wl, zenith=z, azimuth=a, state=state)
     (out/'assets'/f'{name}.bin').write_bytes(blob)
     row = dict(state=list(state), file=f'{name}.bin', bytes=len(blob), sha256=digest(blob),
+               physical_inputs=dict(observer_elevation_km=atmo._scene.observer_elevation_km,
+                   ground_albedo=atmo._scene.ground_albedo.tolist(),refraction=atmo._scene.refraction,
+                   surface_pressure_pa=atmo._medium.surface_pressure,z_bounds_km=atmo._medium.z_bounds.tolist(),
+                   no2_column=atmo._medium.no2_column,aerosol=type(atmo._medium.aerosols[0].aerosol).__name__,
+                   aerosol_scale_height_km=atmo._medium.aerosols[0].profile.H),
                xyz_sha256=digest(node_path.read_bytes()), wall_s=time.perf_counter()-start,
                n_views=len(z), n_wl=len(wl), base_exposure=float(1/np.percentile(world[...,1],99)),
                effective=jsonable(result.effective), options=jsonable(result.options),
@@ -52,6 +57,7 @@ def main():
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--states', type=Path)
     p.add_argument('--dense', action='store_true')
+    p.add_argument('--cap-dense', action='store_true')
     p.add_argument('--spectra', action='store_true')
     args = p.parse_args()
     if not 1 <= args.workers <= 8:
@@ -69,11 +75,11 @@ def main():
     start = time.perf_counter()
     rows = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.spectra)) for s in states]
+        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.cap_dense,args.spectra)) for s in states]
         for job in as_completed(jobs):
             rows.append(job.result())
     rows.sort(key=lambda r:tuple(r['state']))
-    report = dict(format=FORMAT, source=source, dense=args.dense, rows=rows,
+    report = dict(format=FORMAT, source=source, dense=args.dense, cap_dense=args.cap_dense, rows=rows,
                   total_wall_s=time.perf_counter()-start, workers=args.workers,
                   spectral='41 nodes; solar-normalized cubic to 81-node CIE',
                   physical_inputs='clear: sea level, HinterlandAerosol, exponential 1.5 km; '

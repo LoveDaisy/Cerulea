@@ -34,8 +34,28 @@ def recheck(folder):
     return result
 
 
+def cap_recheck(folder, pilot):
+    refs=json.loads((pilot/'pilot-reference/report.json').read_text())['rows']
+    rows=json.loads((folder/'report.json').read_text())['rows'];result=[]
+    for row in rows:
+        refrow=next((r for r in refs if r['state']==row['state']),None)
+        if refrow is None:continue
+        ref=np.load(pilot/'pilot-reference'/(refrow['name']+'.npz'))
+        raw=np.load(folder/'xyz'/(state_name(row['state'])+'.npz'))
+        dec=decode((folder/'assets'/row['file']).read_bytes(),cap_dense=True)
+        floating=sample(raw['world'],raw['cap'],ref['directions'],row['state'][2],cap_dense=True)
+        quantized=sample(*dec,ref['directions'],row['state'][2],cap_dense=True)
+        result.append(dict(state=row['state'],bytes=row['bytes'],wall_s=row['wall_s'],
+            spatial=metrics(floating,ref['coarse_radiance']@colour_weights(),ref['directions'],refrow['exposure']),
+            combined=metrics(quantized,ref['xyz'],ref['directions'],refrow['exposure'])))
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('folder',type=Path);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();r=recheck(a.folder);dump(a.out,r);print(json.dumps(r,indent=2))
+    p.add_argument('--cap-folder',type=Path)
+    a=p.parse_args();r=recheck(a.folder)
+    if a.cap_folder:r['cap_refinement']=cap_recheck(a.cap_folder,a.folder)
+    dump(a.out,r);print(json.dumps(r,indent=2))
 
 if __name__=='__main__': main()

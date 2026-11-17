@@ -14,8 +14,9 @@ SUN_NODES = np.array([-6,-5.5,-5,-4.5,-4,-3.5,-3,-2.5,-2,-1.5,-1,-.5,0,.5,1,1.5,
 AOD_NODES = np.array([0,.00625,.0125,.025,.05,.1,.15,.225,.3])
 
 
-def axes(dense=False):
-    psi=np.unique(np.r_[0.,np.geomspace(.05,5.,25),6.,8.,10.,12.])
+def axes(dense=False, cap_dense=False):
+    psi=np.unique(np.r_[0.,np.geomspace(.05,5.,25),
+                        np.arange(5.25,12.001,.25) if cap_dense else [6.,8.,10.,12.]])
     chi=np.arange(0.,361.,6.)
     z=np.unique(np.r_[np.arange(0.,76.,3.),np.arange(76.,85.,1.),
                       np.arange(85.,88.,.125 if dense else .25),
@@ -30,8 +31,8 @@ def cap_cosine(height,psi,chi):
     return np.cos(p)*np.sin(np.radians(height))+np.sin(p)*np.cos(c)*np.cos(np.radians(height))
 
 
-def view_grid(height, dense=False):
-    mu,az,psi,chi=axes(dense)
+def view_grid(height, dense=False, cap_dense=False):
+    mu,az,psi,chi=axes(dense, cap_dense)
     cm=cap_cosine(height,psi,chi);valid=cm>=0
     p,c=np.meshgrid(np.radians(psi),np.radians(chi),indexing='ij');h=np.radians(height)
     xx=np.cos(p)*np.cos(h)-np.sin(p)*np.cos(c)*np.sin(h)
@@ -55,8 +56,8 @@ def colour_weights(stride=2):
     return weights/solar_irradiance(wl)[:,None]
 
 
-def split(xyz,valid,dense=False):
-    mu,az,psi,chi=axes(dense)
+def split(xyz,valid,dense=False,cap_dense=False):
+    mu,az,psi,chi=axes(dense,cap_dense)
     n=int(valid.sum());cap=np.zeros((*valid.shape,3));cap[valid]=xyz[:n]
     world=xyz[n:].reshape(len(mu),len(az),3)
     return world,cap
@@ -71,8 +72,8 @@ def encode(world,cap):
     return np.r_[lo,step].astype('<f4').tobytes()+zlib.compress(q.tobytes(),9)
 
 
-def decode(blob,dense=False):
-    mu,az,psi,chi=axes(dense);nw=len(mu)*len(az)
+def decode(blob,dense=False,cap_dense=False):
+    mu,az,psi,chi=axes(dense,cap_dense);nw=len(mu)*len(az)
     if len(blob)<25:
         raise ValueError('Truncated asset')
     header=np.frombuffer(blob[:24],'<f4').astype(float)
@@ -86,9 +87,9 @@ def decode(blob,dense=False):
     return vals[:nw].reshape(len(mu),len(az),3),vals[nw:].reshape(len(psi),len(chi),3)
 
 
-def sample(world,cap,directions,endpoint_h,target_h=None,dense=False):
+def sample(world,cap,directions,endpoint_h,target_h=None,dense=False,cap_dense=False):
     """CPU diagnostic consumer, independent of the GLSL implementation."""
-    mu,az,psi,chi=axes(dense)
+    mu,az,psi,chi=axes(dense,cap_dense)
     d=np.asarray(directions);w=RegularGridInterpolator((mu,az),world)(
         np.c_[np.clip(d[:,2],0,1),np.abs(np.degrees(np.arctan2(d[:,1],d[:,0])))])
     h=np.radians(endpoint_h if target_h is None else target_h)
