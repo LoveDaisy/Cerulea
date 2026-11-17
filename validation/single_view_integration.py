@@ -120,6 +120,24 @@ def metrics(actual, reference):
                 zero_reference_nonzero_actual=int(np.count_nonzero((reference == 0)&(actual != 0))))
 
 
+def comparison_exposure(radiance, wl):
+    """One old-scene exposure, shared by all component comparisons."""
+    xyz = color.spectrum_to_xyz(radiance, wl)
+    return 1./max(float(np.percentile(xyz[..., 1], 99)), 1e-300)
+
+
+def comparison_metrics(actual, old, wl, exposure):
+    """Spectral/XYZ/common-exposure differences, without an aesthetic verdict."""
+    result = metrics(actual, old)
+    result['xyz_max_relative_l2'] = float(relative(
+        color.spectrum_to_xyz(actual, wl), color.spectrum_to_xyz(old, wl)).max())
+    result['exposure'] = exposure
+    result['display_max_codes'] = [float(np.max(abs(
+        color.render_rgb(actual, wl, exposure=exposure*2**ev)
+        -color.render_rgb(old, wl, exposure=exposure*2**ev)))*255) for ev in [0, 4]]
+    return result
+
+
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False)+'\n')
 
@@ -211,22 +229,19 @@ def baseline(case, out):
 
 
 def consumers(case, out, baseline_dir):
+    if case.coarse:
+        raise ValueError('three-wavelength debug cases are not a colourimetric consumer audit')
     # Re-run the actual entry; separately hold the old higher-order field fixed
     # to attribute only the deterministic first-order correction.
     old = np.load(baseline_dir/case.name/'spectra.npz')
     info = baseline(case, out)
     new = np.load(out/'spectra.npz')
-    exposure = 1./max(float(np.percentile(old['xyz'][:, 1], 99)), 1e-300)
+    exposure = comparison_exposure(old['total'], new['wl'])
     comparisons = {}
     for name, a, b in [('single', new['single'], old['single']),
                         ('actual_total', new['total'], old['total']),
                         ('fixed_higher_total', new['single']+old['multiple'], old['total'])]:
-        comparisons[name] = metrics(a, b)
-        comparisons[name]['xyz_max_relative_l2'] = float(relative(
-            color.spectrum_to_xyz(a, new['wl']), color.spectrum_to_xyz(b, new['wl'])).max())
-        comparisons[name]['display_max_codes'] = [float(np.max(abs(
-            color.render_rgb(a, new['wl'], exposure=exposure*2**ev)
-            -color.render_rgb(b, new['wl'], exposure=exposure*2**ev)))*255) for ev in [0, 4]]
+        comparisons[name] = comparison_metrics(a, b, new['wl'], exposure)
     invariants = {}
     for filename, keys in [('mc.npz', ['multiple', 'stderr']),
                             ('routes.npz', ['cloud_component', 'external_total', 'cloud_only', 'plane_total'])]:
@@ -300,6 +315,11 @@ def main():
     p.add_argument('--baseline-dir', type=Path)
     args = p.parse_args()
     selected = [c for c in cases() if not args.case or c.name in args.case]
+    if args.mode == 'consumers' and not args.case:
+        # The three-wavelength debug population is a numerical integral audit,
+        # NOT a colourimetric/display population. Migration anchors have their
+        # own exact-input proof and no paired old consumer field here.
+        selected = [c for c in selected if not c.coarse and not c.name.startswith('anchor-')]
     if args.mode == 'bench':
         selected = [Case('clear-render', 'clear', 3., .05), Case('dusty-render', 'dusty', 1.)]
     if not selected or (args.case and not set(args.case) <= {c.name for c in cases()}):

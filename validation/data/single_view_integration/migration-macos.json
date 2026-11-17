@@ -1,0 +1,459 @@
+{
+  "proofs": {
+    "anchor-clear-direction": {
+      "max_relative_l2": 6.082254423522548e-07,
+      "max_active_channel_relative": 1.2976510081079302e-06,
+      "max_absolute": 2.0275812907116775e-08,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-dome": {
+      "max_relative_l2": 1.163264780870819e-06,
+      "max_active_channel_relative": 1.5989810925688515e-06,
+      "max_absolute": 1.3441579065076592e-07,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-cloud-clear": {
+      "max_relative_l2": 6.17106145396771e-07,
+      "max_active_channel_relative": 8.757690025220817e-07,
+      "max_absolute": 1.9827758067358925e-08,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-twilight": {
+      "max_relative_l2": 2.9914213597101616e-07,
+      "max_active_channel_relative": 4.794513522534381e-07,
+      "max_absolute": 2.1276817122194863e-12,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-altitude": {
+      "max_relative_l2": 3.571843879957447e-06,
+      "max_active_channel_relative": 4.3812630559490625e-06,
+      "max_absolute": 5.484084535101186e-08,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-mie-clear": {
+      "max_relative_l2": 6.62135767215633e-07,
+      "max_active_channel_relative": 1.443321404813712e-06,
+      "max_absolute": 2.3625077543582007e-08,
+      "zero_reference_nonzero_actual": 0
+    },
+    "anchor-mie-dusty": {
+      "max_relative_l2": 4.220773124200527e-07,
+      "max_active_channel_relative": 8.19474190087622e-07,
+      "max_absolute": 2.4105577638156017e-09,
+      "zero_reference_nonzero_actual": 0
+    }
+  },
+  "golden": {
+    "clear_direction": {
+      "radiance": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 0.00029418884250755756,
+        "max_relative_l2": 0.005705314106255402,
+        "max_active_channel_relative": 0.007584475101236866,
+        "zero_reference_nonzero_actual": 0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "sos": {
+      "radiance": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "radiance_single": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "flux_up_toa": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "flux_down_boa": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "flux_up_boa": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "direct_down_boa": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "incident_flux": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "orders": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "converged": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "dome": {
+      "zenith": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "azimuth_rel": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "radiance": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 0.026091176804546756,
+        "max_relative_l2": 0.035042093041286755,
+        "max_active_channel_relative": 0.08331892859779175,
+        "zero_reference_nonzero_actual": 0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "cloud": {
+      "radiance": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 1.0581813203458523e-16,
+        "max_relative_l2": 2.0887519533626674e-15,
+        "max_active_channel_relative": 9.267236092957222e-15,
+        "zero_reference_nonzero_actual": 0
+      },
+      "clear": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 1.0460124332964535e-16,
+        "max_relative_l2": 0.0031797013961436726,
+        "max_active_channel_relative": 0.0038196583529880807,
+        "zero_reference_nonzero_actual": 0
+      },
+      "cloud": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "transmittance": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "twilight": {
+      "radiance": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 7.015181823667044e-08,
+        "max_relative_l2": 0.0031862089369010947,
+        "max_active_channel_relative": 0.010475739163285305,
+        "zero_reference_nonzero_actual": 0
+      },
+      "stderr": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "mc": {
+      "total": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "single": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "multiple": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "total_err": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    },
+    "altitude": {
+      "radiance": {
+        "bitwise_equal": false,
+        "migration_allowed": true,
+        "max_absolute": 0.0001030515569954149,
+        "max_relative_l2": 0.0043959002314721335,
+        "max_active_channel_relative": 0.005556842728893314,
+        "zero_reference_nonzero_actual": 0
+      },
+      "wl": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "z_bounds": {
+        "bitwise_equal": true,
+        "migration_allowed": false,
+        "max_absolute": 0.0
+      },
+      "scenario": {
+        "bitwise_equal": true,
+        "migration_allowed": false
+      }
+    }
+  },
+  "mie": {
+    "coef_x": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_m": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_a": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_b": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_qext": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_qsca": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "coef_nmax": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_single": {
+      "bitwise_equal": false,
+      "migration_allowed": true,
+      "max_absolute": 0.0004333138055175566,
+      "max_relative_l2": 0.013360295284610309,
+      "max_active_channel_relative": 0.026430921553530884,
+      "zero_reference_nonzero_actual": 0
+    },
+    "clear_delta_m_beta": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_delta_m_f": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_rc_ext": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_rc_sca": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_asym": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_beta_direct": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_p_peak_wl": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_p_peak": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_p_norm": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_table_p380": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_table_p550": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "clear_table_p780": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_single": {
+      "bitwise_equal": false,
+      "migration_allowed": true,
+      "max_absolute": 0.0002971807928953303,
+      "max_relative_l2": 0.0569999287942328,
+      "max_active_channel_relative": 0.0736813039147681,
+      "zero_reference_nonzero_actual": 0
+    },
+    "dusty_delta_m_beta": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_delta_m_f": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_rc_ext": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_rc_sca": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_asym": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_beta_direct": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_p_peak_wl": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_p_peak": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_p_norm": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_table_p380": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_table_p550": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "dusty_table_p780": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "_meta_nodes_clear": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    },
+    "_meta_nodes_dusty": {
+      "bitwise_equal": true,
+      "migration_allowed": false,
+      "max_absolute": 0.0
+    }
+  },
+  "production_sha256": {
+    "skycolor/rt/single.py": "afac6ea4ff39b3f1886f39cf1fe945f027672fcda8c97e0daa72faeb0d0ebc55",
+    "skycolor/solar_source.py": "c1a449085c2a89fbb22670953e04539fd1a682ade8e6c2a99b55fbab8b6b3fd7",
+    "skycolor/rt/solver.py": "bdfa18210181b972625d432bdd94a75a53173a6081c948fb17bdeef5b2c9de36",
+    "validation/_view_reference.py": "7402adbf695efb8afa868991a876359530e86bea616f32ac7a625d50de648811",
+    "validation/single_view_integration.py": "fdfd2ae829695c02c38e142cce2d2eca8e005a2d169a0ac3435d39a574bf8ea4"
+  },
+  "git_head": "20d3ae08365f01163c9143231de56a7130942c2e",
+  "reason": "Correct real-node extinction prefixes and resolve thick-shell outer integrals; independent exact-input reference gates passed before all writes."
+}
