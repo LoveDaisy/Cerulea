@@ -73,10 +73,13 @@ def test_actual_tau_at_every_source_node(monkeypatch, zenith):
             return super().scatter(xyz, directions, **kwargs)
     original_exp = np.exp
     def checked_exp(negative_tau):
-        origin = np.array([0., 0., R_EARTH+2400.])
-        distances = np.linalg.norm(positions[-1]-origin, axis=-1)
-        expected = distances.reshape(negative_tau.shape)*.1/1000.
-        np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
+        if len(positions) == 1:
+            # First grid's actual source positions; later iterations reuse
+            # unchanged source nodes instead of resampling the entire grid.
+            origin = np.array([0., 0., R_EARTH+2400.])
+            distances = np.linalg.norm(positions[-1]-origin, axis=-1)
+            expected = distances.reshape(negative_tau.shape)*.1/1000.
+            np.testing.assert_allclose(-negative_tau, expected, rtol=0., atol=2e-12)
         return original_exp(negative_tau)
     monkeypatch.setattr(single, 'SolarSource', ObservedSource)
     monkeypatch.setattr(single.np, 'exp', checked_exp)

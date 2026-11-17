@@ -129,14 +129,31 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
         return np.zeros((nr, nw))
     gx, gw, nodes, lw, hw, prefix = _view_rules(order)
     cx, cw = np.polynomial.legendre.leggauss(4)
-    for iteration in range(_MAX_REFINEMENTS+1):
-        half, mid = (hi-lo)/2., (hi+lo)/2.
+    def evaluate(left, right, which_ray):
+        # Interval-local invariants survive refinement elsewhere on a ray.
+        # In particular, illumination has no dependence on the observer-side
+        # cumulative optical depth. Only newly created children pay for it.
+        half, mid = (right-left)/2., (right+left)/2.
         ext = _local(atmo, _positions(mid[:, None]+half[:, None]*gx,
-                                     ray, direction, r0, d0), optics)[0]
+                                     which_ray, direction, r0, d0), optics)[0]
         full = np.einsum('igw,g->iw', ext, gw)*half[:, None]
         coarse_ext = _local(atmo, _positions(mid[:, None]+half[:, None]*cx,
-                                            ray, direction, r0, d0), optics)[0]
+                                            which_ray, direction, r0, d0), optics)[0]
         full_error = abs(full - np.einsum('igw,g->iw', coarse_ext, cw)*half[:, None])
+        partial = np.einsum('ng,igw->inw', prefix, ext)*half[:, None, None]
+        u = mid[:, None] + half[:, None]*nodes
+        xyz = _positions(u, which_ray, direction, r0, d0)
+        _, sca, rf, af = _local(atmo, xyz, optics)
+        light = source.scatter(
+            xyz.reshape(-1, 3),
+            np.broadcast_to(direction[which_ray, None, :], xyz.shape).reshape(-1, 3),
+            iw=None, ray_fraction=rf.reshape(-1, nw),
+            aerosol_fractions=af.reshape(len(left)*len(nodes), len(optics), nw),
+        ).reshape(len(left), len(nodes), nw)
+        return full, full_error, partial, sca*light*half[:, None, None]
+
+    full, full_error, partial, unattenuated = evaluate(lo, hi, ray)
+    for iteration in range(_MAX_REFINEMENTS+1):
         # Segmented prefix sums: no cross-ray optical depth and no integration
         # over a repeated/zero-length boundary. Subtraction only resets rays.
         cumulative = np.cumsum(full, axis=0)
@@ -144,17 +161,8 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
         offset = np.zeros((nr, nw))
         offset[ray[begins[1:]]] = cumulative[begins[1:]-1]
         before = cumulative-full-offset[ray]
-        tau = before[:, None, :] + np.einsum('ng,igw->inw', prefix, ext)*half[:, None, None]
-        u = mid[:, None] + half[:, None]*nodes
-        xyz = _positions(u, ray, direction, r0, d0)
-        _, sca, rf, af = _local(atmo, xyz, optics)
-        light = source.scatter(
-            xyz.reshape(-1, 3),
-            np.broadcast_to(direction[ray, None, :], xyz.shape).reshape(-1, 3),
-            iw=None, ray_fraction=rf.reshape(-1, nw),
-            aerosol_fractions=af.reshape(len(lo)*len(nodes), len(optics), nw),
-        ).reshape(len(lo), len(nodes), nw)
-        base = sca*light*np.exp(-tau)*half[:, None, None]
+        tau = before[:, None, :] + partial
+        base = unattenuated*np.exp(-tau)
         low = np.einsum('igw,g->iw', base[:, :order], lw)
         high = np.einsum('igw,g->iw', base[:, order:], hw)
         error = abs(high-low)
@@ -181,8 +189,17 @@ def _integrate_block(atmo, source, direction, d0, ub, r0, order, optics):
         repeat = np.where(split, 2, 1)
         new_lo, new_hi, new_ray = np.repeat(lo, repeat), np.repeat(hi, repeat), np.repeat(ray, repeat)
         first = np.cumsum(repeat)-repeat
+        mid = (lo+hi)/2.
         new_hi[first[split]] = mid[split]
         new_lo[first[split]+1] = mid[split]
+        children = np.repeat(split, repeat)
+        updated = evaluate(new_lo[children], new_hi[children], new_ray[children])
+        cached = []
+        for old, new in zip((full, full_error, partial, unattenuated), updated):
+            values = np.repeat(old, repeat, axis=0)
+            values[children] = new
+            cached.append(values)
+        full, full_error, partial, unattenuated = cached
         lo, hi, ray = new_lo, new_hi, new_ray
     raise AssertionError('unreachable')
 

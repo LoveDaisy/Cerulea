@@ -129,6 +129,7 @@ def verify(case, out):
     # Original population has cross-rule coverage of EVERY direction. Expanded
     # full-spectrum population cross-checks its hardest (largest refinement) ray.
     for sub in [4, 8, 16, 32]:
+        last_low = low
         high = ref.evaluate(case.sun, dirs, order=24, subdivisions=sub)
         delta = relative(low, high)
         hard = np.arange(len(dirs)) if case.coarse else np.array([np.argmax(delta)])
@@ -150,7 +151,7 @@ def verify(case, out):
               and pm['max_active_channel_relative'] <= 5e-3
               and pm['zero_reference_nonzero_actual'] == 0)
     np.savez_compressed(out/'spectra.npz', wl=atmo.wl, directions=dirs, actual=actual,
-                        production_fine=fine, reference=high, reference_low=low,
+                        production_fine=fine, reference=high, reference_low=last_low,
                         simpson_low=sim1, simpson_high=sim2, cross_directions=hard,
                         absolute_error=abs(actual-high),
                         relative_error=np.divide(abs(actual-high), abs(high),
@@ -238,6 +239,11 @@ def bench(case, out):
             image = render_result(presentation, camera='perspective', size=(320, 140),
                                   pitch_deg=14., hfov_deg=100., yaw_deg=180.)
             displays.append(time.perf_counter()-t)
+            checkpoint = dict(approximation=approximation, iteration=iteration,
+                              solve_s=solves, display_s=displays,
+                              ru_maxrss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            write_json(out/f'{approximation}-checkpoint.json', checkpoint)
+            print(case.name, approximation, iteration, solves[-1], flush=True)
         np.save(out/f'{approximation}-image.npy', image)
         records.append(dict(approximation=approximation, solve_s=solves, display_s=displays,
                             warm_median_s=float(np.median(solves[1:])),
