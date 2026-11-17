@@ -680,6 +680,14 @@ an attribution of per-test intrinsic cost. The fast dev-loop remains below its
 standing 360s regression line; no physical/test budget, tolerance or marker was
 weakened to obtain the pass.
 
-The consecutive full-tier formal pair on this regenerated table is pending.
+**Final formal pair**, consecutive runs on `898f92a` with the regenerated
+weights: **636 passed, zero skips, exit0** in both runs, outer walls
+**410.492 /413.964 s** (pytest 410.10/413.53). The owned runner fingerprinted all
+tracked production/test/validation/raw-data inputs (excluding documentation and
+software-acceptance bookkeeping); inputs were unchanged before/after both runs.
+[Pair logs, input hashes and journal](data/single_view_integration/final/software/formal/execution.json)
+retain the actual measured source head. The subsequent changes are acceptance
+records/documentation only, not changed numeric/test inputs. This closes final
+software acceptance; it is not a new quiet-window or absolute-physics claim.
 Numerical/consumer/cost proofs remain separate in
 [SINGLE_VIEW_INTEGRATION](../docs/physics/SINGLE_VIEW_INTEGRATION.md).
