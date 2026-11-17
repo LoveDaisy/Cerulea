@@ -10,29 +10,31 @@ from skycolor import presets
 from skycolor.constants import WL_COARSE
 from skycolor.rt.solver import solve
 from .common import FORMAT, digest, dump, identity, jsonable, state_name
-from .representation import SUN_NODES, AOD_NODES, view_grid, colour_weights, split, encode, decode
+from .representation import SUN_NODES, AOD_NODES, view_grid, unique_rays, colour_weights, split, encode, decode
 
 
 def worker(job):
-    state, output, dense, cap_dense, spectra = job
+    state, output, dense, cap_dense, compact, spectra = job
     start = time.perf_counter()
     out = Path(output)
     name = state_name(state)
     ad, du, h = state
-    z, a, valid = view_grid(h, dense, cap_dense)
+    z, a, valid = view_grid(h, dense, cap_dense, compact)
+    zz, aa, indices, inverse = unique_rays(z,a) if compact else (z,a,np.arange(len(z)),np.arange(len(z)))
     wl = WL_COARSE[::2]
     atmo = presets.clear(wl, aod=ad, ozone_du=du)
-    result = solve(atmo, 90-h, z, a, approximation='hybrid-sos')
-    xyz = result.radiance @ colour_weights()
+    result = solve(atmo, 90-h, zz, aa, approximation='hybrid-sos')
+    radiance=result.radiance[inverse]
+    xyz = radiance @ colour_weights()
     if not np.isfinite(xyz).all() or (xyz < 0).any():
         raise ValueError(f'Invalid XYZ: {state}')
-    world, cap = split(xyz, valid, dense, cap_dense)
+    world, cap = split(xyz, valid, dense, cap_dense, compact)
     blob = encode(world, cap)
-    decoded = decode(blob, dense, cap_dense)
+    decoded = decode(blob, dense, cap_dense, compact)
     node_path = out/'xyz'/f'{name}.npz'
     np.savez_compressed(node_path, world=world, cap=cap, state=state)
     if spectra:
-        np.savez_compressed(out/'xyz'/f'{name}-spectra.npz', radiance=result.radiance,
+        np.savez_compressed(out/'xyz'/f'{name}-spectra.npz', radiance=radiance,
                             wl=wl, zenith=z, azimuth=a, state=state)
     (out/'assets'/f'{name}.bin').write_bytes(blob)
     row = dict(state=list(state), file=f'{name}.bin', bytes=len(blob), sha256=digest(blob),
@@ -42,7 +44,7 @@ def worker(job):
                    no2_column=atmo._medium.no2_column,aerosol=type(atmo._medium.aerosols[0].aerosol).__name__,
                    aerosol_scale_height_km=atmo._medium.aerosols[0].profile.H),
                xyz_sha256=digest(node_path.read_bytes()), wall_s=time.perf_counter()-start,
-               n_views=len(z), n_wl=len(wl), base_exposure=float(1/np.percentile(world[...,1],99)),
+               n_views=len(z), n_solved_views=len(zz), n_wl=len(wl), base_exposure=float(1/np.percentile(world[...,1],99)),
                effective=jsonable(result.effective), options=jsonable(result.options),
                approximation=result.approximation,
                encoding_absolute_max=float(max(np.max(np.abs(x-y)) for x,y in zip((world,cap),decoded))))
@@ -58,6 +60,7 @@ def main():
     p.add_argument('--states', type=Path)
     p.add_argument('--dense', action='store_true')
     p.add_argument('--cap-dense', action='store_true')
+    p.add_argument('--compact', action='store_true', help='8-degree world azimuths plus mirror ray reuse')
     p.add_argument('--spectra', action='store_true')
     p.add_argument('--resume', action='store_true', help='Reuse only checksum-verified nodes under identical run specification')
     args = p.parse_args()
@@ -69,7 +72,7 @@ def main():
     names = [state_name(s) for s in states]
     if len(set(names)) != len(names):
         raise ValueError('Duplicate states')
-    spec=dict(source=source,states=states,dense=args.dense,cap_dense=args.cap_dense,spectra=args.spectra,format=FORMAT)
+    spec=dict(source=source,states=states,dense=args.dense,cap_dense=args.cap_dense,compact=args.compact,spectra=args.spectra,format=FORMAT)
     if args.resume:
         if json.loads((args.out/'run.json').read_text())!=spec:
             raise ValueError('Resume source/configuration differs; choose a NEW directory')
@@ -90,17 +93,17 @@ def main():
                 raise ValueError('Resume row mismatch')
             if digest((args.out/'xyz'/f'{name}.npz').read_bytes())!=row['xyz_sha256']:
                 raise ValueError('Resume raw node mismatch')
-            decode(data,args.dense,args.cap_dense)
+            decode(data,args.dense,args.cap_dense,args.compact)
             rows.append(row)
         except (OSError,ValueError,KeyError):
             pending.append(s)
     reused=len(rows)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.cap_dense,args.spectra)) for s in pending]
+        jobs = [pool.submit(worker, (s,str(args.out),args.dense,args.cap_dense,args.compact,args.spectra)) for s in pending]
         for job in as_completed(jobs):
             rows.append(job.result())
     rows.sort(key=lambda r:tuple(r['state']))
-    report = dict(format=FORMAT, source=source, dense=args.dense, cap_dense=args.cap_dense, rows=rows,
+    report = dict(format=FORMAT, source=source, dense=args.dense, cap_dense=args.cap_dense, compact=args.compact, rows=rows,
                   total_wall_s=time.perf_counter()-start, workers=args.workers, resumed_nodes=reused,
                   spectral='41 nodes; solar-normalized cubic to 81-node CIE',
                   physical_inputs='clear: sea level, HinterlandAerosol, exponential 1.5 km; '

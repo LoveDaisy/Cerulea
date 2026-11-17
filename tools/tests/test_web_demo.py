@@ -14,20 +14,20 @@ def test_identity():
     assert len(identity()['core_sha256'])==64
 
 
-@pytest.mark.parametrize('dense,cap_dense',[(False,False),(True,False),(False,True)])
-def test_geometry_and_codec(dense,cap_dense):
-    mu,az,p,c=axes(dense,cap_dense)
+@pytest.mark.parametrize('dense,cap_dense,compact',[(False,False,False),(True,False,False),(False,True,False),(False,True,True)])
+def test_geometry_and_codec(dense,cap_dense,compact):
+    mu,az,p,c=axes(dense,cap_dense,compact)
     assert (mu[0],mu[-1],az[0],az[-1],p[0],p[-1],c[0],c[-1])==(0,1,0,180,0,12,0,360)
     assert (SUN_NODES[0],SUN_NODES[-1],AOD_NODES[0],AOD_NODES[-1])==(-6,90,0,.3)
     for a in (mu,az,p,c): assert np.all(np.diff(a)>0)
     w=np.ones((len(mu),len(az),3))*np.array([.001,.1,1])
     cap=np.ones((len(p),len(c),3))*w[0,0]
-    blob=encode(w,cap);dw,dc=decode(blob,dense,cap_dense)
+    blob=encode(w,cap);dw,dc=decode(blob,dense,cap_dense,compact)
     np.testing.assert_allclose(dw,w,rtol=1e-6,atol=0)
     rays=np.array([[1,0,0],[0,0,1],[-1,0,0],[0,-1,0]])
-    np.testing.assert_allclose(sample(dw,dc,rays,90,dense=dense,cap_dense=cap_dense),np.tile(w[0,0],(4,1)),rtol=1e-6,atol=0)
-    with pytest.raises(ValueError): decode(blob[:24],dense,cap_dense)
-    with pytest.raises(Exception): decode(blob[:-3],dense,cap_dense)
+    np.testing.assert_allclose(sample(dw,dc,rays,90,dense=dense,cap_dense=cap_dense,compact=compact),np.tile(w[0,0],(4,1)),rtol=1e-6,atol=0)
+    with pytest.raises(ValueError): decode(blob[:24],dense,cap_dense,compact)
+    with pytest.raises(Exception): decode(blob[:-3],dense,cap_dense,compact)
 
 
 def test_solar_quadrature():
@@ -89,7 +89,7 @@ def test_resume_requires_exact_identity_and_reuses_verified_entity(tmp_path,monk
     for sub in ('rows','xyz','assets'):(tmp_path/sub).mkdir()
     state=[.3,300,-6];name=state_name(state)
     states=tmp_path/'states.json';dump(states,[state]);source=identity()
-    spec=dict(source=source,states=[state],dense=False,cap_dense=False,spectra=False,format=FORMAT)
+    spec=dict(source=source,states=[state],dense=False,cap_dense=False,compact=False,spectra=False,format=FORMAT)
     dump(tmp_path/'run.json',spec)
     mu,az,p,c=axes();blob=encode(np.ones((len(mu),len(az),3)),np.ones((len(p),len(c),3)))
     (tmp_path/'assets'/(name+'.bin')).write_bytes(blob)

@@ -22,7 +22,7 @@ def verify(source: Path) -> dict:
         if Path(name).name!=name or name in names: raise ValueError('Invalid/duplicate filename')
         names.add(name);data=(source/'assets'/name).read_bytes()
         if len(data)!=row['bytes'] or digest(data)!=row['sha256']: raise ValueError(f'Asset hash differs: {name}')
-        decode(data,r['dense'],r.get('cap_dense',False))
+        decode(data,r['dense'],r.get('cap_dense',False),r.get('compact',False))
     return r
 
 
@@ -37,10 +37,10 @@ def package(source: Path, out: Path):
     for row in report['rows']:
         shutil.copyfile(source/'assets'/row['file'],out/'assets'/row['file'])
         scenes.append({**{k:row[k] for k in ('state','bytes','sha256','base_exposure')},'file':'assets/'+row['file']})
-    mu,az,p,c=axes(report['dense'],report.get('cap_dense',False))
+    mu,az,p,c=axes(report['dense'],report.get('cap_dense',False),report.get('compact',False))
     manifest=dict(format=FORMAT,display='core-aces-srgb-v1',source=report['source'],
                   heights=SUN_NODES.tolist(),aods=AOD_NODES.tolist(),mu=mu.tolist(),azimuth=az.tolist(),
-                  psi=p.tolist(),chi=c.tolist(),scenes=scenes,dense=report['dense'],cap_dense=report.get('cap_dense',False),
+                  psi=p.tolist(),chi=c.tolist(),scenes=scenes,dense=report['dense'],cap_dense=report.get('cap_dense',False),compact=report.get('compact',False),
                   physical_inputs=report['rows'][0].get('physical_inputs',report['physical_inputs']),effective=report['rows'][0]['effective'])
     dump(out/'manifest.json',manifest)
     inventory=[dict(file=str(p.relative_to(out)),bytes=p.stat().st_size,sha256=digest(p.read_bytes()))

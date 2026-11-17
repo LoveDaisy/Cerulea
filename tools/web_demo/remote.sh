@@ -20,10 +20,10 @@ case "$1" in
     ;;
   param)
     mkdir output
-    printf '[[0.1,300,-6],[0.15,300,-6],[0.225,300,-6],[0.3,300,-5.5]]\n' > output/node-states.json
+    printf '[[0.1,300,-6],[0.15,300,-6],[0.225,300,-6],[0.3,300,-6],[0.3,300,-5.5],[0,300,-6],[0.00625,0,-6],[0.15,300,45],[0.00625,0,90]]\n' > output/node-states.json
     printf '[[0.2625,300,-6],[0.3,300,-5.75],[0.1,300,-6],[0.15,300,-6],[0.225,300,-6],[0.3,300,-5.5]]\n' > output/reference-states.json
-    "$UV" run python -m tools.web_demo.generate --states output/node-states.json --out output/parameter-nodes --workers 4 --cap-dense
-    "$UV" run python -m tools.web_demo.references --states output/reference-states.json --out output/parameter-references --workers 2 --pilot
+    "$UV" run python -m tools.web_demo.generate --states output/node-states.json --out output/parameter-nodes --workers 8 --cap-dense --compact
+    "$UV" run python -m tools.web_demo.references --states output/reference-states.json --out output/parameter-references --workers 6 --pilot
     ;;
   full)
     "$UV" run python -m tools.web_demo.generate --out output/nodes --workers 8 "${@:2}"
