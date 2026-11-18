@@ -4,9 +4,11 @@
 explicitly not green (15 failures, all reproduced on the untouched baseline).**
 This record is not physical certification or author visual acceptance. The first reference attempt
 failed; the unchanged single-process probe and one identical-configuration traced
-retry completed. The original incident's root cause remains unresolved. Author visual
-acceptance, phone inspection/delivery prerequisites and first public-hosting
-measurement remain separate owner items. Production `skycolor/` and `validation/results.json` have
+retry completed. The original incident's root cause remains unresolved. Status update 2026-11-18: author visual acceptance was confirmed by
+the user, and the first public hosting (https://lovedaisy.github.io/Cerulea/,
+orphan `gh-pages` branch, full inventory SHA-256 verification over HTTPS) went
+live the same day. Phone inspection/delivery prerequisites and public
+mobile-network measurement remain open owner items. Production `skycolor/` and `validation/results.json` have
 not been changed.
 
 ## New-core admission (2026-11-18)
@@ -289,9 +291,15 @@ actual GPU/fresh-static checks passed. Existing physical validation is still
 
 ## Human / deployment acceptance still outside this implementation
 
-- Author visual judgement, especially the disclosed 11.59/255 +4 EV local peak.
-- Actual phone-browser access and the device/network prerequisites below.
-- First public deployment and public/mobile-network timing, which were not performed.
+Status update 2026-11-18: the first and third items below are closed (user visual
+acceptance; public deployment live at https://lovedaisy.github.io/Cerulea/ from an
+orphan `gh-pages` branch, full inventory SHA-256 verification over HTTPS, and
+public-URL browser acceptance). Actual phone-browser access and public/mobile-network
+timing remain open.
+
+- Author visual judgement, especially the disclosed 11.59/255 +4 EV local peak — confirmed by the user, 2026-11-18 (overall visual acceptance).
+- Actual phone-browser access and the device/network prerequisites below — still open.
+- First public deployment — performed 2026-11-18; public/mobile-network timing remains untested.
 
 Temporary constant-field tests already exercised two opposite 242-state sweeps,
 404/corrupt/inflate errors retaining the previous scene identity, cancellation of

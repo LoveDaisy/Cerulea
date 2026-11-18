@@ -37,8 +37,16 @@ cached only with a matching versioned manifest. Do not let a stale HTML/module
 cache masquerade as a newly validated runtime; the final capture fingerprints all
 actual dependencies and rejects stale capture reuse.
 
-First public hosting, repository settings and publication are owner actions, not
-performed by this task. No network binding beyond loopback was enabled here.
+First public hosting went live on 2026-11-18: https://lovedaisy.github.io/Cerulea/
+serves the accepted package from an independent orphan `gh-pages` branch — the site
+closure of main `62a5fbf` via publish snapshot `b5ba3f3` (acceptance-text sync in
+`index.html`/`guide.html` plus rebuilt `inventory.json`; all 702 sky assets
+byte-identical) and `.nojekyll`, with no source history on the branch. All 709
+inventory files were re-downloaded over HTTPS and matched byte-for-byte, and the
+public URL passed a real-browser acceptance (WebGL2 render, zero console errors,
+zero non-origin requests, sun/AOD/ozone changes verified). GitHub Pages builds
+from the branch root with HTTPS enforced. Phone/mobile checks remain open per
+[VALIDATION](VALIDATION.md).
 
 ## Product semantics
 
