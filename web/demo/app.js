@@ -158,7 +158,7 @@ on(canvas,'webglcontextlost',e=>{e.preventDefault();lost=true;epoch++;for(const 
 on(canvas,'webglcontextrestored',()=>{try{lost=false;initGL();resize();update().catch(fail);}catch(e){fail(e);}});
 for(const id of ['height','aod','ozone'])on($(id),'input',()=>{labels();update().catch(fail);});
 for(const id of ['ev','yaw','pitch','fov','exposureMode'])on($(id),'input',schedule);
-on($('retry'),'click',()=>{if(manifest)update().catch(fail);else location.reload();});
+on($('retry'),'click',()=>{if(manifest&&program&&axisTexture&&!lost&&!disposed)update().catch(fail);else location.reload();});
 on($('faceSun'),'click',()=>{$('yaw').value=0;$('pitch').value=Math.max(0,active?.state[2]??3);schedule();});
 on($('fullscreen'),'click',()=>{if(canvas.requestFullscreen)canvas.requestFullscreen().catch(fail);else fail(Error('此浏览器不支持画布全屏，可使用系统浏览器全屏'));});
 let drag;

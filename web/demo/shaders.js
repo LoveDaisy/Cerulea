@@ -14,9 +14,10 @@ const float PI=3.141592653589793;
 float axis(int row,int i){return texelFetch(axes,ivec2(i,row),0).r;}
 vec2 bracket(int row,int n,float x){int lo=0,hi=n-1;for(int k=0;k<8;k++){int m=(lo+hi)/2;if(axis(row,m)<=x)lo=m;else hi=m;}lo=min(lo,n-2);float a=axis(row,lo),b=axis(row,lo+1);return vec2(float(lo),clamp((x-a)/(b-a),0.,1.));}
 vec4 bilinear(sampler2D tex,vec2 a,vec2 b,int offset){ivec2 ij=ivec2(int(b.x),int(a.x)+offset);return mix(mix(texelFetch(tex,ij,0),texelFetch(tex,ij+ivec2(1,0),0),b.y),mix(texelFetch(tex,ij+ivec2(0,1),0),texelFetch(tex,ij+ivec2(1,1),0),b.y),a.y);}
-vec3 sampleSky(sampler2D tex,vec3 d,float endpoint){float az=abs(degrees(atan(d.y,d.x)));vec3 w=bilinear(tex,bracket(0,counts.x,d.z),bracket(1,counts.y,az),0).rgb;
+// Azimuth is arbitrary at a chart pole; GLSL atan(0,0) is undefined.
+vec3 sampleSky(sampler2D tex,vec3 d,float endpoint){float az=(d.x==0.&&d.y==0.)?0.:abs(degrees(atan(d.y,d.x)));vec3 w=bilinear(tex,bracket(0,counts.x,d.z),bracket(1,counts.y,az),0).rgb;
 float h=transportCap&&heights.x>=12.?targetHeight:endpoint;float r=radians(h);vec3 s=vec3(cos(r),0,sin(r)),e=vec3(-sin(r),0,cos(r));float psi=degrees(atan(length(vec2(dot(d,e),d.y)),dot(d,s)));if(psi>12.)return w;
-float chi=mod(degrees(atan(d.y,dot(d,e)))+360.,360.);vec2 a=bracket(2,counts.z,psi),b=bracket(3,counts.w,chi);ivec2 ij=ivec2(int(b.x),int(a.x)+counts.x);
+float pe=dot(d,e);float chi=(d.y==0.&&pe==0.)?0.:mod(degrees(atan(d.y,pe))+360.,360.);vec2 a=bracket(2,counts.z,psi),b=bracket(3,counts.w,chi);ivec2 ij=ivec2(int(b.x),int(a.x)+counts.x);
 // Interpolated corner confidence gives identical edge values in adjacent cells.
 float coverage=0.;vec3 weighted=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec4 v=texelFetch(tex,ij+ivec2(j,i),0);float weight=(i==0?1.-a.y:a.y)*(j==0?1.-b.y:b.y)*smoothstep(0.,sin(radians(.05)),v.a);coverage+=weight;weighted+=weight*v.rgb;}
 float blend=smoothstep(0.,1.,(12.-psi)/4.)*smoothstep(0.,1.,coverage);return mix(w,weighted/max(coverage,1e-30),blend);}

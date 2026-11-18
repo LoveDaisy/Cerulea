@@ -1,0 +1,28 @@
+{
+  "archive_commit": "cc2af9e778b9d6c725183fdcfdef6eaf12274275",
+  "source_import_belongs_to_fresh_archive": true,
+  "research_directory_present": false,
+  "source": {
+    "commit": "cc2af9e778b9d6c725183fdcfdef6eaf12274275",
+    "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+    "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+    "tools_sha256": "36d992bf3c9ee2217ede54f07f154d881ee4289c5163d00706c2eec2aefef63a",
+    "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+    "import_relative": "skycolor/__init__.py",
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "platform": "macOS-14.7-arm64-arm-64bit"
+  },
+  "files": 710,
+  "total_bytes": 4568815,
+  "runtime_hashes": {
+    "index.html": "5c9f109f6144c781cc91a3bd8efc758c2a2d37f24530ee2694c39e18e2f21553",
+    "guide.html": "39f7543dd055b53c7feda88f168e45cca5f9d579a6cdae1e70f5184b52e31107",
+    "shaders.js": "9f46cb03a94aad033af4f500841b99d4b2198269dcda3f9843b34953162e05ba",
+    "style.css": "2d77ffcfb402e2fca0e7cb3da4d21b59044fd4d61de2cbb2cc561a3f11b9ef89",
+    "manifest.json": "487c393f61071b65fead0c5f19f4431559e2afc2c94882132c172a4f2846dd2c",
+    "integrity.js": "6aad93fdaaeedef27c213c507c78b8412e67791d36f20ef9bd2a3f6581d85439",
+    "inventory.json": "4aee07106e8d161e0c78e756ce07d3a56e0d00279d7467535c0e3dfd0e7c3a17",
+    "app.js": "2124f9008b2a2a6c556713e990cbe6f87ef9d7dd7ac0296d44cefd73d1e3fca8"
+  }
+}

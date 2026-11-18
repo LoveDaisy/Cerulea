@@ -288,6 +288,24 @@ records provenance `"external"`: a ground display then requires a matching
 `ground_direct_irradiance` (or the retired `ground_direct_transmittance`)
 instead of silently pairing the custom sky with the clear beam.
 
+### Static web presentation boundary
+
+`tools/web_demo/` is an offline downstream consumer, not an RT backend. Node
+production and independent direct-ray references call `rt.solver.solve` and
+consume its **total** `SkyResult.radiance`; they do not reassemble components.
+Core colour functions define the display/quadrature comparison. The browser's
+necessary XYZ/ACES/sRGB port is constrained by tool and real-GPU comparisons,
+not treated as a second physical authority.
+
+`web/demo/` is the complete static runtime: a versioned XYZ atlas/manifest plus
+WebGL2 reconstruction and controls. It imports no Python, tools or research
+package, and exposes no solver service. Requested inputs, canonical DOM values
+and rendered atmosphere are separate until a complete support set commits;
+CPU/GPU resources are bounded and evicted. Generation, capture fingerprints,
+replay and current untested items are specified in [the web guide](web/README.md)
+and [its validation record](web/VALIDATION.md). This presentation boundary adds
+no production approximation branch or Python API.
+
 ## Entry-point migration map
 
 | Old | Now |

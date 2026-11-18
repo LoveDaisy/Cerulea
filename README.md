@@ -20,6 +20,16 @@ Fixed-exposure diffuse sky, no sun marker or ground. [Parameters and version](fi
 This pinned image predates the [single-view numerical correction](docs/physics/SINGLE_VIEW_INTEGRATION.md);
 new CLI solves use the corrected kernel and are not pixel-equivalent to this old asset.
 
+## Interactive sky viewer
+
+A [static browser viewer](web/demo/) continuously reconstructs the project's
+precomputed total sky field, with sun/AOD/ozone, camera and exposure controls.
+It needs no live Python solver or CDN. Data were newly generated with the
+corrected core; this is a display candidate, not an accuracy certification.
+[Preview, rebuild and deployment](docs/web/README.md) and
+[current validation / explicit pending items](docs/web/VALIDATION.md) describe
+what has actually been checked, including mobile and author-visual limits.
+
 ## Phenomena represented (not accuracy certifications)
 
 | Effect | Mechanism |

@@ -149,6 +149,38 @@ def test_failed_reference_pool_cannot_publish_complete_report(tmp_path,monkeypat
     assert json.loads((out/'partial-report.json').read_text())['complete'] is False
 
 
+def test_prepare_rejects_replaced_reference_before_capture(tmp_path,monkeypatch):
+    import sys
+    from tools.web_demo import prepare
+    from tools.web_demo.common import dump,digest
+    folder=tmp_path/'references';folder.mkdir();path=folder/'reference-00.npz'
+    state=[.05,300,20];np.savez_compressed(path,state=state,directions=[[0.,0.,1.]])
+    dump(folder/'report.json',dict(complete=True,pilot=False,rows=[dict(name='reference-00',state=state,npz_sha256=digest(path.read_bytes()))]))
+    monkeypatch.setattr(sys,'argv',['prepare',str(folder),'--out',str(tmp_path/'bridge.json')])
+    prepare.main()
+    path.write_bytes(b'corrupt')
+    monkeypatch.setattr(sys,'argv',['prepare',str(folder),'--out',str(tmp_path/'bridge2.json')])
+    with pytest.raises(ValueError,match='hash differs'):prepare.main()
+
+
+def test_dense_peak_reference_preserves_parent_exposure_and_actual_rays(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from tools.web_demo import local_peaks
+    from tools.web_demo.common import digest
+    def fake_solve(atmo,sun,z,a,**kwargs):
+        return SimpleNamespace(radiance=np.ones((len(z),len(atmo.wl))),effective={},options={},approximation='hybrid-sos')
+    monkeypatch.setattr(local_peaks,'solve',fake_solve)
+    parent=dict(name='reference-01',state=[.009375,0,-4.25],exposure=.75)
+    patches=[p for p in local_peaks.PATCHES if p[1]==parent['name']]
+    rows=local_peaks.worker((parent,patches,str(tmp_path)))
+    assert [r['n_views'] for r in rows]==[825,289]
+    for row in rows:
+        path=tmp_path/(row['name']+'.npz');d=np.load(path)
+        assert row['exposure']==parent['exposure'] and len(d['wl'])==81
+        assert row['npz_sha256']==digest(path.read_bytes())
+        np.testing.assert_allclose(np.linalg.norm(d['directions'],axis=-1),1,rtol=0,atol=5e-15)
+
+
 def test_reference_is_independent():
     text=(Path(__file__).parents[1]/'web_demo/references.py').read_text()
     assert 'from .representation' not in text and 'decode(' not in text and 'assets' not in text

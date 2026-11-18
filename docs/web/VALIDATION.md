@@ -1,10 +1,10 @@
 # Web viewer validation
 
-**Implementation checkpoint: 702 new assets and desktop engineering checks are
-complete; the independent-reference batch failed after 14/16 raw files. Final
-GPU-camera accuracy and production regressions are not signed off.** The unchanged
-single-process missing-state probe completed; the original cause remains
-unresolved, and one identical-population traced retry is authorized. Author visual
+**Implementation checkpoint: 702 new assets, 16 complete direct-reference scenes
+and final desktop GPU/engineering capture are available; dense peak follow-up and
+production regressions are not yet signed off.** The first reference attempt
+failed; the unchanged single-process probe and one identical-configuration traced
+retry completed. The original incident's root cause remains unresolved. Author visual
 acceptance, a real unlocked phone and first public-hosting measurement remain
 separate owner items. Production `skycolor/` and `validation/results.json` have
 not been changed.
@@ -124,7 +124,9 @@ and [per-node CSV](evidence/formal/nodes.csv) bind timings, full hashes and raw 
 hashes; `generation.json.gz` retains the complete original options/effective
 report losslessly. It is diagnostic data, not a visitor dependency.
 
-The [formal-data engineering audit](evidence/formal/engineering/) used visible
+The [formal-data engineering audit](evidence/formal/engineering/) is an intermediate
+runtime-fingerprinted snapshot; the final joint reference capture must match the
+then-current bytes rather than reuse it after code changes. It used visible
 Chromium 147.0.7727.15 / Apple M2 Max Metal, 1280×507, DPR1, a fresh context and an
 ordinary **uncompressed loopback HTTP server**. It requested all 702 assets and
 all seven other deployment dependencies plus inventory, verifying their hashes.
@@ -166,18 +168,22 @@ single-process missing-state worker completed in **1394.99 s**, peak RSS
 incident. [The incident record](evidence/formal/native/incident.json) and redacted
 failure log retain it, rather than pretending the first batch succeeded.
 
-Exactly one full 16-case retry is authorized with the same 81 wavelengths, all
-original rays, eight workers and the same process-pool mechanism. It adds PID /
-faulthandler tracing, per-entity options/effective/hash persistence and an explicit
-non-promotable partial report, not a numerical workaround. It has a separate real
-3 h deadline. If a native fault recurs, stop widening retries and hand off evidence
-under the core-defect boundary. Successful new results will be compared directly
-to the 14 saved old spectra and this successful single-worker spectrum. Precision,
-domain and reference population are not reduced to evade failure.
+The sole full 16-case retry, source `994455b`, completed in **2277.69 s
+(37 min 58 s)** with the same 81 wavelengths, all original rays, eight workers and
+the same process-pool mechanism. Added tracing and per-entity persistence were
+not numerical workarounds. All **15** comparable spectra (14 first-attempt results
+plus the successful single worker) were **bitwise identical**; spectral relative
+L2 difference was zero. [The paired record](evidence/formal/paired-reproducibility.json)
+retains source and file hashes. This validates the returned data's reproducibility,
+not an explanation or claimed fix for the first process termination. The complete
+new reference NPZ and actual per-entity options/effective records are in
+[`references/`](evidence/formal/references/). No precision, directions, domain or
+reference cases were dropped to pass.
 
 ## Pending final acceptance
 
-- Complete independent direct references (16 scenes), after resolving the failure.
+- Three targeted dense angular patches around the newly measured low-AOD
+  near-horizon peaks, at the same parent-reference exposure.
 - Real GPU XYZ and **RGBA8 display-pixel** capture, dense camera/peak images at
   shared 0/+4 EV, final runtime-source hashes and zero-solve replay.
 - Final joint capture binding those references to the runtime bytes; the desktop

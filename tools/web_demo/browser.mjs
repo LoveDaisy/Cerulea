@@ -23,8 +23,8 @@ try{
   await save('first-downloads',await network());
   await page.screenshot({path:path.join(args.out,'default.png'),fullPage:true});
   const route=[];
-  for(const s of [[.3,300,-6],[.003125,0,-.25],[.0375,300,.25],[.125,0,2.5],[.1875,300,27.5],[.3,0,65],[.05,300,90]]){
-    const start=Date.now();await set(s);route.push({state:s,ms:Date.now()-start,actual:await page.evaluate(()=>window.demo.active)});
+  for(const s of [[.3,300,-6],[.3,0,0],[.003125,0,-.25],[.0375,300,.25],[.125,0,2.5],[.1875,300,27.5],[.3,0,65],[.05,300,90]]){
+    const start=Date.now();await set(s);const observed=await page.evaluate(()=>({active:window.demo.active,poles:window.demo.sample([[0,0,1],[1,0,0],[-1,0,0]])}));if(observed.poles.flat().some(x=>!Number.isFinite(x)))throw Error('Chart pole is non-finite');route.push({state:s,ms:Date.now()-start,actual:observed.active,poles:observed.poles});
   }
   await save('route',{rows:route,network:await network()});
   const full=await page.evaluate(async()=>{
@@ -76,7 +76,7 @@ try{
   // Context loss has a real WebGL lifecycle; wait for restore rather than simulating a callback.
   const canLose=await page.evaluate(()=>!!window.demo.gl.getExtension('WEBGL_lose_context'));
   if(canLose){await page.evaluate(()=>{window.__lose=window.demo.gl.getExtension('WEBGL_lose_context');window.__lose.loseContext();});await page.waitForFunction(()=>window.demo.stats.lost);await page.evaluate(()=>window.__lose.restoreContext());await ready();}
-  const unsupported=await context.newPage();await unsupported.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind==='webgl2'?null:original.call(this,kind,...args);};});await unsupported.goto(url);await unsupported.waitForFunction(()=>!document.querySelector('#retry').hidden);await save('no-webgl',{status:await unsupported.locator('#status').innerText()});await unsupported.close();
+  const unsupported=await context.newPage();await unsupported.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind==='webgl2'?null:original.call(this,kind,...args);};});await unsupported.goto(url);await unsupported.waitForFunction(()=>!document.querySelector('#retry').hidden);const unsupportedBefore=await unsupported.locator('#status').innerText();await Promise.all([unsupported.waitForNavigation({waitUntil:'domcontentloaded'}),unsupported.locator('#retry').click()]);await unsupported.waitForFunction(()=>!document.querySelector('#retry').hidden);const unsupportedAfter=await unsupported.locator('#status').innerText();if(!unsupportedAfter.includes('WebGL2'))throw Error('Unsupported bootstrap retry lost capability error');await save('no-webgl',{status:unsupportedBefore,statusAfterRetry:unsupportedAfter,retryReloaded:true});await unsupported.close();
   await page.screenshot({path:path.join(args.out,'desktop.png'),fullPage:true});
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.demo.resize());await page.screenshot({path:path.join(args.out,'narrow-desktop-not-phone.png'),fullPage:true});
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Horizontal page overflow');

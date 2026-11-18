@@ -24,9 +24,18 @@ separately, never used to conceal the complete population's size.
 Deploy **the entire directory**, including `manifest.json` and every `assets/*.bin`.
 `inventory.json` lists files, byte lengths and SHA-256 (it excludes itself).
 `guide.html` is optional reading, not a render dependency. Do not mix versions.
-The format/display identifiers and asset lengths/hashes are checked in the browser;
-failed loads are not committed as a new scene. Initial capability/manifest errors
-require correcting the files/browser and reloading; scene failures have a retry.
+For updates, use an immutable version directory and switch it atomically, or
+configure HTML/JS/manifest revalidation (`Cache-Control: no-cache`). A plain
+preview server may heuristically cache recently viewed code; reload after edits,
+and use fresh browser contexts for source-bound acceptance captures.
+The format/display/reconstruction identifiers and asset lengths/hashes are checked
+in the browser; failed loads are not committed as a new scene. Initial capability
+or manifest failures reload on retry, rather than using an uninitialized program.
+For updates, publish a whole version atomically and use versioned deployment URLs
+or revalidation (`Cache-Control: no-cache`) for HTML/JS/manifest. Binary data may be
+cached only with a matching versioned manifest. Do not let a stale HTML/module
+cache masquerade as a newly validated runtime; the final capture fingerprints all
+actual dependencies and rejects stale capture reuse.
 
 First public hosting, repository settings and publication are owner actions, not
 performed by this task. No network binding beyond loopback was enabled here.
@@ -66,10 +75,18 @@ Sun interpolation is log-linear through 2°, linear above; the cap is transporte
 to the target solar direction only when both sun endpoints are at least 12°.
 AOD uses local four-node monotone cubic interpolation of log XYZ.
 
-The frontend keeps requested inputs separate from rendered inputs. A single
-latest-wins pump awaits all sibling loads before moving on, with at most four
-fetches/decompressions. Only a complete GPU-ready support set commits a scene;
-old completions cannot overwrite newer input. Camera/exposure changes use the
+The frontend keeps requested inputs separate from rendered inputs. Sun/AOD ranges
+use `step=any`; programmatic requests are read back from the actual DOM before
+rendering, just like real input events. Audits allow browser decimal serialization
+only within 1e-12 of a requested number, while DOM and committed state must match
+exactly. A single latest-wins pump awaits all sibling loads before moving on, with
+at most four fetches/decompressions; superseded loads are aborted and asset-network
+waits have a 15 s timeout. Only a complete GPU-ready support set commits a scene;
+old completions cannot overwrite newer input. Range controls retain arbitrary
+continuous values. Programmatic input passes through the same canonical DOM
+update as user input; committed values match actual DOM numbers exactly (the
+browser may serialize requested doubles to 15 significant decimal digits).
+Camera/exposure changes use the
 actually rendered atmosphere. Loading/failure text keeps its old identity visible.
 
 CPU decoded LRU: 32 entries; GPU scene LRU: 24 textures. Eight old/new active
@@ -160,6 +177,7 @@ fixtures are not physical/visual/performance evidence for the final data.
 
 ```sh
 uv run python -m pytest -n 0 -q tools/tests/test_web_demo.py
+node --test tools/web_demo/integrity.test.mjs
 uv run pytest -q
 SKYCOLOR_FULL_SUITE=1 uv run pytest -q -n 12 --dist=loadgroup
 ```
@@ -168,7 +186,11 @@ Tool tests are explicit and do not change the production suite population. Do no
 rewrite `validation/results.json` for this display-only work. Physics, wavelength,
 representation, encoding, display, UI and transport changes invalidate their
 corresponding generation/reference/capture layers; a prior screenshot does not
-sign off changed shader semantics. The final replay records runtime file hashes.
+sign off changed shader semantics. Replay rejects a different runtime dependency
+closure, inventory, reference NPZ/exposure or floating-node hash; the report's
+current-file hashes alone are not used to attest an old capture. The final replay
+records runtime file hashes. `integrity.test.mjs` checks the plain-HTTP fallback
+against fixed FIPS vectors and independent Node crypto, not a claim of phone testing.
 
 ## Mobile handoff
 

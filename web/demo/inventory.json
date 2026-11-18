@@ -2,8 +2,8 @@
   "files": [
     {
       "file": "app.js",
-      "bytes": 17387,
-      "sha256": "2124f9008b2a2a6c556713e990cbe6f87ef9d7dd7ac0296d44cefd73d1e3fca8"
+      "bytes": 17427,
+      "sha256": "7bd7659993f02063f3210a437ca36152538aaaceb7661f7004d2c98a26bfb65e"
     },
     {
       "file": "assets/a0-du0-h-0.5.bin",
@@ -3527,8 +3527,8 @@
     },
     {
       "file": "integrity.js",
-      "bytes": 1669,
-      "sha256": "6aad93fdaaeedef27c213c507c78b8412e67791d36f20ef9bd2a3f6581d85439"
+      "bytes": 2234,
+      "sha256": "839e80aee5d2a1e6a93b9d71ba195141a37af48be513993dcbe5f55210caae80"
     },
     {
       "file": "manifest.json",
@@ -3537,8 +3537,8 @@
     },
     {
       "file": "shaders.js",
-      "bytes": 4703,
-      "sha256": "9f46cb03a94aad033af4f500841b99d4b2198269dcda3f9843b34953162e05ba"
+      "bytes": 4828,
+      "sha256": "b07e9d61e8c43cea277abe3b1c4b5761be9b70e60f002d4f004c090d8013dac0"
     },
     {
       "file": "style.css",
@@ -3546,6 +3546,6 @@
       "sha256": "2d77ffcfb402e2fca0e7cb3da4d21b59044fd4d61de2cbb2cc561a3f11b9ef89"
     }
   ],
-  "total_bytes": 4455004,
+  "total_bytes": 4455734,
   "note": "Inventory itself excluded; guide is optional reading, all other files are runtime dependencies."
 }
