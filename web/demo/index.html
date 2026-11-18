@@ -18,8 +18,8 @@
   </div>
   <div class="status-line"><p id="status" role="status" aria-live="polite">正在读取天空数据…</p><button id="retry" type="button" hidden>重试加载</button></div>
   <div class="controls">
-    <div class="control"><label for="height">太阳高度 <output id="heightValue">3.00°</output></label><input id="height" type="range" min="-6" max="90" step="0.01" value="3"><div class="endpoints"><span>暮光 −6°</span><span>天顶 90°</span></div></div>
-    <div class="control"><label for="aod">气溶胶 <output id="aodValue">0.0500</output></label><input id="aod" type="range" min="0" max="0.3" step="0.0001" value="0.05"><div class="endpoints"><span>洁净 0</span><span>AOD550 0.3</span></div></div>
+    <div class="control"><label for="height">太阳高度 <output id="heightValue">3.00°</output></label><input id="height" type="range" min="-6" max="90" step="any" value="3"><div class="endpoints"><span>暮光 −6°</span><span>天顶 90°</span></div></div>
+    <div class="control"><label for="aod">气溶胶 <output id="aodValue">0.0500</output></label><input id="aod" type="range" min="0" max="0.3" step="any" value="0.05"><div class="endpoints"><span>洁净 0</span><span>AOD550 0.3</span></div></div>
     <div class="control ozone"><label for="ozone">臭氧柱量</label><select id="ozone"><option value="300">有臭氧 · 300 DU</option><option value="0">无臭氧 · 0 DU</option></select><p>其余大气条件保持一致</p></div>
   </div>
   <details class="view-settings"><summary>视角与曝光 <span>拖动天空转向，滚轮缩放</span></summary><div class="settings-grid">

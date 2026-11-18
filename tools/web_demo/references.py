@@ -1,6 +1,8 @@
 """Independent direct 81-wavelength rays; never reads candidate nodes/atlases."""
 from __future__ import annotations
 import argparse
+import faulthandler
+import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import time
@@ -9,7 +11,7 @@ from skycolor import presets
 from skycolor.constants import WL_COARSE
 from skycolor.color import spectrum_to_xyz
 from skycolor.rt.solver import solve
-from .common import dump, identity, jsonable
+from .common import dump, identity, jsonable, digest
 
 CASES = [(.003125,300,-5.75),(.009375,0,-4.25),(.01875,300,-2.25),
          (.003125,0,-.25),(.0375,300,.25),(.075,0,1.25),(.125,300,2.5),
@@ -41,6 +43,8 @@ def camera_rays(h, width=128, height=56):
 
 def worker(job):
     idx,state,output,pilot = job
+    faulthandler.enable(all_threads=True)
+    print('START',f'reference-{idx:02d}','pid',os.getpid(),'state',state,flush=True)
     start = time.perf_counter()
     ad,du,h = state
     diagnostic = diagnostic_rays()
@@ -67,6 +71,8 @@ def worker(job):
                width=128,height=56,pitch=pitch,yaw=0,hfov=100,wall_s=time.perf_counter()-start,
                exposure=float(1/np.percentile(xyz[:,1] if pilot else xyz[len(diagnostic):,1],99)),effective=jsonable(result.effective),
                options=jsonable(result.options),approximation=result.approximation)
+    row['npz_sha256']=digest((Path(output)/(row['name']+'.npz')).read_bytes())
+    dump(Path(output)/(row['name']+'.json'),row)
     print(row['name'],state,row['wall_s'],flush=True)
     return row
 
@@ -83,8 +89,14 @@ def main():
     dump(args.out/'source.json',source)
     import json
     start=time.perf_counter();states=json.loads(args.states.read_text()) if args.states else (PILOT if args.pilot else CASES)
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows=list(pool.map(worker,[(i,s,str(args.out),args.pilot) for i,s in enumerate(states)]))
+    try:
+        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+            rows=list(pool.map(worker,[(i,s,str(args.out),args.pilot) for i,s in enumerate(states)]))
+    except Exception as error:
+        completed=[json.loads(path.read_text()) for path in sorted(args.out.glob('reference-*.json'))]
+        dump(args.out/'partial-report.json',dict(source=source,rows=completed,
+             total_wall_s=time.perf_counter()-start,error=repr(error),complete=False))
+        raise
     dump(args.out/'report.json',dict(source=source,rows=rows,total_wall_s=time.perf_counter()-start,
                                    reference='Direct 81 wavelengths; shared production RT, not physical truth'))
 

@@ -167,7 +167,7 @@ on(canvas,'pointermove',e=>{if(drag){$('yaw').value=((drag[2]-(e.clientX-drag[0]
 for(const name of ['pointerup','pointercancel'])on(canvas,name,()=>{drag=null;});
 on(canvas,'wheel',e=>{e.preventDefault();$('fov').value=Math.max(30,Math.min(120,Number($('fov').value)+e.deltaY*.03));schedule();},{passive:false});
 on(canvas,'keydown',e=>{const actions={ArrowLeft:['yaw',-3],ArrowRight:['yaw',3],ArrowUp:['pitch',3],ArrowDown:['pitch',-3],'+':['fov',-3],'-':['fov',3],'=':['fov',-3]};if(actions[e.key]){e.preventDefault();const [id,delta]=actions[e.key],el=$(id);el.value=Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)+delta));schedule();}});
-window.demo={setState(state){$('aod').value=state[0];$('ozone').value=state[1];$('height').value=state[2];labels();return setState(state);},sample,draw,resize,dispose,
+window.demo={setState(state){try{resolve(state);$('aod').value=state[0];$('ozone').value=state[1];$('height').value=state[2];labels();return update();}catch(e){return Promise.reject(e);}},sample,draw,resize,dispose,
   get gl(){return gl;},get canvas(){return canvas;},get active(){return active?{state:[...active.state],id:active.id}:null;},get manifest(){return manifest;},get exposure(){return active?exposure():null;},
   get stats(){return {...stats,cpuEntries:cpu.size,gpuEntries:gpu.size,cpuLimit:CPU_LIMIT,gpuLimit:GPU_LIMIT,fetchLimit:FETCH_LIMIT,pending:waiters.size,lost,disposed};},
   clearCache(){for(const v of gpu.values())deleteTexture(v.tex);gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;},validateManifest};

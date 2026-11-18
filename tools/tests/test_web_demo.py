@@ -92,6 +92,63 @@ def test_wire_versions_and_archive_identity_are_explicit(tmp_path,monkeypatch):
     with pytest.raises(ValueError,match='Archive source requires'):common.identity()
 
 
+def test_capture_fingerprint_rejects_stale_shader_and_missing_dependency(tmp_path):
+    from tools.web_demo.common import RUNTIME_FILES,digest,dump
+    from tools.web_demo.replay import verify_capture_site
+    site=tmp_path/'site';site.mkdir();captures=tmp_path/'captures';captures.mkdir()
+    rows=[]
+    for name in [*RUNTIME_FILES,'manifest.json']:
+        data=name.encode();(site/name).write_bytes(data)
+        rows.append(dict(file=name,bytes=len(data),sha256=digest(data)))
+    inventory=b'{}';(site/'inventory.json').write_bytes(inventory)
+    record=dict(dependencies=rows,inventoryBytes=len(inventory),inventorySha256=digest(inventory))
+    dump(captures/'full-downloads.json',record);verify_capture_site(site,captures)
+    (site/'shaders.js').write_bytes(b'x'*len(b'shaders.js'))
+    with pytest.raises(ValueError,match='Captured runtime differs'):verify_capture_site(site,captures)
+    (site/'shaders.js').write_bytes(b'shaders.js')
+    record['dependencies']=rows[:-1];dump(captures/'full-downloads.json',record)
+    with pytest.raises(ValueError,match='closure differs'):verify_capture_site(site,captures)
+
+
+def test_continuous_controls_do_not_quantize_heldout_inputs():
+    from html.parser import HTMLParser
+    controls={}
+    class Inputs(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            attrs=dict(attrs)
+            if tag=='input' and attrs.get('id') in ('height','aod'):controls[attrs['id']]=attrs
+    Inputs().feed((Path(__file__).parents[2]/'web/demo/index.html').read_text())
+    assert {k:v['step'] for k,v in controls.items()}=={'height':'any','aod':'any'}
+
+
+def test_reference_metadata_survives_each_completed_entity(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from tools.web_demo import references
+    from tools.web_demo.common import digest
+    def fake_solve(atmo,sun,z,a,**kwargs):
+        return SimpleNamespace(radiance=np.ones((len(z),len(atmo.wl))),effective={'actual':'mock'},options={},approximation='hybrid-sos')
+    monkeypatch.setattr(references,'solve',fake_solve)
+    row=references.worker((0,[.05,300,20],str(tmp_path),False))
+    assert (tmp_path/'reference-00.json').exists()
+    assert row['npz_sha256']==digest((tmp_path/'reference-00.npz').read_bytes())
+
+
+def test_failed_reference_pool_cannot_publish_complete_report(tmp_path,monkeypatch):
+    import sys,json
+    from tools.web_demo import references
+    class FailedPool:
+        def __init__(self,**kwargs):pass
+        def __enter__(self):return self
+        def __exit__(self,*args):pass
+        def map(self,*args):raise RuntimeError('simulated worker failure')
+    monkeypatch.setattr(references,'ProcessPoolExecutor',FailedPool)
+    out=tmp_path/'incomplete'
+    monkeypatch.setattr(sys,'argv',['references','--out',str(out),'--workers','1'])
+    with pytest.raises(RuntimeError,match='simulated worker failure'):references.main()
+    assert not (out/'report.json').exists()
+    assert json.loads((out/'partial-report.json').read_text())['complete'] is False
+
+
 def test_reference_is_independent():
     text=(Path(__file__).parents[1]/'web_demo/references.py').read_text()
     assert 'from .representation' not in text and 'decode(' not in text and 'assets' not in text

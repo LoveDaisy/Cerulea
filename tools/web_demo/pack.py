@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
-from .common import ROOT, FORMAT, DISPLAY, RECONSTRUCTION, digest, dump, identity
+from .common import ROOT, FORMAT, DISPLAY, RECONSTRUCTION, RUNTIME_FILES, digest, dump, identity
 from .representation import axes, SUN_NODES, AOD_NODES, decode
 
 
@@ -31,7 +31,7 @@ def package(source: Path, out: Path):
     if out.exists(): raise ValueError('Output must be a new directory')
     # Copy only the explicit runtime dependency closure, not diagnostic archives.
     out.mkdir(parents=True);(out/'assets').mkdir()
-    for name in ('index.html','style.css','app.js','shaders.js','integrity.js','guide.html'):
+    for name in RUNTIME_FILES:
         shutil.copyfile(ROOT/'web/demo'/name,out/name)
     scenes=[]
     for row in report['rows']:

@@ -14,12 +14,14 @@ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors
 const url=args.url??'http://127.0.0.1:8788/web/demo/';
 const ready=async(p=page)=>{await p.waitForFunction(()=>window.demo?.active||document.querySelector('#retry:not([hidden])'),{timeout:60000});if(!await p.evaluate(()=>!!window.demo?.active))throw Error(await p.locator('#status').innerText());};
 const network=async()=>page.evaluate(()=>[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')].map(r=>({name:r.name,encoded:r.encodedBodySize,decoded:r.decodedBodySize,transfer:r.transferSize,duration:r.duration})));
-const set=async(state)=>{const ok=await page.evaluate(s=>window.demo.setState(s),state);if(!ok)throw Error('Unexpected stale sequential request');};
+const requestedEquals=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<=1e-12);
+const set=async(state)=>{const row=await page.evaluate(async s=>{const ok=await window.demo.setState(s);return {ok,active:window.demo.active?.state,controls:[Number(document.getElementById('aod').value),Number(document.getElementById('ozone').value),Number(document.getElementById('height').value)]};},state);if(!row.ok||JSON.stringify(row.active)!==JSON.stringify(row.controls)||!requestedEquals(row.controls,state))throw Error('Requested/control/rendered identity differs: '+JSON.stringify({requested:state,...row}));};
 try{
   await page.goto(url);await ready();
-  const identity=await page.evaluate(()=>{const d=window.demo,g=d.gl,ext=g.getExtension('WEBGL_debug_renderer_info');return {userAgent:navigator.userAgent,dpr:devicePixelRatio,width:d.canvas.width,height:d.canvas.height,renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER),firstReadyMs:window.firstReadyMs,manifest:d.manifest,stats:d.stats};});
+  const identity=await page.evaluate(async()=>{const d=window.demo,g=d.gl,ext=g.getExtension('WEBGL_debug_renderer_info');const pixel=new Uint8Array(4);g.readPixels(d.canvas.width>>1,d.canvas.height>>1,1,1,g.RGBA,g.UNSIGNED_BYTE,pixel);const confirmed=performance.now();await new Promise(r=>requestAnimationFrame(r));return {userAgent:navigator.userAgent,dpr:devicePixelRatio,width:d.canvas.width,height:d.canvas.height,renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER),firstReadyMs:window.firstReadyMs,firstPixelConfirmedMs:confirmed,firstNextRAFMs:performance.now(),firstPixel:[...pixel],manifest:d.manifest,stats:d.stats};});
   await save('identity',{...identity,browserVersion:browser.version()});
   await save('first-downloads',await network());
+  await page.screenshot({path:path.join(args.out,'default.png'),fullPage:true});
   const route=[];
   for(const s of [[.3,300,-6],[.003125,0,-.25],[.0375,300,.25],[.125,0,2.5],[.1875,300,27.5],[.3,0,65],[.05,300,90]]){
     const start=Date.now();await set(s);route.push({state:s,ms:Date.now()-start,actual:await page.evaluate(()=>window.demo.active)});
@@ -31,18 +33,18 @@ try{
     const invResponse=await fetch('inventory.json',{cache:'no-store'});if(!invResponse.ok)throw Error('No deployment inventory');
     const invBytes=await invResponse.arrayBuffer(),inventory=JSON.parse(new TextDecoder().decode(invBytes));const dependencies=[];
     for(const file of inventory.files.filter(r=>!r.file.startsWith('assets/'))){const response=await fetch(file.file,{cache:'no-store'});if(!response.ok)throw Error('Missing deployment dependency');const body=await response.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',body))].map(x=>x.toString(16).padStart(2,'0')).join('');if(body.byteLength!==file.bytes||hash!==file.sha256)throw Error('Deployment inventory differs');dependencies.push({...file,actualBytes:body.byteLength});}
-    return {rows,dependencies,inventoryBytes:invBytes.byteLength,network:performance.getEntriesByType('resource').map(r=>({name:r.name,encoded:r.encodedBodySize,transfer:r.transferSize,decoded:r.decodedBodySize,duration:r.duration}))};
+    return {rows,dependencies,inventoryBytes:invBytes.byteLength,inventorySha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',invBytes))].map(x=>x.toString(16).padStart(2,'0')).join(''),network:performance.getEntriesByType('resource').map(r=>({name:r.name,encoded:r.encodedBodySize,transfer:r.transferSize,decoded:r.decodedBodySize,duration:r.duration}))};
   });await save('full-downloads',full);
   const sweeps=[];
   for(let round=0;round<2;round++)for(let i=0;i<242;i++){
     const t=i/241,state=[.3*((i*37)%242)/241,i%2?0:300,-6+96*(round?1-t:t)];await set(state);
-    const row=await page.evaluate(()=>{const d=window.demo;return {active:d.active,stats:d.stats,xyz:d.sample([[1,0,0],[0,0,1],[-1,0,0]]),error:d.gl.getError()};});
-    if(JSON.stringify(row.active.state)!==JSON.stringify(state)||row.error||row.stats.cpuEntries>row.stats.cpuLimit||row.stats.gpuEntries>row.stats.gpuLimit||row.stats.maxInflight>4||row.xyz.flat().some(x=>!Number.isFinite(x)))throw Error('Sweep contract failed');
+    const row=await page.evaluate(()=>{const d=window.demo;return {active:d.active,controls:[Number(document.getElementById('aod').value),Number(document.getElementById('ozone').value),Number(document.getElementById('height').value)],stats:d.stats,xyz:d.sample([[1,0,0],[0,0,1],[-1,0,0]]),error:d.gl.getError()};});
+    if(JSON.stringify(row.active.state)!==JSON.stringify(row.controls)||!requestedEquals(row.controls,state)||row.error||row.stats.cpuEntries>row.stats.cpuLimit||row.stats.gpuEntries>row.stats.gpuLimit||row.stats.maxInflight>4||row.xyz.flat().some(x=>!Number.isFinite(x)))throw Error('Sweep contract failed');
     sweeps.push({requested:state,...row});
   }await save('sweeps',sweeps);
   if(args.references){
     const refs=JSON.parse(await fs.readFile(args.references));const captures=[];
-    for(const r of refs){await set(r.state);const data=await page.evaluate(({directions,exposure})=>({xyz:window.demo.sample(directions),ev0:window.demo.sample(directions,true,exposure),ev4:window.demo.sample(directions,true,exposure*16),active:window.demo.active}),r);captures.push({name:r.name,state:r.state,...data});}
+    for(const r of refs){await set(r.state);const data=await page.evaluate(({directions,exposure})=>({xyz:window.demo.sample(directions),ev0:window.demo.sample(directions,true,exposure),ev4:window.demo.sample(directions,true,exposure*16),active:window.demo.active}),r);captures.push({name:r.name,state:r.state,npz_sha256:r.npz_sha256,reference_exposure:r.exposure,...data});}
     await save('gpu',captures);
   }
   await set([.075,300,3.25]);

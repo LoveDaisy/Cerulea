@@ -15,6 +15,7 @@ BASELINE = 'cce32968f89c24d85aec0775bb6a07bf96091fd0'
 FORMAT = 'cerulea-xyz-log8-v1'
 DISPLAY = 'core-aces-srgb-v1'
 RECONSTRUCTION = 'xyz-cap-coverage-v1'
+RUNTIME_FILES = ('index.html','style.css','app.js','shaders.js','integrity.js','guide.html')
 
 
 def digest(data: bytes) -> str:
