@@ -1,12 +1,12 @@
 # Web viewer validation
 
-**Implementation checkpoint: 702 new assets, 16 complete direct-reference scenes,
-final desktop GPU/engineering capture and dense peak follow-up are available;
-production regressions and final closeout are not yet signed off.** The first reference attempt
+**Finite display verification is complete; the Linux production regression is
+explicitly not green (15 failures, all reproduced on the untouched baseline).**
+This record is not physical certification or author visual acceptance. The first reference attempt
 failed; the unchanged single-process probe and one identical-configuration traced
 retry completed. The original incident's root cause remains unresolved. Author visual
-acceptance, a real unlocked phone and first public-hosting measurement remain
-separate owner items. Production `skycolor/` and `validation/results.json` have
+acceptance, phone inspection/delivery prerequisites and first public-hosting
+measurement remain separate owner items. Production `skycolor/` and `validation/results.json` have
 not been changed.
 
 ## New-core admission (2026-11-18)
@@ -246,10 +246,52 @@ are recorded separately. Actual cache/sweep/failure/re-entry/disposal records ar
 in the runtime capture. Chart poles and the no-SubtleCrypto HTTP hash fallback
 also have targeted real-browser records; neither is a phone test.
 
-## Pending final acceptance
+## Software regression: actual non-green outcomes and attribution
 
-- Final explicit tool/fast/full regressions and refreshed final sparse-tree/subpath
-  proof before phase completion.
+The frozen `a083646` archive ran tools, fast tier and **one** full production
+suite sequentially on home-wsl. [Raw logs and attribution](evidence/formal/regression/)
+are retained; no physics, golden array, test tolerance or production marker was
+changed to make them pass.
+
+| Run | Actual result | Wall |
+|---|---|---:|
+| Explicit Python web tools | 24 passed | 1.22 s pytest (1.56 s wrapper) |
+| Node HTTP-integrity contract | 1 passed (FIPS vectors + 9 lengths) | ~0.06 s |
+| Linux fast tier | **427 passed, 5 failed, 9 skipped** | 25.60 s pytest |
+| Linux full tier | **612 passed, 15 failed, 9 skipped**, 3 warnings | 330.01 s pytest |
+| Clean `cce3296`, only those 15 failed logical nodes | **same 15 failures** | 27.86 s pytest |
+| Original Mac toolchain, five lightweight bitwise coefficient checks | 5 passed | 0.29 s |
+
+This is **not an all-green production-suite claim**. The candidate and clean
+baseline have the exact same core content hash and the exact same failed logical
+node set. The existing Mie test module explicitly documents toolchain binding
+(CPython Smith/FMA contraction, NumPy/BLAS) and attribution before any rebaseline.
+Golden comparisons are bit-exact regression fixtures, not physical truth; the
+failure set also includes a declared-tolerance preset-moment anchor, not only
+bitwise assertions. Nine skips are the existing macOS-Accelerate-only kernel
+contract (3×3 parameter cases), not web tests silently omitted.
+
+The independent baseline numeric probe measured coefficient-vector relative L2
+max **1.69e-15 / 1.57e-15** against the Mac a/b anchors, and one clear-direction
+81-wavelength spectrum differed from its Mac golden by **8.92e-16** relative L2.
+Batch-vs-Linux-scalar b has a worst grid-vector difference **1.62e-10**; this is
+reported, not hidden by changing an assertion. These are finite diagnostics, not
+an all-configuration portability guarantee. The two SciPy overflow warnings in
+a passing phase-reuse test and the existing direct-transmittance deprecation
+warning remain in the full log.
+
+No new web-induced production failure was observed relative to the independently
+executed baseline. The existing Linux fixture/toolchain incompatibilities remain
+an owner portability/rebaseline decision outside this display task; failures stay
+failed in the records. The current code's tool contracts, source binding and
+actual GPU/fresh-static checks passed. Existing physical validation is still
+3 PASS / 3 FAIL as documented by the project, not rerun or rewritten here.
+
+## Human / deployment acceptance still outside this implementation
+
+- Author visual judgement, especially the disclosed 11.59/255 +4 EV local peak.
+- Actual phone-browser access and the device/network prerequisites below.
+- First public deployment and public/mobile-network timing, which were not performed.
 
 Temporary constant-field tests already exercised two opposite 242-state sweeps,
 404/corrupt/inflate errors retaining the previous scene identity, cancellation of
@@ -259,15 +301,20 @@ Chromium confirmed Apple M2 Max Metal; headless SwiftShader is kept separate.
 
 ## Mobile / human handoff (not silently passed)
 
-Discoverable device: paired iPhone SE (3rd generation), iOS 27.2. The read-only
-lock probe returned `passcodeRequired=true`. No private identifier or serial is
-needed here. No unlocking, enabling phone settings or new LAN/public server
-binding was performed. Narrow desktop screenshots are explicitly not phone data.
+Discoverable device: paired iPhone SE (3rd generation), reported iOS 27.2. The early
+lock probe returned `passcodeRequired=true`; the final 12:51–12:55 recheck returned
+**false**. A physical iOS Safari WebDriver request then found the device but
+returned HTTP 500 / `session not created` because **Web Inspector is not enabled
+on device**. The temporary automation listener was stopped and verified released.
+[Redacted access evidence](evidence/formal/mobile-access.json) omits private device
+identifiers. No security setting or new LAN/public binding was changed; narrow
+desktop screenshots are not phone data.
 
 Owner prerequisites:
 
-1. Unlock the paired phone. If using desktop inspection, enable Safari's Web
-   Inspector on the phone and use the paired Mac's Safari Develop device menu.
+1. Keep the paired phone unlocked, enable Safari's Web Inspector in its advanced
+   settings and allow the paired Mac inspection session. This is the observed
+   missing device prerequisite, not an assumed continued lock state.
 2. Authorize a specific private LAN static-serving interface or an existing
    approved HTTPS host; the current service is loopback-only and cannot be
    accessed from the phone. Do not infer network authorization from pairing.

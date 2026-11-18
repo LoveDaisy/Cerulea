@@ -182,6 +182,29 @@ uv run pytest -q
 SKYCOLOR_FULL_SUITE=1 uv run pytest -q -n 12 --dist=loadgroup
 ```
 
+The committed finite evidence can be replayed directly, without generating a sky
+or relying on the private compute directory:
+
+```sh
+uv run python -m tools.web_demo.replay --site web/demo \
+  --references docs/web/evidence/formal/references \
+  --captures docs/web/evidence/formal/runtime \
+  --floating docs/web/evidence/formal/nodes --out output/replay-from-repository
+uv run python -m tools.web_demo.local_peaks replay --site web/demo \
+  --source docs/web/evidence/formal/local-peaks \
+  --captures docs/web/evidence/formal/local-peaks/gpu.json \
+  --full-capture docs/web/evidence/formal/runtime \
+  --floating docs/web/evidence/formal/nodes --out output/local-replay
+```
+
+The dense patches use the parent full camera's exposure; they are angular maps,
+not substitute perspective images. To recapture them with the same browser tool,
+prepare their reference bridge with `tools.web_demo.prepare`, pass that bridge
+as `browser.mjs --references`, then replay its `gpu.json` against the patch source.
+`gpu.json.gz` in the committed full capture is lossless, not a new encoding or a
+visitor dependency. The replay writes top-down PNG camera rows from bottom-up
+WebGL/reference data and records its analysis-source hashes.
+
 Tool tests are explicit and do not change the production suite population. Do not
 rewrite `validation/results.json` for this display-only work. Physics, wavelength,
 representation, encoding, display, UI and transport changes invalidate their
@@ -194,8 +217,12 @@ against fixed FIPS vectors and independent Node crypto, not a claim of phone tes
 
 ## Mobile handoff
 
-A paired physical iPhone SE (3rd generation), iOS 27.2 was discoverable, but its
-lock probe reported `passcodeRequired=true`. No device unlock or new LAN/public
-hosting authorization is implied by pairing. Actual mobile WebGL2, decompression,
-touch operation and speed remain **untested**, not represented by a narrow Mac
-viewport. Owner prerequisites and the manual checklist are in [VALIDATION](VALIDATION.md).
+A paired physical iPhone SE (3rd generation), reported iOS 27.2, was discoverable.
+It was locked at the early probe but **unlocked at the final recheck**. The actual
+physical Safari WebDriver request found the device and returned `session not
+created: Web Inspector is not enabled on device`. No settings were enabled and
+no LAN/public binding was opened. Phone WebGL2/decompression/touch/performance
+remain **untested**, not represented by narrow Mac viewports. Enable the phone's
+Safari Web Inspector and authorize a static delivery channel before repeating the
+[documented device checklist](VALIDATION.md); the redacted access evidence is
+[`mobile-access.json`](evidence/formal/mobile-access.json).

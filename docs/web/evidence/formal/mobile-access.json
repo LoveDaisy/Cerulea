@@ -1,0 +1,25 @@
+{
+  "checked_local_window": "2026-11-18 12:51–12:55 (UTC+8)",
+  "device_model": "iPhone SE (3rd generation)",
+  "reported_ios_version": "27.2",
+  "paired_device_found": true,
+  "passcode_required_at_final_probe": false,
+  "unlocked_since_boot": true,
+  "safaridriver_status_http": 200,
+  "safaridriver_ready": true,
+  "physical_session_http": 500,
+  "physical_session_created": false,
+  "error": "session not created",
+  "failure_reason": "Web Inspector is not enabled on device",
+  "phone_browser_tested": false,
+  "security_settings_changed": false,
+  "server_binding_changed": false,
+  "temporary_automation_listener_released": true,
+  "private_identifiers_omitted": true,
+  "required_human_actions": [
+    "Enable Web Inspector in the physical phone's Safari advanced settings and allow the paired Mac inspection session.",
+    "Authorize a private LAN or existing approved HTTPS delivery channel for the complete static bundle; current preview remains loopback-only."
+  ],
+  "untested": ["phone WebGL2", "phone native decompression", "physical touch", "mobile cold/hot loading", "mobile GPU/frame/thermal performance"],
+  "note": "The phone is now unlocked; the final obstacle is the disabled inspection channel, not the earlier lock state. Desktop viewport and forced-capability probes are not phone evidence."
+}

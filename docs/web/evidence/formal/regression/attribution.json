@@ -1,0 +1,68 @@
+{
+  "status": "Linux regression not green; identical pre-existing baseline failure set",
+  "counts": {
+    "tools": {
+      "actual_summary": "24 passed in 1.22s",
+      "passed": 24
+    },
+    "fast": {
+      "actual_summary": "5 failed, 427 passed, 9 skipped in 25.60s",
+      "failed": 5,
+      "passed": 427,
+      "skipped": 9
+    },
+    "full": {
+      "actual_summary": "15 failed, 612 passed, 9 skipped, 3 warnings in 330.01s (0:05:30)",
+      "failed": 15,
+      "passed": 612,
+      "skipped": 9,
+      "warnings": 3
+    }
+  },
+  "failure_nodes": [
+    "tests/test_golden_equivalence.py::test_altitude_truncated_baseline",
+    "tests/test_golden_equivalence.py::test_clear_direction",
+    "tests/test_golden_equivalence.py::test_cloud",
+    "tests/test_golden_equivalence.py::test_dome",
+    "tests/test_golden_equivalence.py::test_mc_split",
+    "tests/test_golden_equivalence.py::test_sos_diagnostics",
+    "tests/test_golden_equivalence.py::test_twilight",
+    "tests/test_mie_batch.py::test_batch_coefficients_absorbing_index_branch2_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_anchor_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_full_preset_population_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_match_scalar_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_mixed_branch_population_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_single_branch2_pair_bitwise",
+    "tests/test_mie_batch.py::test_batch_moments_preset_anchor_declared_tolerance",
+    "tests/test_mie_batch.py::test_state_surface_arrays_vs_anchor"
+  ],
+  "baseline_failure_nodes": [
+    "tests/test_golden_equivalence.py::test_altitude_truncated_baseline",
+    "tests/test_golden_equivalence.py::test_clear_direction",
+    "tests/test_golden_equivalence.py::test_cloud",
+    "tests/test_golden_equivalence.py::test_dome",
+    "tests/test_golden_equivalence.py::test_mc_split",
+    "tests/test_golden_equivalence.py::test_sos_diagnostics",
+    "tests/test_golden_equivalence.py::test_twilight",
+    "tests/test_mie_batch.py::test_batch_coefficients_absorbing_index_branch2_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_anchor_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_full_preset_population_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_match_scalar_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_mixed_branch_population_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_single_branch2_pair_bitwise",
+    "tests/test_mie_batch.py::test_batch_moments_preset_anchor_declared_tolerance",
+    "tests/test_mie_batch.py::test_state_surface_arrays_vs_anchor"
+  ],
+  "failure_set_identical": true,
+  "production_core_hash_identical": true,
+  "mac_lightweight_bitwise_tests_passed": 5,
+  "anchors_changed": false,
+  "tolerance_changed": false,
+  "original_log_sha256": {
+    "tools": "7b5aeff6904e72e8aa9aa9720adf50f958c5187dc6c41b36ade2100821d73704",
+    "fast": "8dc6b17709a48e1b9c220783f8256576bacdc828f4a45b1701081281d9e8edcb",
+    "full": "546ac8d45177853f2a5f2413e7c1b117cf551165beafbdf4e5288f0b3039fdb9"
+  },
+  "note": "Selected baseline diagnostic is not another full-suite run. The same failed nodes and core contents establish no new web-induced failure; they do not turn failures into passes or certify physical accuracy.",
+  "published_log_normalization": "Host paths redacted and trailing whitespace trimmed; original raw-byte hashes are retained, and unmodified raw logs remain in the private task evidence."
+}

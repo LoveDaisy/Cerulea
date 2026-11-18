@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+  "selectors": [
+    "tests/test_mie_batch.py::test_batch_coefficients_anchor_bitwise",
+    "tests/test_mie_batch.py::test_state_surface_arrays_vs_anchor",
+    "tests/test_golden_equivalence.py::test_altitude_truncated_baseline",
+    "tests/test_golden_equivalence.py::test_cloud",
+    "tests/test_golden_equivalence.py::test_sos_diagnostics",
+    "tests/test_golden_equivalence.py::test_twilight",
+    "tests/test_mie_batch.py::test_batch_coefficients_full_preset_population_bitwise",
+    "tests/test_golden_equivalence.py::test_clear_direction",
+    "tests/test_golden_equivalence.py::test_dome",
+    "tests/test_mie_batch.py::test_batch_coefficients_mixed_branch_population_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_single_branch2_pair_bitwise",
+    "tests/test_mie_batch.py::test_batch_moments_preset_anchor_declared_tolerance",
+    "tests/test_golden_equivalence.py::test_mc_split",
+    "tests/test_mie_batch.py::test_batch_coefficients_match_scalar_bitwise",
+    "tests/test_mie_batch.py::test_batch_coefficients_absorbing_index_branch2_bitwise"
+  ],
+  "exit_code": 1,
+  "wall_s": 28.163448372040875,
+  "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082"
+}
