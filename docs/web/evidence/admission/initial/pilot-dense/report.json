@@ -1,0 +1,135 @@
+{
+  "format": "cerulea-xyz-log8-v1",
+  "source": {
+    "commit": "91b9a18c4fa7915ae77d9e50a80373c353fc1b62",
+    "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+    "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+    "tools_sha256": "58085008ac4497636cbed4923ead8f5d5f7c178cc66173fd4e6e455aff10a58a",
+    "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+    "import_relative": "skycolor/__init__.py",
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "dense": true,
+  "rows": [
+    {
+      "state": [
+        0.3,
+        0,
+        -6
+      ],
+      "file": "a0.3-du0-h-6.bin",
+      "bytes": 7182,
+      "sha256": "b8b8cd8edf0892a4dc05a1dd035098a4caf29cf3c46378c6318bb3eaa0e0e80a",
+      "xyz_sha256": "eabb8a767e37620bf816d042a4e315cd3172470f110c872caca579a4e647b64e",
+      "wall_s": 276.0468210040126,
+      "n_views": 5852,
+      "n_wl": 41,
+      "base_exposure": 106.09975911361973,
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "options": {
+        "sun_zenith_deg": 96.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "approximation": "hybrid-sos",
+      "encoding_absolute_max": 4.063695260428206e-05
+    },
+    {
+      "state": [
+        0.3,
+        300,
+        -6
+      ],
+      "file": "a0.3-du300-h-6.bin",
+      "bytes": 7111,
+      "sha256": "660285b7827f872fcb51da9c0e488f32b97778c151a000fae9c261780c9ddebc",
+      "xyz_sha256": "81ed67d7ae82576e55b42a274faba61ab45bc805425634f7a5b0c66e3e2127c8",
+      "wall_s": 324.02762301900657,
+      "n_views": 5852,
+      "n_wl": 41,
+      "base_exposure": 252.35501799001065,
+      "effective": {
+        "single": {
+          "n_gauss": 3,
+          "chunk": 512
+        },
+        "view_integration": {
+          "extinction_order": 8,
+          "extinction_check_order": 4,
+          "outer_low_order": 3,
+          "outer_high_order": 7,
+          "outer_pair": "G3/K7",
+          "relative_indicator": 2e-05,
+          "tau_absolute_indicator": 1e-08,
+          "ray_block_limit": 32,
+          "max_refinements": 18,
+          "max_segments_per_ray": 16384
+        },
+        "sos": {
+          "n_mu": 32,
+          "n_modes": 12,
+          "n_moments": 32,
+          "tol": 0.001,
+          "max_orders": 40,
+          "delta_m": true,
+          "n_moments_optics": 32,
+          "orders_run": 11,
+          "converged": true
+        }
+      },
+      "options": {
+        "sun_zenith_deg": 96.0,
+        "sun_azimuth_deg": 0.0,
+        "refraction": true,
+        "single": true,
+        "multiple": true,
+        "approximation": "hybrid-sos",
+        "n_gauss": 3,
+        "chunk": 512,
+        "sos": {}
+      },
+      "approximation": "hybrid-sos",
+      "encoding_absolute_max": 1.8277296024963793e-05
+    }
+  ],
+  "total_wall_s": 324.0409486000426,
+  "workers": 2,
+  "spectral": "41 nodes; solar-normalized cubic to 81-node CIE",
+  "physical_inputs": "clear: sea level, HinterlandAerosol, exponential 1.5 km; ozone 0/300 DU; hybrid-sos production defaults; refraction on"
+}

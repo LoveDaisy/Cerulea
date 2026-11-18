@@ -21,6 +21,7 @@ Setup and run commands live in [the project README](../README.md) and
 
 | Location | Scope |
 |---|---|
+| [Continuous web viewer](web/README.md) | Static total-field browser viewer, reproducible generation/capture, deployment and [finite validation evidence](web/VALIDATION.md); not physical certification |
 | [Mainline story](physics/MAINLINE.zh.md) | Reader-level chapter arc (Chinese) from coarse physics to the produced image, with figures |
 | [Layer story](physics/LAYER_STORY.md) | The progressive ladder: each rung adds one ingredient from Rayleigh to the measured sky; figures and data via the [layerstory theme](../experiments/layerstory/README.md) |
 | [Approximation story](physics/APPROXIMATIONS.md) | Shared target, branch map and actual controlled comparison; [production figures](../figures/README.md) own versions/commands |

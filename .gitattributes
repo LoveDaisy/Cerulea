@@ -3,3 +3,7 @@
 # diffs informative ("binary files differ") instead of emitting raw
 # non-UTF-8 bytes that break UTF-8-only tooling.
 validation/data/cssp_observation_inputs/ephemeris/*.txt binary
+
+# Compact sky atlases are binary even when a small zlib payload contains no NUL.
+# Do not let Git's text heuristic feed arbitrary encoded bytes to UTF-8 tooling.
+*.bin binary

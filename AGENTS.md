@@ -78,6 +78,8 @@ uv run python -m experiments.approximations.compare
 - **外围**：`validation/`（check1..6 + common.py）、`experiments/`（现象主题 +
   cssp/retired）、`tests/`、`docs/`、`tools/`（build_data / perf_bench /
   make_scheduling_weights / make_mie_anchor_arrays / fine_grid_cost 窄维护；
+  `tools/web_demo/` 离线网页资产／直接参考／浏览器回读；静态运行目录 `web/demo/`，
+  复跑与验收见 `docs/web/README.md` / `docs/web/VALIDATION.md`；
   `tools/tests/` 显式工具合同测试，不进默认生产套件）、`figures/`、
   `data_raw/`（数据源文件，`skycolor/data/SOURCES.md` 逐一定向）、
   `scratchpad/`（本地任务管理，gitignore）。

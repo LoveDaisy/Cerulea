@@ -1,0 +1,11 @@
+{
+  "commit": "994455bebf0b93335093004b96820ed7ed825104",
+  "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+  "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+  "tools_sha256": "d5d29a944fcba5df8b796d764f8e5e02a472182c43eddf8f90c75bcd526241c7",
+  "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+  "import_relative": "skycolor/__init__.py",
+  "python": "3.12.11",
+  "numpy": "2.5.4",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}

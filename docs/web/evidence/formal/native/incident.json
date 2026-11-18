@@ -1,0 +1,20 @@
+{
+  "initial_source_commit": "867a433adc24285b29eea9a76bfc02702ff97421",
+  "initial_completed_files": 14,
+  "initial_error": "BrokenProcessPool",
+  "complete_reference_report": false,
+  "initial_log_sha256": "1e2a2288c1763def3695dd90c3bd45954348caa8539340ef1b66d78fdd7ac935",
+  "published_log_redacts_host_paths": true,
+  "unchanged_single_process_state": [
+    0.003125,
+    300,
+    -5.75
+  ],
+  "single_process_wall_s": 1394.986840069003,
+  "single_process_peak_rss_kib": 607916,
+  "unchanged_input_reproduced_crash": false,
+  "oom_record_found": false,
+  "unmapped_numpy_gpf_record_found": true,
+  "attribution": "The kernel record is not tied to this pool PID. Cause remains unresolved; single-process success does not prove a fix.",
+  "next_action": "One identical-population, 8-worker retry with PID/native tracing and per-entity metadata; stop and escalate on another native failure."
+}

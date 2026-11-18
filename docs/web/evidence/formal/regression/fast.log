@@ -1,0 +1,128 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 16%]
+.........FF.............................sssssssss....................... [ 32%]
+...................................F..FF................................ [ 48%]
+........................................................................ [ 65%]
+........................................................................ [ 81%]
+........................................................................ [ 97%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+____________________ test_batch_coefficients_anchor_bitwise ____________________
+[gw7] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+anchor = {'_meta_nodes_clear': array([96]), '_meta_nodes_dusty': array([256]), 'clear_asym': array([0.73415752, 0.73388568, 0.7...1, 1.55505011e-21, 6.96633224e-22, ...,
+        0.00000000e+00, 0.00000000e+00, 0.00000000e+00]], shape=(36, 81)), ...}
+
+    def test_batch_coefficients_anchor_bitwise(anchor):
+        xs = anchor["coef_x"]
+        ms = anchor["coef_m"]
+        bat = mie_coefficients_batch(xs, ms)
+>       assert np.array_equal(bat.a, anchor["coef_a"])
+E       assert False
+E        +  where False = <function array_equal at 0x73b85cb8dff0>(array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)), array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)))
+E        +    where <function array_equal at 0x73b85cb8dff0> = np.array_equal
+E        +    and   array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)) = MieCoefficientsBatch(x=array([1.000e-04, 1.000e-04, 1.000e-04, 1.000e-04, 1.000e-04, 1.000e-03,\n       1.000e-03, 1.00...33,  93,  94,  83, 108,\n        88, 270, 273, 237, 316, 253, 553, 560, 484, 651, 518, 780, 790,\n       682, 918, 730])).a
+
+tests/test_mie_batch.py:90: AssertionError
+_________________ test_batch_coefficients_match_scalar_bitwise _________________
+[gw1] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_match_scalar_bitwise():
+        xs = np.concatenate([np.full(M_GRID.size, xv) for xv in X_GRID])
+        ms = np.concatenate([M_GRID for _ in X_GRID])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+>           assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+E           assert False
+E            +  where False = <function array_equal at 0x7b03e1f56630>(array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]), array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]))
+E            +    where <function array_equal at 0x7b03e1f56630> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]) = MieCoefficients(x=0.0001, m=(1.53+0.006j), a=array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n  ...41102667e-21j,\n       1.16571430e-33+5.70899646e-21j]), qext=1.169213435671401e-06, qsca=2.544834008239703e-17, nmax=2).a
+
+tests/test_mie_batch.py:79: AssertionError
+___________ test_batch_coefficients_absorbing_index_branch2_bitwise ____________
+[gw0] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_absorbing_index_branch2_bitwise():
+        """Branch-2 Smith pairs (|Im m| > |Re m|) reproduce the scalar path.
+
+        The library indices are all branch 1; the public kernel accepts any m,
+        and the branch-2 column patch must genuinely write through.
+        """
+        xs = np.array([0.5, 2.0, 8.0, 40.0])
+        for m in (1.0 + 10.0j, 0.5 + 3.0j, 0.2 + 5.0j):
+            ms = np.full(xs.size, m)
+            bat = mie_coefficients_batch(xs, ms)
+            for j in range(xs.size):
+                ref = mie_coefficients(float(xs[j]), complex(m))
+                nx = ref.nmax
+                assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+>               assert np.array_equal(bat.b[j, : nx + 1], ref.b)
+E               assert False
+E                +  where False = <function array_equal at 0x7ac40fc49830>(array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]), array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]))
+E                +    where <function array_equal at 0x7ac40fc49830> = np.array_equal
+E                +    and   array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]) = MieCoefficients(x=0.5, m=(1+10j), a=array([0.00000000e+00+0.00000000e+00j, 1.02708658e-02-9.57213654e-02j,\n       7.61...21419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]), qext=0.28786511958294003, qsca=0.2320109566782152, nmax=5).b
+
+tests/test_mie_batch.py:133: AssertionError
+___________ test_batch_coefficients_mixed_branch_population_bitwise ____________
+[gw0] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_mixed_branch_population_bitwise():
+        """Mixed branch-1/branch-2 batches reproduce the scalar path.
+
+        The branch-2 column patch must handle arbitrary branch composition:
+        uniform branch-2 is covered by the absorbing-index test above, but a
+        mixed population previously crashed on the full-width scratch
+        (ValueError at the write-through assignment).  Two of the four pairs
+        here are branch 2, exercising the 1<k<P shape (the broadcast-multiply
+        crash form); the k=1 assignment-crash form is pinned separately by
+        ``test_batch_coefficients_single_branch2_pair_bitwise`` below.
+        """
+        xs = np.array([0.5, 2.0, 8.0, 40.0])
+        ms = np.array([1.5 + 0.1j, 0.2 + 5.0j, 1.75 + 0.45j, 0.2 + 5.0j])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+            assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+>           assert np.array_equal(bat.b[j, : nx + 1], ref.b)
+E           assert False
+E            +  where False = <function array_equal at 0x7ac40fc49830>(array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]), array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]))
+E            +    where <function array_equal at 0x7ac40fc49830> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]) = MieCoefficients(x=0.5, m=(1.5+0.1j), a=array([0.00000000e+00+0.00000000e+00j, 4.99350982e-03-2.45149343e-02j,\n       5...4937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]), qext=0.12729176145025647, qsca=0.01504551292440245, nmax=5).b
+
+tests/test_mie_batch.py:156: AssertionError
+_____________ test_batch_coefficients_single_branch2_pair_bitwise ______________
+[gw0] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_single_branch2_pair_bitwise():
+        """Exactly one branch-2 pair in a mixed batch (the k=1 crash shape).
+
+        Second form of the full-width-scratch defect: with a single branch-2
+        pair the broadcast multiply fills the scratch without complaint and the
+        ValueError fires at the write-through assignment.  The shape is the
+        round-1 reproduction input; the scalar path handles both pairs.
+        """
+        xs = np.array([0.5, 2.0])
+        ms = np.array([1.5 + 0.01j, 0.2 + 5.0j])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+>           assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+E           assert False
+E            +  where False = <function array_equal at 0x7ac40fc49830>(array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]), array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]))
+E            +    where <function array_equal at 0x7ac40fc49830> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]) = MieCoefficients(x=0.5, m=(1.5+0.01j), a=array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       ...7923e-12-6.12743030e-11j, 2.58354155e-15-1.07244204e-13j]), qext=0.02586518090593195, qsca=0.01455992303731595, nmax=5).a
+
+tests/test_mie_batch.py:175: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mie_batch.py::test_batch_coefficients_anchor_bitwise@bin9
+FAILED tests/test_mie_batch.py::test_batch_coefficients_match_scalar_bitwise@bin4
+FAILED tests/test_mie_batch.py::test_batch_coefficients_absorbing_index_branch2_bitwise@bin6
+FAILED tests/test_mie_batch.py::test_batch_coefficients_mixed_branch_population_bitwise@bin6
+FAILED tests/test_mie_batch.py::test_batch_coefficients_single_branch2_pair_bitwise@bin6
+5 failed, 427 passed, 9 skipped in 25.60s

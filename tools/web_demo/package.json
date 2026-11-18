@@ -1,0 +1,1 @@
+{"private":true,"type":"module","description":"Optional offline browser acceptance tools; not a website dependency","devDependencies":{"playwright":"1.59.1"}}

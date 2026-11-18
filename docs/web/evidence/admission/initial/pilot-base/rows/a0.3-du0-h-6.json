@@ -1,0 +1,57 @@
+{
+  "state": [
+    0.3,
+    0,
+    -6
+  ],
+  "file": "a0.3-du0-h-6.bin",
+  "bytes": 5661,
+  "sha256": "2121de4eb712c99cc02a21bb5bc64473db5878a74b37970e71f5dd59ebfb3b9e",
+  "xyz_sha256": "6938afa03e98e379915112b8ebd532090d2d5cf4a4c24304f56f309244c60c55",
+  "wall_s": 209.3915710139554,
+  "n_views": 4088,
+  "n_wl": 41,
+  "base_exposure": 105.83053761480888,
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    },
+    "sos": {
+      "n_mu": 32,
+      "n_modes": 12,
+      "n_moments": 32,
+      "tol": 0.001,
+      "max_orders": 40,
+      "delta_m": true,
+      "n_moments_optics": 32,
+      "orders_run": 11,
+      "converged": true
+    }
+  },
+  "options": {
+    "sun_zenith_deg": 96.0,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "hybrid-sos",
+    "n_gauss": 3,
+    "chunk": 512,
+    "sos": {}
+  },
+  "approximation": "hybrid-sos",
+  "encoding_absolute_max": 4.063695260430114e-05
+}

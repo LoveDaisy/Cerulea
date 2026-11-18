@@ -1,0 +1,358 @@
+bringing up nodes...
+bringing up nodes...
+
+..............................sssss.ssss................................ [ 11%]
+.........F................F....F............F...F.....F................. [ 22%]
+........................................................................ [ 33%]
+..............F..FF..................................................... [ 45%]
+..............................FF......F................................. [ 56%]
+........................................................................ [ 67%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+......................................F..FF.................             [100%]
+=================================== FAILURES ===================================
+____________________ test_batch_coefficients_anchor_bitwise ____________________
+[gw9] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+anchor = {'_meta_nodes_clear': array([96]), '_meta_nodes_dusty': array([256]), 'clear_asym': array([0.73415752, 0.73388568, 0.7...1, 1.55505011e-21, 6.96633224e-22, ...,
+        0.00000000e+00, 0.00000000e+00, 0.00000000e+00]], shape=(36, 81)), ...}
+
+    def test_batch_coefficients_anchor_bitwise(anchor):
+        xs = anchor["coef_x"]
+        ms = anchor["coef_m"]
+        bat = mie_coefficients_batch(xs, ms)
+>       assert np.array_equal(bat.a, anchor["coef_a"])
+E       assert False
+E        +  where False = <function array_equal at 0x707fdc596570>(array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)), array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)))
+E        +    where <function array_equal at 0x707fdc596570> = np.array_equal
+E        +    and   array([[0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n        1.03710720e-24+5.59262325e-21j, ...,\n ...7690431e-11-2.21089196e-07j, 3.00899815e-12-1.84032391e-09j,\n        1.73246805e-12+3.04015108e-08j]], shape=(55, 534)) = MieCoefficientsBatch(x=array([1.000e-04, 1.000e-04, 1.000e-04, 1.000e-04, 1.000e-04, 1.000e-03,\n       1.000e-03, 1.00...33,  93,  94,  83, 108,\n        88, 270, 273, 237, 316, 253, 553, 560, 484, 651, 518, 780, 790,\n       682, 918, 730])).a
+
+tests/test_mie_batch.py:90: AssertionError
+_____________________ test_state_surface_arrays_vs_anchor ______________________
+[gw5] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+anchor = {'_meta_nodes_clear': array([96]), '_meta_nodes_dusty': array([256]), 'clear_asym': array([0.73415752, 0.73388568, 0.7...1, 1.55505011e-21, 6.96633224e-22, ...,
+        0.00000000e+00, 0.00000000e+00, 0.00000000e+00]], shape=(36, 81)), ...}
+
+    @pytest.mark.slow(reason="kind:golden - committed-fixture full verification is full-tier exclusive")
+    def test_state_surface_arrays_vs_anchor(anchor):
+        """Plan 3b/3d test points: rc/asym bitwise, production single within TOL.
+
+        The anchor arrays pin the pre-change scalar tree; the coefficient kernel
+        is bitwise (so rc/asym must match exactly) and the production radiance
+        carries the declared table-kernel tolerance.
+        """
+        from skycolor.rt.single import sky_radiance as single
+
+        for name, factory in (("clear", presets.clear), ("dusty", presets.dusty)):
+            aer = factory(WL_COARSE).aerosols[0].aerosol
+            ext, sca = aer.relative_coefficients(WL_COARSE)
+>           assert np.array_equal(ext, anchor[f"{name}_rc_ext"])
+E           assert False
+E            +  where False = <function array_equal at 0x76126dd9a470>(array([1.45353706, 1.43943381, 1.42534797, 1.4117003 , 1.39827911,\n       1.3846964 , 1.37095124, 1.35719534, 1.343346...2252771, 0.61475599, 0.60710417,\n       0.59957106, 0.59215428, 0.58485056, 0.57765603, 0.57056654,\n       0.56357792]), array([1.45353706, 1.43943381, 1.42534797, 1.4117003 , 1.39827911,\n       1.3846964 , 1.37095124, 1.35719534, 1.343346...2252771, 0.61475599, 0.60710417,\n       0.59957106, 0.59215428, 0.58485056, 0.57765603, 0.57056654,\n       0.56357792]))
+E            +    where <function array_equal at 0x76126dd9a470> = np.array_equal
+
+tests/test_mie_batch.py:109: AssertionError
+_______________________ test_altitude_truncated_baseline _______________________
+[gw8] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear7 = Atmosphere(nwl=7, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_altitude_truncated_baseline(clear7):
+        """Truncation semantics (post-at_altitude-fix), pinned as a NEW-semantics baseline:
+        generated after the at_altitude fix and never compared with the
+        elevation=0 fixtures.  The observer radius must coincide with the first
+        shell boundary (single integrates from it, SOS/MC ground is z_bounds[0])."""
+        golden = _load("altitude")
+        atmo = clear7.at_altitude(2.4)
+        rad = sky_radiance_total(atmo, 85.0, 45.0, 135.0)
+        assert atmo.z_bounds[0] == pytest.approx(2.4)
+        np.testing.assert_array_equal(atmo.z_bounds, golden["z_bounds"])
+>       assert np.array_equal(rad, golden["radiance"])
+E       assert False
+E        +  where False = <function array_equal at 0x7a4340192070>(array([[0.01864804, 0.01934015, 0.01332709, 0.00864318, 0.00557285,\n        0.00438421, 0.00352343]]), array([[0.01864804, 0.01934015, 0.01332709, 0.00864318, 0.00557285,\n        0.00438421, 0.00352343]]))
+E        +    where <function array_equal at 0x7a4340192070> = np.array_equal
+
+tests/test_golden_equivalence.py:133: AssertionError
+__________________________________ test_cloud __________________________________
+[gw4] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear7 = Atmosphere(nwl=7, ozone=300.0 DU, aerosol_layers=1)
+stratus = CloudLayer(water deck 0.5-1.5 km, tau550=20, r_eff=8 um, LWC=0.106 g/m3, n=200 cm^-3)
+
+    def test_cloud(clear7, stratus):
+        golden = _load("cloud")
+        atmo = Atmosphere(WL7, ozone_du=300.0, aerosols=[])
+        total, comps = sky_radiance_with_cloud(atmo, stratus, 75.0, 45.0, 135.0,
+                                               return_components=True)
+>       assert np.array_equal(total, golden["radiance"])
+E       assert False
+E        +  where False = <function array_equal at 0x72c2ad9a2170>(array([[0.01141852, 0.02148092, 0.02449305, 0.02527145, 0.02456516,\n        0.02442361, 0.02434929]]), array([[0.01141852, 0.02148092, 0.02449305, 0.02527145, 0.02456516,\n        0.02442361, 0.02434929]]))
+E        +    where <function array_equal at 0x72c2ad9a2170> = np.array_equal
+
+tests/test_golden_equivalence.py:97: AssertionError
+_____________________________ test_sos_diagnostics _____________________________
+[gw10] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear81 = Atmosphere(nwl=81, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_sos_diagnostics(clear81):
+        """Pin the full SOSResult, including the diagnostics that SkyResult
+        (plan Step 4) must surface without loss."""
+        golden = _load("sos")
+        res = multiple.solve(clear81, 65.0, np.array([0.0, 45.0, 85.0]),
+                             np.array([0.0, 90.0, 180.0]), n_mu=6,
+                             single_view=True)
+        for key in ("radiance", "radiance_single", "flux_up_toa", "flux_down_boa",
+                    "flux_up_boa", "direct_down_boa", "incident_flux"):
+>           assert np.array_equal(getattr(res, key), golden[key]), key
+E           AssertionError: radiance
+E           assert False
+E            +  where False = <function array_equal at 0x724e363a6370>(array([[0.01642669, 0.01447303, 0.01575882, 0.01472388, 0.01876343,\n        0.01790916, 0.015084  , 0.01632027, 0.0138...0964, 0.00727975, 0.00701057,\n        0.00687471, 0.00662612, 0.00640474, 0.00610388, 0.00592782,\n        0.00571883]]), array([[0.01642669, 0.01447303, 0.01575882, 0.01472388, 0.01876343,\n        0.01790916, 0.015084  , 0.01632027, 0.0138...0964, 0.00727975, 0.00701057,\n        0.00687471, 0.00662612, 0.00640474, 0.00610388, 0.00592782,\n        0.00571883]]))
+E            +    where <function array_equal at 0x724e363a6370> = np.array_equal
+E            +    and   array([[0.01642669, 0.01447303, 0.01575882, 0.01472388, 0.01876343,\n        0.01790916, 0.015084  , 0.01632027, 0.0138...0964, 0.00727975, 0.00701057,\n        0.00687471, 0.00662612, 0.00640474, 0.00610388, 0.00592782,\n        0.00571883]]) = getattr(SOSResult(radiance=array([[0.01642669, 0.01447303, 0.01575882, 0.01472388, 0.01876343,\n        0.01790916, 0.015084  ,...verged=True, n_mu_eff=6, n_modes_eff=12, n_moments_eff=12, n_moments_optics=32, tol=0.001, max_orders=40, delta_m=True), 'radiance')
+
+tests/test_golden_equivalence.py:77: AssertionError
+________________________________ test_twilight _________________________________
+[gw7] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear7 = Atmosphere(nwl=7, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_twilight(clear7):
+        golden = _load("twilight")
+        rad, err = twilight_radiance(clear7, 96.0, np.array([0.0, 30.0, 70.0]),
+                                     np.array([0.0, 90.0, 180.0]),
+                                     quality="low", grid=TINY, seed=0)
+>       assert np.array_equal(rad, golden["radiance"])
+E       assert False
+E        +  where False = <function array_equal at 0x77698919a3b0>(array([[2.03036950e-05, 1.57721886e-05, 1.02910771e-05, 5.85695486e-06,\n        4.10532895e-06, 5.40197157e-06, 6.7797...00367921e-05, 2.44401533e-05, 1.97568108e-05, 1.56313099e-05,\n        9.16943332e-07, 2.15472189e-06, 3.68630700e-06]]), array([[2.03036950e-05, 1.57721886e-05, 1.02910771e-05, 5.85695486e-06,\n        4.10532895e-06, 5.40197157e-06, 6.7797...00367921e-05, 2.44401533e-05, 1.97568108e-05, 1.56313099e-05,\n        9.16943332e-07, 2.15472189e-06, 3.68630700e-06]]))
+E        +    where <function array_equal at 0x77698919a3b0> = np.array_equal
+
+tests/test_golden_equivalence.py:109: AssertionError
+____________ test_batch_coefficients_full_preset_population_bitwise ____________
+[gw4] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    @pytest.mark.slow(reason="kind:golden - committed-fixture full verification is full-tier exclusive")
+    def test_batch_coefficients_full_preset_population_bitwise():
+        """Every (node, wavelength) pair of both presets, the production set."""
+        for factory in (HinterlandAerosol, DustAerosol):
+            aer = factory()
+            xs_l, ms_l = [], []
+            for w in WL_COARSE:
+                xs, ms = [], []
+                for r, _wgt, mi in aer._nodes:
+                    x = 2.0 * np.pi * r / (float(w) * 1e-3)
+                    if x < 1e-4:
+                        continue
+                    xs.append(x)
+                    ms.append(aer._index(mi, w))
+                xs_l.append(np.array(xs))
+                ms_l.append(np.array(ms, dtype=complex))
+            for xs, ms in zip(xs_l, ms_l):
+                bat = mie_coefficients_batch(xs, ms)
+                for j in range(xs.size):
+                    ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+                    nx = ref.nmax
+                    assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+>                   assert np.array_equal(bat.b[j, : nx + 1], ref.b)
+E                   assert False
+E                    +  where False = <function array_equal at 0x72c2ad9a2170>(array([0.00000000e+00+0.00000000e+00j, 7.30262997e-09-9.16485022e-07j,\n       3.61466857e-12-4.54116579e-10j, 9.95091243e-16-1.25051618e-13j,\n       1.74368119e-19-1.67587679e-17j]), array([0.00000000e+00+0.00000000e+00j, 7.30262997e-09-9.16485022e-07j,\n       3.61466857e-12-4.54116579e-10j, 9.95091243e-16-1.25051618e-13j,\n       1.74368119e-19-1.67587679e-17j]))
+E                    +    where <function array_equal at 0x72c2ad9a2170> = np.array_equal
+E                    +    and   array([0.00000000e+00+0.00000000e+00j, 7.30262997e-09-9.16485022e-07j,\n       3.61466857e-12-4.54116579e-10j, 9.95091243e-16-1.25051618e-13j,\n       1.74368119e-19-1.67587679e-17j]) = MieCoefficients(x=0.13171547050463792, m=(1.4286617602346348+0.002897814157092891j), a=array([0.00000000e+00+0.0000000...25051618e-13j,\n       1.74368119e-19-1.67587679e-17j]), qext=0.0008613987906307744, qsca=5.328231796635775e-05, nmax=4).b
+
+tests/test_mie_batch.py:272: AssertionError
+_____________________________ test_clear_direction _____________________________
+[gw6] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear81 = Atmosphere(nwl=81, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_clear_direction(clear81):
+        golden = _load("clear_direction")
+        rad = sky_radiance_total(clear81, 80.0, 60.0, 120.0)
+        assert rad.shape == golden["radiance"].shape
+>       assert np.array_equal(rad, golden["radiance"])
+E       assert False
+E        +  where False = <function array_equal at 0x75ff203922f0>(array([[0.02911143, 0.02721396, 0.03137983, 0.03098923, 0.04166549,\n        0.04188238, 0.03708275, 0.04211377, 0.0375...4533, 0.00604597, 0.00583454,\n        0.00574058, 0.00554731, 0.00537255, 0.00512777, 0.00498343,\n        0.00481194]]), array([[0.02911143, 0.02721396, 0.03137983, 0.03098923, 0.04166549,\n        0.04188238, 0.03708275, 0.04211377, 0.0375...4533, 0.00604597, 0.00583454,\n        0.00574058, 0.00554731, 0.00537255, 0.00512777, 0.00498343,\n        0.00481194]]))
+E        +    where <function array_equal at 0x75ff203922f0> = np.array_equal
+
+tests/test_golden_equivalence.py:64: AssertionError
+__________________________________ test_dome ___________________________________
+[gw11] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear7 = Atmosphere(nwl=7, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_dome(clear7):
+        golden = _load("dome")
+        dome = render.sky_dome(clear7, 78.0, n_zenith=4, n_azimuth=5)
+>       assert np.array_equal(dome["radiance"], golden["radiance"])
+E       assert False
+E        +  where False = <function array_equal at 0x76c4941163b0>(array([[[0.02759499, 0.02569213, 0.01717733, 0.01163986, 0.00795055,\n         0.005881  , 0.00464516],\n        [0.0275..., 0.04114742],\n        [0.04939695, 0.07415647, 0.0715264 , 0.06474261, 0.05620076,\n         0.05172078, 0.04968434]]]), array([[[0.02759499, 0.02569213, 0.01717733, 0.01163986, 0.00795055,\n         0.005881  , 0.00464516],\n        [0.0275..., 0.04114742],\n        [0.04939695, 0.07415647, 0.0715264 , 0.06474261, 0.05620076,\n         0.05172078, 0.04968434]]]))
+E        +    where <function array_equal at 0x76c4941163b0> = np.array_equal
+
+tests/test_golden_equivalence.py:86: AssertionError
+___________ test_batch_coefficients_mixed_branch_population_bitwise ____________
+[gw0] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_mixed_branch_population_bitwise():
+        """Mixed branch-1/branch-2 batches reproduce the scalar path.
+
+        The branch-2 column patch must handle arbitrary branch composition:
+        uniform branch-2 is covered by the absorbing-index test above, but a
+        mixed population previously crashed on the full-width scratch
+        (ValueError at the write-through assignment).  Two of the four pairs
+        here are branch 2, exercising the 1<k<P shape (the broadcast-multiply
+        crash form); the k=1 assignment-crash form is pinned separately by
+        ``test_batch_coefficients_single_branch2_pair_bitwise`` below.
+        """
+        xs = np.array([0.5, 2.0, 8.0, 40.0])
+        ms = np.array([1.5 + 0.1j, 0.2 + 5.0j, 1.75 + 0.45j, 0.2 + 5.0j])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+            assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+>           assert np.array_equal(bat.b[j, : nx + 1], ref.b)
+E           assert False
+E            +  where False = <function array_equal at 0x7c58e4176530>(array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]), array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]))
+E            +    where <function array_equal at 0x7c58e4176530> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 2.15172482e-04-8.56175932e-04j,\n       1.48917748e-06-6.06280598e-06j, 5.86779719e-09-2.40437711e-08j,\n       1.47854937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]) = MieCoefficients(x=0.5, m=(1.5+0.1j), a=array([0.00000000e+00+0.00000000e+00j, 4.99350982e-03-2.45149343e-02j,\n       5...4937e-11-6.07672995e-11j, 2.58338236e-14-1.06368151e-13j]), qext=0.12729176145025647, qsca=0.01504551292440245, nmax=5).b
+
+tests/test_mie_batch.py:156: AssertionError
+_____________ test_batch_coefficients_single_branch2_pair_bitwise ______________
+[gw0] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_single_branch2_pair_bitwise():
+        """Exactly one branch-2 pair in a mixed batch (the k=1 crash shape).
+
+        Second form of the full-width-scratch defect: with a single branch-2
+        pair the broadcast multiply fills the scratch without complaint and the
+        ValueError fires at the write-through assignment.  The shape is the
+        round-1 reproduction input; the scalar path handles both pairs.
+        """
+        xs = np.array([0.5, 2.0])
+        ms = np.array([1.5 + 0.01j, 0.2 + 5.0j])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+>           assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+E           assert False
+E            +  where False = <function array_equal at 0x7c58e4176530>(array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]), array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]))
+E            +    where <function array_equal at 0x7c58e4176530> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       5.61754632e-06-3.39444972e-04j, 3.54498410e-08-2.25608771e-06j,\n       1.33314410e-10-8.61596364e-09j, 3.25668489e-13-2.12414376e-11j]) = MieCoefficients(x=0.5, m=(1.5+0.01j), a=array([0.00000000e+00+0.00000000e+00j, 1.04581094e-03-2.45891920e-02j,\n       ...7923e-12-6.12743030e-11j, 2.58354155e-15-1.07244204e-13j]), qext=0.02586518090593195, qsca=0.01455992303731595, nmax=5).a
+
+tests/test_mie_batch.py:175: AssertionError
+_____________ test_batch_moments_preset_anchor_declared_tolerance ______________
+[gw6] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+anchor = {'_meta_nodes_clear': array([96]), '_meta_nodes_dusty': array([256]), 'clear_asym': array([0.73415752, 0.73388568, 0.7...1, 1.55505011e-21, 6.96633224e-22, ...,
+        0.00000000e+00, 0.00000000e+00, 0.00000000e+00]], shape=(36, 81)), ...}
+
+    @pytest.mark.slow(reason="kind:golden - committed-fixture full verification is full-tier exclusive")
+    def test_batch_moments_preset_anchor_declared_tolerance(anchor):
+        """Production surface: moments through the aerosol path vs pinned arrays."""
+        for name, factory in (("clear", presets.clear), ("dusty", presets.dusty)):
+            aer = factory(WL_COARSE).aerosols[0].aerosol
+            beta = aer.legendre_moments(WL_COARSE, 36)
+            assert beta.shape == anchor[f"{name}_beta_direct"].shape
+            assert np.allclose(beta, anchor[f"{name}_beta_direct"], **TOL_MOMENTS)
+            res = aer.delta_m(WL_COARSE, 32)
+            assert np.allclose(res.beta, anchor[f"{name}_delta_m_beta"],
+                               **TOL_MOMENTS)
+>           assert np.allclose(res.f, anchor[f"{name}_delta_m_f"],
+                               rtol=1e-11, atol=0.0)
+E           assert False
+E            +  where False = <function allclose at 0x75ff203920f0>(array([2.62275352e-17, 1.23518936e-17, 6.01057768e-18, 2.94589003e-18,\n       1.45383743e-18, 5.17005865e-19, 2.587105...000e+00, 0.00000000e+00,\n       0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       0.00000000e+00]), array([2.62275352e-17, 1.23518936e-17, 6.01057768e-18, 2.94589003e-18,\n       1.45383743e-18, 5.17005865e-19, 2.587105...000e+00, 0.00000000e+00,\n       0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       0.00000000e+00]), rtol=1e-11, atol=0.0)
+E            +    where <function allclose at 0x75ff203920f0> = np.allclose
+E            +    and   array([2.62275352e-17, 1.23518936e-17, 6.01057768e-18, 2.94589003e-18,\n       1.45383743e-18, 5.17005865e-19, 2.587105...000e+00, 0.00000000e+00,\n       0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       0.00000000e+00]) = DeltaMResult(beta=array([[1.00000000e+00, 1.00000000e+00, 1.00000000e+00, ...,\n        1.00000000e+00, 1.00000000e+00,...2958, 0.6672861 ,\n       0.66593994, 0.6645907 , 0.66323778, 0.66188049, 0.66051812,\n       0.65915002]), n_moments=32).f
+
+tests/test_mie_batch.py:246: AssertionError
+________________________________ test_mc_split _________________________________
+[gw1] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+clear7 = Atmosphere(nwl=7, ozone=300.0 DU, aerosol_layers=1)
+
+    def test_mc_split(clear7):
+        golden = _load("mc")
+        res = mc_radiance_split(clear7, 85.0, np.array([30.0, 70.0]),
+                                np.array([90.0, 180.0]), n_photons=600_000, seed=0)
+        for key in ("total", "single", "multiple", "total_err"):
+>           assert np.array_equal(res[key], golden[key]), key
+E           AssertionError: total
+E           assert False
+E            +  where False = <function array_equal at 0x7cd744ecdd30>(array([[0.01512264, 0.01667022, 0.01209017, 0.00841792, 0.00571506,\n        0.0047502 , 0.00403573],\n       [0.03409477, 0.04592321, 0.0381598 , 0.02775347, 0.01935798,\n        0.01635151, 0.01377973]]), array([[0.01512264, 0.01667022, 0.01209017, 0.00841792, 0.00571506,\n        0.0047502 , 0.00403573],\n       [0.03409477, 0.04592321, 0.0381598 , 0.02775347, 0.01935798,\n        0.01635151, 0.01377973]]))
+E            +    where <function array_equal at 0x7cd744ecdd30> = np.array_equal
+
+tests/test_golden_equivalence.py:119: AssertionError
+_________________ test_batch_coefficients_match_scalar_bitwise _________________
+[gw1] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_match_scalar_bitwise():
+        xs = np.concatenate([np.full(M_GRID.size, xv) for xv in X_GRID])
+        ms = np.concatenate([M_GRID for _ in X_GRID])
+        bat = mie_coefficients_batch(xs, ms)
+        for j in range(xs.size):
+            ref = mie_coefficients(float(xs[j]), complex(ms[j]))
+            nx = ref.nmax
+>           assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+E           assert False
+E            +  where False = <function array_equal at 0x7cd744ecdd30>(array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]), array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]))
+E            +    where <function array_equal at 0x7cd744ecdd30> = np.array_equal
+E            +    and   array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n       1.03710720e-24+5.59262325e-21j]) = MieCoefficients(x=0.0001, m=(1.53+0.006j), a=array([0.00000000e+00+0.00000000e+00j, 1.94868905e-15-2.05937133e-13j,\n  ...41102667e-21j,\n       1.16571430e-33+5.70899646e-21j]), qext=1.169213435671401e-06, qsca=2.544834008239703e-17, nmax=2).a
+
+tests/test_mie_batch.py:79: AssertionError
+___________ test_batch_coefficients_absorbing_index_branch2_bitwise ____________
+[gw1] linux -- Python 3.12.11 <candidate-archive>/.venv/bin/python
+
+    def test_batch_coefficients_absorbing_index_branch2_bitwise():
+        """Branch-2 Smith pairs (|Im m| > |Re m|) reproduce the scalar path.
+
+        The library indices are all branch 1; the public kernel accepts any m,
+        and the branch-2 column patch must genuinely write through.
+        """
+        xs = np.array([0.5, 2.0, 8.0, 40.0])
+        for m in (1.0 + 10.0j, 0.5 + 3.0j, 0.2 + 5.0j):
+            ms = np.full(xs.size, m)
+            bat = mie_coefficients_batch(xs, ms)
+            for j in range(xs.size):
+                ref = mie_coefficients(float(xs[j]), complex(m))
+                nx = ref.nmax
+                assert np.array_equal(bat.a[j, : nx + 1], ref.a)
+>               assert np.array_equal(bat.b[j, : nx + 1], ref.b)
+E               assert False
+E                +  where False = <function array_equal at 0x7cd744ecdd30>(array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]), array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]))
+E                +    where <function array_equal at 0x7cd744ecdd30> = np.array_equal
+E                +    and   array([0.00000000e+00+0.00000000e+00j, 1.67110403e-03+1.98565067e-02j,\n       2.35782946e-05+2.35446918e-04j, 1.49158997e-07+1.19562210e-06j,\n       4.94721419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]) = MieCoefficients(x=0.5, m=(1+10j), a=array([0.00000000e+00+0.00000000e+00j, 1.02708658e-02-9.57213654e-02j,\n       7.61...21419e-10+3.47891864e-09j, 1.02816091e-12+6.64825758e-12j]), qext=0.28786511958294003, qsca=0.2320109566782152, nmax=5).b
+
+tests/test_mie_batch.py:133: AssertionError
+=============================== warnings summary ===============================
+tests/test_single_integration.py::test_phase_reuse_is_bitwise_at_coarse_and_contact_points@bin7
+  <candidate-archive>/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in divide
+    whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+
+tests/test_single_integration.py::test_phase_reuse_is_bitwise_at_coarse_and_contact_points@bin7
+  <candidate-archive>/.venv/lib/python3.12/site-packages/scipy/interpolate/_cubic.py:329: RuntimeWarning: overflow encountered in add
+    whmean = (w1/mk[:-1] + w2/mk[1:]) / (w1 + w2)
+
+tests/test_result.py::test_ground_radiance_direct_transmittance_override@bin4
+  <candidate-archive>/tests/test_result.py:183: DeprecationWarning: direct_transmittance is deprecated by the unified solar source; pass direct_irradiance instead (it carries the disk geometry)
+    dark0, E_zero = render.ground_radiance(atmo7, dome, 60.0,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_mie_batch.py::test_batch_coefficients_anchor_bitwise@bin5
+FAILED tests/test_mie_batch.py::test_state_surface_arrays_vs_anchor@bin0 - as...
+FAILED tests/test_golden_equivalence.py::test_altitude_truncated_baseline@bin3
+FAILED tests/test_golden_equivalence.py::test_cloud@bin9 - assert False
+FAILED tests/test_golden_equivalence.py::test_sos_diagnostics@bin10 - Asserti...
+FAILED tests/test_golden_equivalence.py::test_twilight@bin2 - assert False
+FAILED tests/test_mie_batch.py::test_batch_coefficients_full_preset_population_bitwise@bin9
+FAILED tests/test_golden_equivalence.py::test_clear_direction@bin8 - assert F...
+FAILED tests/test_golden_equivalence.py::test_dome@bin6 - assert False
+FAILED tests/test_mie_batch.py::test_batch_coefficients_mixed_branch_population_bitwise@bin1
+FAILED tests/test_mie_batch.py::test_batch_coefficients_single_branch2_pair_bitwise@bin1
+FAILED tests/test_mie_batch.py::test_batch_moments_preset_anchor_declared_tolerance@bin8
+FAILED tests/test_golden_equivalence.py::test_mc_split@bin4 - AssertionError:...
+FAILED tests/test_mie_batch.py::test_batch_coefficients_match_scalar_bitwise@bin4
+FAILED tests/test_mie_batch.py::test_batch_coefficients_absorbing_index_branch2_bitwise@bin4
+15 failed, 612 passed, 9 skipped, 3 warnings in 330.01s (0:05:30)

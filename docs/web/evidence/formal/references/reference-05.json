@@ -1,0 +1,59 @@
+{
+  "name": "reference-05",
+  "state": [
+    0.075,
+    0,
+    1.25
+  ],
+  "diagnostic_count": 272,
+  "local_count": 0,
+  "width": 128,
+  "height": 56,
+  "pitch": 8.0,
+  "yaw": 0,
+  "hfov": 100,
+  "wall_s": 311.8432245089789,
+  "exposure": 0.10263507251686185,
+  "effective": {
+    "single": {
+      "n_gauss": 3,
+      "chunk": 512
+    },
+    "view_integration": {
+      "extinction_order": 8,
+      "extinction_check_order": 4,
+      "outer_low_order": 3,
+      "outer_high_order": 7,
+      "outer_pair": "G3/K7",
+      "relative_indicator": 2e-05,
+      "tau_absolute_indicator": 1e-08,
+      "ray_block_limit": 32,
+      "max_refinements": 18,
+      "max_segments_per_ray": 16384
+    },
+    "sos": {
+      "n_mu": 32,
+      "n_modes": 12,
+      "n_moments": 32,
+      "tol": 0.001,
+      "max_orders": 40,
+      "delta_m": true,
+      "n_moments_optics": 32,
+      "orders_run": 9,
+      "converged": true
+    }
+  },
+  "options": {
+    "sun_zenith_deg": 88.75,
+    "sun_azimuth_deg": 0.0,
+    "refraction": true,
+    "single": true,
+    "multiple": true,
+    "approximation": "hybrid-sos",
+    "n_gauss": 3,
+    "chunk": 512,
+    "sos": {}
+  },
+  "approximation": "hybrid-sos",
+  "npz_sha256": "eee78772567276da7f7c42ca45a2792fb9a1487632bd478be8d0305f36ebd922"
+}
