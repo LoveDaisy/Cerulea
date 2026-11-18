@@ -98,6 +98,7 @@ def main():
              total_wall_s=time.perf_counter()-start,error=repr(error),complete=False))
         raise
     dump(args.out/'report.json',dict(source=source,rows=rows,total_wall_s=time.perf_counter()-start,
+                                   workers=args.workers,pilot=args.pilot,complete=True,expected_cases=len(states),
                                    reference='Direct 81 wavelengths; shared production RT, not physical truth'))
 
 if __name__=='__main__': main()

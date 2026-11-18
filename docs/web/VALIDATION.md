@@ -2,8 +2,9 @@
 
 **Implementation checkpoint: 702 new assets and desktop engineering checks are
 complete; the independent-reference batch failed after 14/16 raw files. Final
-GPU-camera accuracy and production regressions are not signed off.** A bounded,
-unchanged-input, single-process native diagnostic is in progress. Author visual
+GPU-camera accuracy and production regressions are not signed off.** The unchanged
+single-process missing-state probe completed; the original cause remains
+unresolved, and one identical-population traced retry is authorized. Author visual
 acceptance, a real unlocked phone and first public-hosting measurement remain
 separate owner items. Production `skycolor/` and `validation/results.json` have
 not been changed.
@@ -159,11 +160,20 @@ retained. Narrow screenshots are desktop layout checks, not phone evidence.
 The reference attempt wrote 14 NPZ files but terminated with `BrokenProcessPool`
 and **no complete reference report**. Kernel inspection found no OOM record and a
 NumPy general-protection-fault record not yet tied to this job's PID. It is not
-labelled as memory exhaustion or as a confirmed model defect. A 30-minute
-single-process call of the unchanged missing-state worker, with faulthandler,
-is the next diagnostic. Numeric precision, domain and reference population have
-not been reduced to evade the failure. Per-entity reference metadata persistence
-and explicit partial-report failure handling have been added for future attempts.
+labelled as memory exhaustion or as a confirmed model defect. The unchanged
+single-process missing-state worker completed in **1394.99 s**, peak RSS
+**607916 KiB (~594 MiB)**, with no native fault. This does not resolve the first
+incident. [The incident record](evidence/formal/native/incident.json) and redacted
+failure log retain it, rather than pretending the first batch succeeded.
+
+Exactly one full 16-case retry is authorized with the same 81 wavelengths, all
+original rays, eight workers and the same process-pool mechanism. It adds PID /
+faulthandler tracing, per-entity options/effective/hash persistence and an explicit
+non-promotable partial report, not a numerical workaround. It has a separate real
+3 h deadline. If a native fault recurs, stop widening retries and hand off evidence
+under the core-defect boundary. Successful new results will be compared directly
+to the 14 saved old spectra and this successful single-worker spectrum. Precision,
+domain and reference population are not reduced to evade failure.
 
 ## Pending final acceptance
 
