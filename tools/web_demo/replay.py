@@ -1,6 +1,7 @@
 """Zero-solve end-to-end recheck and common-exposure candidate/reference/difference images."""
 from __future__ import annotations
 import argparse
+import gzip
 import json
 from pathlib import Path
 import numpy as np
@@ -77,7 +78,8 @@ def images(out, name, candidate, reference, visible, ev):
     difference=np.max(np.abs(candidate-reference),axis=-1)*255
     for pixels in (candidate,reference,np.repeat((1-np.minimum(difference/16,1))[:,None],3,axis=1)):
         panel=np.zeros((h,w,3));panel[visible]=pixels
-        panels.append(Image.fromarray(np.uint8(np.round(np.clip(panel,0,1)*255))).resize((w*4,h*4),Image.Resampling.NEAREST))
+        # Reference camera rows follow WebGL's bottom-up y; PNG rows are top-down.
+        panels.append(Image.fromarray(np.uint8(np.round(np.clip(panel[::-1],0,1)*255))).resize((w*4,h*4),Image.Resampling.NEAREST))
     image=Image.new('RGB',(w*12,h*4+32),'white');draw=ImageDraw.Draw(image)
     for i,(panel,label) in enumerate(zip(panels,('Candidate','Direct 81-wavelength reference','Absolute error: white=0, black>=16/255'))):
         image.paste(panel,(i*w*4,32));draw.text((i*w*4+6,8),label,fill='black')
@@ -111,7 +113,8 @@ def recheck(site, references, captures, out, floating=None):
     source=json.loads((references/'source.json').read_text())
     if source['core_sha256']!=manifest['source']['core_sha256']: raise ValueError('Reference/candidate physical identities differ')
     refs=json.loads((references/'report.json').read_text())['rows']
-    captured=json.loads((captures/'gpu.json').read_text());rows=[]
+    gpu_path=captures/'gpu.json'
+    captured=json.loads(gpu_path.read_bytes() if gpu_path.exists() else gzip.decompress((captures/'gpu.json.gz').read_bytes()));rows=[]
     for ref,cap in zip(refs,captured,strict=True):
         if ref['name']!=cap['name'] or ref['state']!=cap['state'] or ref['state']!=cap['active']['state']:
             raise ValueError('Capture/reference state mismatch')
@@ -165,6 +168,7 @@ def recheck(site, references, captures, out, floating=None):
         full_transfer=sum(r['transfer'] for r in full['network'])),
         desktop_targets=dict(camera_p95_ms=summary['normal']['p95']<=33.3,parameter_p95_ms=summary['parameter']['p95']<=100),
         runtime_sha256={p.name:digest(p.read_bytes()) for p in sorted(site.iterdir()) if p.is_file()},
+        analysis_sha256={name:digest((Path(__file__).parent/name).read_bytes()) for name in ('replay.py','representation.py','display.py','common.py')},
         source=source,note='Finite display validation, not physical certification or human visual acceptance; desktop only.')
     dump(out/'report.json',report)
     return report

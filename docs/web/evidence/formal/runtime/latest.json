@@ -1,0 +1,1 @@
+{"results":[false,true],"active":{"state":[0,300,90],"id":632},"stats":{"loadedBytes":7702045,"cpuBytes":921344,"deletedTextures":1880,"createdTextures":1888,"inflight":0,"maxInflight":4,"commits":631,"stale":0,"cpuEntries":8,"gpuEntries":8,"cpuLimit":32,"gpuLimit":24,"fetchLimit":4,"pending":0,"lost":false,"disposed":false}}

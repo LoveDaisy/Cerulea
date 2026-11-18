@@ -1,0 +1,1237 @@
+{
+  "source": {
+    "commit": "867a433adc24285b29eea9a76bfc02702ff97421",
+    "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+    "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+    "tools_sha256": "9e07e4d55cfca9e5c62ee632855b0503756d17d6cefc755275ed39657c94525a",
+    "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+    "import_relative": "skycolor/__init__.py",
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "files": [
+    {
+      "file": "a0-du0-h-4.5.npz",
+      "state": [
+        0.0,
+        0.0,
+        -4.5
+      ],
+      "bytes": 42058,
+      "sha256": "724a2fa2d7bed0b033b6d19a6a940f47a5adcdd55e85f81cdd429444c4b971dc"
+    },
+    {
+      "file": "a0-du0-h-4.npz",
+      "state": [
+        0.0,
+        0.0,
+        -4.0
+      ],
+      "bytes": 42652,
+      "sha256": "fd3bc5e7537c2da6e93c2d362a480d95f597a8b5b9dd8b7f157c955fe1dad7f6"
+    },
+    {
+      "file": "a0-du0-h-0.5.npz",
+      "state": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "bytes": 49400,
+      "sha256": "1c7c6636be90ce467c292e3c0c04ce3673c9cbebe52f806ae89178b7b9cafab1"
+    },
+    {
+      "file": "a0-du0-h0.npz",
+      "state": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bytes": 56424,
+      "sha256": "686d7577ad43dabb8e6cd09ae461727b26a99ff15b76922b7cd2a78fb477a4b1"
+    },
+    {
+      "file": "a0-du300-h-6.npz",
+      "state": [
+        0.0,
+        300.0,
+        -6.0
+      ],
+      "bytes": 40008,
+      "sha256": "187f29c2b97de84240d7eab475d82b3434eac2ecc3f1c440034be1812830c76f"
+    },
+    {
+      "file": "a0-du300-h-5.5.npz",
+      "state": [
+        0.0,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40722,
+      "sha256": "801df9165808ab5bbe661b0a15378bff119090fb165df79f1e6d79afd3542117"
+    },
+    {
+      "file": "a0.00625-du0-h-4.5.npz",
+      "state": [
+        0.00625,
+        0.0,
+        -4.5
+      ],
+      "bytes": 42065,
+      "sha256": "fe32261069730bc17b7f7ae22ef30b3cf493608f93d95696c65f8a1f9c04db2e"
+    },
+    {
+      "file": "a0.00625-du0-h-4.npz",
+      "state": [
+        0.00625,
+        0.0,
+        -4.0
+      ],
+      "bytes": 42652,
+      "sha256": "545cd791f0f9f10c0047c6f64ec6af352b8df941b46c40849e2446284c1ca90b"
+    },
+    {
+      "file": "a0.00625-du0-h-0.5.npz",
+      "state": [
+        0.00625,
+        0.0,
+        -0.5
+      ],
+      "bytes": 49437,
+      "sha256": "940ea3cfe899f88f9201e7d7c35c6573fc2c2e4af3585a85f31d8c6320b8a033"
+    },
+    {
+      "file": "a0.00625-du0-h0.npz",
+      "state": [
+        0.00625,
+        0.0,
+        0.0
+      ],
+      "bytes": 56445,
+      "sha256": "fbd80b0879336b2e5da1d378b1c6d073f2ba39cae09b5ec1793baa33e3528497"
+    },
+    {
+      "file": "a0.00625-du0-h60.npz",
+      "state": [
+        0.00625,
+        0.0,
+        60.0
+      ],
+      "bytes": 74393,
+      "sha256": "50333eb9d3485549d08a1d55bdc7e5aba2b1cf46af30f86e48ae417ca362e29a"
+    },
+    {
+      "file": "a0.00625-du0-h65.npz",
+      "state": [
+        0.00625,
+        0.0,
+        65.0
+      ],
+      "bytes": 74404,
+      "sha256": "e9efde3b21e6e9afe6e206e16a617d2cda9171b8e2eafbd2fce279a7045bce63"
+    },
+    {
+      "file": "a0.00625-du300-h-6.npz",
+      "state": [
+        0.00625,
+        300.0,
+        -6.0
+      ],
+      "bytes": 39997,
+      "sha256": "39f1b64220e74ba61a44e790f0e100577dde41e0963a00c9822fa5adaa0a4732"
+    },
+    {
+      "file": "a0.00625-du300-h-5.5.npz",
+      "state": [
+        0.00625,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40689,
+      "sha256": "41f33da2cdda52f9bee072e88b7fa8ed0a9c83046d82242833a1b8bb8634c811"
+    },
+    {
+      "file": "a0.00625-du300-h-2.5.npz",
+      "state": [
+        0.00625,
+        300.0,
+        -2.5
+      ],
+      "bytes": 44599,
+      "sha256": "9e84fb17f0b44bdbd5e5937cdac4712d21447c12f01620b88b997d490155a9d3"
+    },
+    {
+      "file": "a0.00625-du300-h-2.npz",
+      "state": [
+        0.00625,
+        300.0,
+        -2.0
+      ],
+      "bytes": 45439,
+      "sha256": "2e58d0b4e813857648dc1abd2e4e34a20ac1bab992506ddf4075932034fa634d"
+    },
+    {
+      "file": "a0.0125-du0-h-4.5.npz",
+      "state": [
+        0.0125,
+        0.0,
+        -4.5
+      ],
+      "bytes": 42098,
+      "sha256": "d9144ff2133f7fc724421df3ef8347c07a9884901035e1c12b4b3647d394d25b"
+    },
+    {
+      "file": "a0.0125-du0-h-4.npz",
+      "state": [
+        0.0125,
+        0.0,
+        -4.0
+      ],
+      "bytes": 42636,
+      "sha256": "6c18f170f5f09d3b23349e80a339acf2ccaba829e72670ec1209d25a49389ed8"
+    },
+    {
+      "file": "a0.0125-du0-h-0.5.npz",
+      "state": [
+        0.0125,
+        0.0,
+        -0.5
+      ],
+      "bytes": 49423,
+      "sha256": "9c913fb692f8217f205ecae474417431ec4903619d790db04133c973a157e5a7"
+    },
+    {
+      "file": "a0.0125-du0-h0.npz",
+      "state": [
+        0.0125,
+        0.0,
+        0.0
+      ],
+      "bytes": 56504,
+      "sha256": "f3331f6838fd8afb5917f1d5eef94c2bbdc2f6514060917600940c3a6dce1a13"
+    },
+    {
+      "file": "a0.0125-du0-h60.npz",
+      "state": [
+        0.0125,
+        0.0,
+        60.0
+      ],
+      "bytes": 74256,
+      "sha256": "ae0b9c0f4c0c13e59ee049449b6429ceceba164036b55c9809516458dbf44ab5"
+    },
+    {
+      "file": "a0.0125-du0-h65.npz",
+      "state": [
+        0.0125,
+        0.0,
+        65.0
+      ],
+      "bytes": 74076,
+      "sha256": "9d0539e9dad3443f84ec01aade504b7ecd1adebf3e54ab9ff2aef1fbad6f05df"
+    },
+    {
+      "file": "a0.0125-du300-h-6.npz",
+      "state": [
+        0.0125,
+        300.0,
+        -6.0
+      ],
+      "bytes": 40007,
+      "sha256": "6181ea8ed5baee63ade6f8550685c8bda3f071925dc77553392da1a07ac3589c"
+    },
+    {
+      "file": "a0.0125-du300-h-5.5.npz",
+      "state": [
+        0.0125,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40671,
+      "sha256": "629ef25ab0544ba02cf249414474d748fabd2723102fed33d09b42939407e7a8"
+    },
+    {
+      "file": "a0.0125-du300-h-2.5.npz",
+      "state": [
+        0.0125,
+        300.0,
+        -2.5
+      ],
+      "bytes": 44585,
+      "sha256": "2875a0790442a5583a863d0cfedd3fc1cfa988251d75b157ff949bfa20743e2d"
+    },
+    {
+      "file": "a0.0125-du300-h-2.npz",
+      "state": [
+        0.0125,
+        300.0,
+        -2.0
+      ],
+      "bytes": 45416,
+      "sha256": "e9870b5d6ca1910722d87fdf63a35324b7a6c5e6082e7dfb53baf8cb3b35c397"
+    },
+    {
+      "file": "a0.0125-du300-h0.npz",
+      "state": [
+        0.0125,
+        300.0,
+        0.0
+      ],
+      "bytes": 56386,
+      "sha256": "5139f57711840e9cf567feaa3d717fb1bc8797e0aada2ef1730c22ce3e35441d"
+    },
+    {
+      "file": "a0.0125-du300-h0.5.npz",
+      "state": [
+        0.0125,
+        300.0,
+        0.5
+      ],
+      "bytes": 62110,
+      "sha256": "d7ddee8ef6e67d61b383cebc0ff73d930b52475d20c7c7dd01c96cac9df41017"
+    },
+    {
+      "file": "a0.025-du0-h-4.5.npz",
+      "state": [
+        0.025,
+        0.0,
+        -4.5
+      ],
+      "bytes": 42076,
+      "sha256": "d2aff6a798bcc2e9e3b637d83e97c44779f2893b7e846396be9c27bf4492df18"
+    },
+    {
+      "file": "a0.025-du0-h-4.npz",
+      "state": [
+        0.025,
+        0.0,
+        -4.0
+      ],
+      "bytes": 42638,
+      "sha256": "de697e3797900a591aa8a0a4250218447d9497484bd2e7b89d367e6179baad8c"
+    },
+    {
+      "file": "a0.025-du0-h-0.5.npz",
+      "state": [
+        0.025,
+        0.0,
+        -0.5
+      ],
+      "bytes": 49401,
+      "sha256": "8753531fb5f2deeadb3639b7bc36ec5e5841c0600b5d0696c12ce08a69939c1c"
+    },
+    {
+      "file": "a0.025-du0-h0.npz",
+      "state": [
+        0.025,
+        0.0,
+        0.0
+      ],
+      "bytes": 56550,
+      "sha256": "713f888a1782426c2b790ed5588730195f453f525260c0e14a208298e594178c"
+    },
+    {
+      "file": "a0.025-du0-h1.npz",
+      "state": [
+        0.025,
+        0.0,
+        1.0
+      ],
+      "bytes": 63729,
+      "sha256": "4b7d6499ced3d3d4a1a780a28f4dd73517bbf873b195cd3e46fd5a10fcb30219"
+    },
+    {
+      "file": "a0.025-du0-h1.5.npz",
+      "state": [
+        0.025,
+        0.0,
+        1.5
+      ],
+      "bytes": 64920,
+      "sha256": "821acc3f9179d8451de239b6f55f2f75cb056a927026ba73e1f73d36630e8579"
+    },
+    {
+      "file": "a0.025-du0-h60.npz",
+      "state": [
+        0.025,
+        0.0,
+        60.0
+      ],
+      "bytes": 74604,
+      "sha256": "3cac42c41c2b13c77b2e9f9e38af495924ccc7a96e73a715aa2055fc298040dd"
+    },
+    {
+      "file": "a0.025-du0-h65.npz",
+      "state": [
+        0.025,
+        0.0,
+        65.0
+      ],
+      "bytes": 74394,
+      "sha256": "bf297bcecfd4872b5a8455695e7220997c889e6c37d635eeb4c7e59842774a8e"
+    },
+    {
+      "file": "a0.025-du300-h-6.npz",
+      "state": [
+        0.025,
+        300.0,
+        -6.0
+      ],
+      "bytes": 40014,
+      "sha256": "fc407b7b0dc75e962a2ede04fb7659bbca2b73472128ea375321eac6b71bb3a0"
+    },
+    {
+      "file": "a0.025-du300-h-5.5.npz",
+      "state": [
+        0.025,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40667,
+      "sha256": "9adb461230ecc5acc70d71dec67ec3b00a0f7a1ec182693b02990ff74bd70858"
+    },
+    {
+      "file": "a0.025-du300-h-2.5.npz",
+      "state": [
+        0.025,
+        300.0,
+        -2.5
+      ],
+      "bytes": 44570,
+      "sha256": "fe4692283a92f28ff3652d4b584ebc2407d63e8d202c4cc5120a023f56770b91"
+    },
+    {
+      "file": "a0.025-du300-h-2.npz",
+      "state": [
+        0.025,
+        300.0,
+        -2.0
+      ],
+      "bytes": 45398,
+      "sha256": "11b184de137679c6364aca3ba200a3a5ec53abd1c551c3981b9985b8a7fbc471"
+    },
+    {
+      "file": "a0.025-du300-h0.npz",
+      "state": [
+        0.025,
+        300.0,
+        0.0
+      ],
+      "bytes": 56441,
+      "sha256": "457ce671c568a8806f0b28cbdaf361dcacd7ef3c06d5358e1ee8d84a3bc5ec23"
+    },
+    {
+      "file": "a0.025-du300-h0.5.npz",
+      "state": [
+        0.025,
+        300.0,
+        0.5
+      ],
+      "bytes": 62152,
+      "sha256": "c4ec2df4958a63cb0e8067feed33fc48e05771cf47b3827e37195619dd0d5961"
+    },
+    {
+      "file": "a0.025-du300-h25.npz",
+      "state": [
+        0.025,
+        300.0,
+        25.0
+      ],
+      "bytes": 75330,
+      "sha256": "d24b1cb51d6a483fe2f38e33ad40915a61f8bd039d670c2bc18e20437474c6d4"
+    },
+    {
+      "file": "a0.025-du300-h30.npz",
+      "state": [
+        0.025,
+        300.0,
+        30.0
+      ],
+      "bytes": 75187,
+      "sha256": "8467191b81c720a994e52ad24015ca7efe46c8e64fdd3e28d81eff470ce1a8d5"
+    },
+    {
+      "file": "a0.025-du300-h85.npz",
+      "state": [
+        0.025,
+        300.0,
+        85.0
+      ],
+      "bytes": 73063,
+      "sha256": "58e7e46afb5818f0d4d73976e7c02276c4b87b6321084ba2f0a825d974701fc6"
+    },
+    {
+      "file": "a0.025-du300-h90.npz",
+      "state": [
+        0.025,
+        300.0,
+        90.0
+      ],
+      "bytes": 37996,
+      "sha256": "aa5cafd92d88fdfa095c3aa86db5c79f6501b7d12f93516028029f0362bc8a2f"
+    },
+    {
+      "file": "a0.05-du0-h1.npz",
+      "state": [
+        0.05,
+        0.0,
+        1.0
+      ],
+      "bytes": 63956,
+      "sha256": "78f4ef82ea8a5a712113054a64635405731c644ea757e547ad192828e0b46c79"
+    },
+    {
+      "file": "a0.05-du0-h1.5.npz",
+      "state": [
+        0.05,
+        0.0,
+        1.5
+      ],
+      "bytes": 64735,
+      "sha256": "de9b510b5e5895f2d5ce931943aa7131fc79c0e79d5c472cee9b0ea30c0243e8"
+    },
+    {
+      "file": "a0.05-du0-h60.npz",
+      "state": [
+        0.05,
+        0.0,
+        60.0
+      ],
+      "bytes": 74431,
+      "sha256": "504eaf38a986e7cfa8d6d3027879258b5ebf47ffbff9374d7d4883bbe27c8d3e"
+    },
+    {
+      "file": "a0.05-du0-h65.npz",
+      "state": [
+        0.05,
+        0.0,
+        65.0
+      ],
+      "bytes": 74218,
+      "sha256": "f70e6334cc29de1cfedb8584100f65f07add30c590889acac298c52a00aedf46"
+    },
+    {
+      "file": "a0.05-du300-h-2.5.npz",
+      "state": [
+        0.05,
+        300.0,
+        -2.5
+      ],
+      "bytes": 44550,
+      "sha256": "eb50c4dbbdf8a6d6a4d74bd29b2d083b8eace73360e0069c66b1df0e313c8b51"
+    },
+    {
+      "file": "a0.05-du300-h-2.npz",
+      "state": [
+        0.05,
+        300.0,
+        -2.0
+      ],
+      "bytes": 45375,
+      "sha256": "81d2fc0ed8788dfc285b729c02a908fe3bfa2d07d265a76322df38317ebb3d04"
+    },
+    {
+      "file": "a0.05-du300-h0.npz",
+      "state": [
+        0.05,
+        300.0,
+        0.0
+      ],
+      "bytes": 56445,
+      "sha256": "6584dc0371f64286623f0a33595ddea3422d1dc8953fbabf4177fa5b10b094dd"
+    },
+    {
+      "file": "a0.05-du300-h0.5.npz",
+      "state": [
+        0.05,
+        300.0,
+        0.5
+      ],
+      "bytes": 62287,
+      "sha256": "189a9d990da2c0aab42b6901fefdc24a5570a32af08a47ec152f7c97901c735c"
+    },
+    {
+      "file": "a0.05-du300-h2.npz",
+      "state": [
+        0.05,
+        300.0,
+        2.0
+      ],
+      "bytes": 65602,
+      "sha256": "434d88693cba8e3eab7d5e95a372eea415778f114be297fedde4fa0cb13ffa63"
+    },
+    {
+      "file": "a0.05-du300-h3.npz",
+      "state": [
+        0.05,
+        300.0,
+        3.0
+      ],
+      "bytes": 67037,
+      "sha256": "43c741fe2a306ba89089fd853042a46d2d55ba3a4f1e74943540a43d60a4bdeb"
+    },
+    {
+      "file": "a0.05-du300-h25.npz",
+      "state": [
+        0.05,
+        300.0,
+        25.0
+      ],
+      "bytes": 75252,
+      "sha256": "e0de3f23ca0c4daf95a9b9f250b122dcb8950a06eee5e0056b8d4d4b02d6642e"
+    },
+    {
+      "file": "a0.05-du300-h30.npz",
+      "state": [
+        0.05,
+        300.0,
+        30.0
+      ],
+      "bytes": 75156,
+      "sha256": "0c78c209e6971e94d7804a6df5fbc3bc9523f8b30f3ce8674368e9c4a7aa81f1"
+    },
+    {
+      "file": "a0.05-du300-h85.npz",
+      "state": [
+        0.05,
+        300.0,
+        85.0
+      ],
+      "bytes": 72956,
+      "sha256": "465d7ef2f9a1d378f1a6ab52777a00d92beca0dc86a642f3a18b6459dba4bb01"
+    },
+    {
+      "file": "a0.05-du300-h90.npz",
+      "state": [
+        0.05,
+        300.0,
+        90.0
+      ],
+      "bytes": 37710,
+      "sha256": "b2f427ea346a348324a6791c8cae1499d6d72437b1fd81cc2c27efade9dc9425"
+    },
+    {
+      "file": "a0.1-du0-h-6.npz",
+      "state": [
+        0.1,
+        0.0,
+        -6.0
+      ],
+      "bytes": 39956,
+      "sha256": "e26a86fd6568c9194d4a76b8b12eb7b9a8fb0f8b9f76d0a1a7a24a4469a8c03c"
+    },
+    {
+      "file": "a0.1-du0-h-5.5.npz",
+      "state": [
+        0.1,
+        0.0,
+        -5.5
+      ],
+      "bytes": 40618,
+      "sha256": "539faec4b2c21c5aeb4e55179bedec10c1d640868d7ab70f8a39b0f5d444bbc1"
+    },
+    {
+      "file": "a0.1-du0-h0.npz",
+      "state": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "bytes": 56416,
+      "sha256": "f7c73a9b1ca11db2af189ea7d68348862ebed298ca41684f284aa53c142a97a7"
+    },
+    {
+      "file": "a0.1-du0-h0.5.npz",
+      "state": [
+        0.1,
+        0.0,
+        0.5
+      ],
+      "bytes": 62337,
+      "sha256": "84f76a0e582e46fb93a981ffd140a8045b9280fe773cdd391c9182bbdb91c13a"
+    },
+    {
+      "file": "a0.1-du0-h1.npz",
+      "state": [
+        0.1,
+        0.0,
+        1.0
+      ],
+      "bytes": 64050,
+      "sha256": "d8d3f9e8b9f03963b09b9c4a2ad66a9fbfaf4a00e5f7d2232e38f99097fe6a45"
+    },
+    {
+      "file": "a0.1-du0-h1.5.npz",
+      "state": [
+        0.1,
+        0.0,
+        1.5
+      ],
+      "bytes": 65138,
+      "sha256": "0d71e335aa183eb1619cf0485d8a7850da5c24047a2db03f92a71bf32a93413e"
+    },
+    {
+      "file": "a0.1-du0-h7.npz",
+      "state": [
+        0.1,
+        0.0,
+        7.0
+      ],
+      "bytes": 71962,
+      "sha256": "804f4c5623e44498ed9046507e1a6cc020a598b01e2a2c253641af1bfdfc4d59"
+    },
+    {
+      "file": "a0.1-du0-h9.5.npz",
+      "state": [
+        0.1,
+        0.0,
+        9.5
+      ],
+      "bytes": 74120,
+      "sha256": "3645c0bf3c6b854c04749ad259a3b9bf132eee107c9c463b6433d2b81ea276e8"
+    },
+    {
+      "file": "a0.1-du300-h-6.npz",
+      "state": [
+        0.1,
+        300.0,
+        -6.0
+      ],
+      "bytes": 39987,
+      "sha256": "8270117b90291c1d731d349e9ddd4f98a73e43e281a3455ac9b48237e7a2b53a"
+    },
+    {
+      "file": "a0.1-du300-h-5.5.npz",
+      "state": [
+        0.1,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40645,
+      "sha256": "218d1d20a974f4f941ecb886ccd14f7b600c814becb483efb152e46169983d42"
+    },
+    {
+      "file": "a0.1-du300-h0.npz",
+      "state": [
+        0.1,
+        300.0,
+        0.0
+      ],
+      "bytes": 56294,
+      "sha256": "8ed2461702b50f1f9db61f362e0c7bc0bf633a5e3715e4513c716ba2e39b8906"
+    },
+    {
+      "file": "a0.1-du300-h0.5.npz",
+      "state": [
+        0.1,
+        300.0,
+        0.5
+      ],
+      "bytes": 62219,
+      "sha256": "c8f25b2acdb1b58fc8fc494b3ecb349c5849f509e078b568ddb46c362b0ad537"
+    },
+    {
+      "file": "a0.1-du300-h2.npz",
+      "state": [
+        0.1,
+        300.0,
+        2.0
+      ],
+      "bytes": 65711,
+      "sha256": "999813d411f597f914dc3c10261acfa28bcbba06171163cfbbe57b006bc49658"
+    },
+    {
+      "file": "a0.1-du300-h3.npz",
+      "state": [
+        0.1,
+        300.0,
+        3.0
+      ],
+      "bytes": 66748,
+      "sha256": "3509a76ce68f1367cfbc06c07742c3adf50740688a6e73f75945e061f85d732e"
+    },
+    {
+      "file": "a0.1-du300-h12.npz",
+      "state": [
+        0.1,
+        300.0,
+        12.0
+      ],
+      "bytes": 75219,
+      "sha256": "8acf1aa4959facf9ff64323ac20d0616dfd73554220439eafa7071b102a81f7a"
+    },
+    {
+      "file": "a0.1-du300-h16.npz",
+      "state": [
+        0.1,
+        300.0,
+        16.0
+      ],
+      "bytes": 75243,
+      "sha256": "2095acb5bc95f6962c14ae833ae12ca2d4ddcfa1c1cd7ca16c04546f54ea2de0"
+    },
+    {
+      "file": "a0.1-du300-h25.npz",
+      "state": [
+        0.1,
+        300.0,
+        25.0
+      ],
+      "bytes": 75084,
+      "sha256": "d696245096168843660229c90bdf4e36b67ee659289393fce5808cdbf2a56e85"
+    },
+    {
+      "file": "a0.1-du300-h30.npz",
+      "state": [
+        0.1,
+        300.0,
+        30.0
+      ],
+      "bytes": 75058,
+      "sha256": "c497372c8c649944a9253f901c5429c63d304ff04fe8e6547ab20f3bd950a9d4"
+    },
+    {
+      "file": "a0.1-du300-h85.npz",
+      "state": [
+        0.1,
+        300.0,
+        85.0
+      ],
+      "bytes": 73088,
+      "sha256": "7dd4f6c5253fded75ed7e51fae42c604f0e10f51751250ac901cb3aaddeb438e"
+    },
+    {
+      "file": "a0.1-du300-h90.npz",
+      "state": [
+        0.1,
+        300.0,
+        90.0
+      ],
+      "bytes": 38613,
+      "sha256": "7a23709b721e60a3d68eb55fa071e8511fb7e7718a9b1e7100333019c348b7b4"
+    },
+    {
+      "file": "a0.15-du0-h-6.npz",
+      "state": [
+        0.15,
+        0.0,
+        -6.0
+      ],
+      "bytes": 39937,
+      "sha256": "0da8150a713f887c19ea730aa0f2d35dfde19a16d28c47cd8046b97a529ec072"
+    },
+    {
+      "file": "a0.15-du0-h-5.5.npz",
+      "state": [
+        0.15,
+        0.0,
+        -5.5
+      ],
+      "bytes": 40569,
+      "sha256": "8468e6b0d78e5a883bd3460af5f5b83f307a19e591166e05627939a004a7f2c0"
+    },
+    {
+      "file": "a0.15-du0-h0.npz",
+      "state": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "bytes": 56251,
+      "sha256": "26f2aafdc489d33d99930056b7bf80b527cf4c4dfe059068b913b8a0d9ccbf75"
+    },
+    {
+      "file": "a0.15-du0-h0.5.npz",
+      "state": [
+        0.15,
+        0.0,
+        0.5
+      ],
+      "bytes": 62127,
+      "sha256": "d03eef7bf62c6fd072a7acec6f3adb167b65c02405d9bff994a55ce5edce98aa"
+    },
+    {
+      "file": "a0.15-du0-h1.npz",
+      "state": [
+        0.15,
+        0.0,
+        1.0
+      ],
+      "bytes": 63965,
+      "sha256": "8ff9d680da5e0162faa4ba0a2bbb6014f9f81efd5d39d796e332308d47065617"
+    },
+    {
+      "file": "a0.15-du0-h1.5.npz",
+      "state": [
+        0.15,
+        0.0,
+        1.5
+      ],
+      "bytes": 65111,
+      "sha256": "de743e4dc8e3136d389363af98fe570edff614e6fcd48c36ae047579f0abada3"
+    },
+    {
+      "file": "a0.15-du0-h7.npz",
+      "state": [
+        0.15,
+        0.0,
+        7.0
+      ],
+      "bytes": 71626,
+      "sha256": "9c499a501a2f2e82d996756286289af1ddea202e00642656bd0ac7e9f7dd3438"
+    },
+    {
+      "file": "a0.15-du0-h9.5.npz",
+      "state": [
+        0.15,
+        0.0,
+        9.5
+      ],
+      "bytes": 74052,
+      "sha256": "64b3997af10e70cabcb880dbda9279dcfb2e001ba22572960bedd45b1121efd2"
+    },
+    {
+      "file": "a0.15-du300-h-6.npz",
+      "state": [
+        0.15,
+        300.0,
+        -6.0
+      ],
+      "bytes": 39962,
+      "sha256": "fc56b28c66908d66ac78b6e42fc0a7cb5ebc2f010f303804c66c348f5d1ac58c"
+    },
+    {
+      "file": "a0.15-du300-h-5.5.npz",
+      "state": [
+        0.15,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40636,
+      "sha256": "631eb21e93cc96d7f1bac16ee9fd6605d5765851f86c2f4d8017b404447acdfb"
+    },
+    {
+      "file": "a0.15-du300-h2.npz",
+      "state": [
+        0.15,
+        300.0,
+        2.0
+      ],
+      "bytes": 65933,
+      "sha256": "ef6040d55807d6cd14b69963148459e71e46ba6b806ef051197520fa07b9a27e"
+    },
+    {
+      "file": "a0.15-du300-h3.npz",
+      "state": [
+        0.15,
+        300.0,
+        3.0
+      ],
+      "bytes": 67218,
+      "sha256": "32d9cb968f1feb69a778930fa64b3bb2fbc544ccaf97f0bba709d753de5d95ed"
+    },
+    {
+      "file": "a0.15-du300-h12.npz",
+      "state": [
+        0.15,
+        300.0,
+        12.0
+      ],
+      "bytes": 75270,
+      "sha256": "688703db2904d492dc94ac85756ab707bbaaca128bca78718842d2a0be461442"
+    },
+    {
+      "file": "a0.15-du300-h16.npz",
+      "state": [
+        0.15,
+        300.0,
+        16.0
+      ],
+      "bytes": 75271,
+      "sha256": "d524e188dba36de15270e6b239eaf14a00f389deb9a61d2db4f8ee61adcfc21d"
+    },
+    {
+      "file": "a0.15-du300-h25.npz",
+      "state": [
+        0.15,
+        300.0,
+        25.0
+      ],
+      "bytes": 75067,
+      "sha256": "cbe66bebca2f14d20dfc3a4db8ed5638056f3f6c97c0d27d6ab87beb90bb6ec2"
+    },
+    {
+      "file": "a0.15-du300-h30.npz",
+      "state": [
+        0.15,
+        300.0,
+        30.0
+      ],
+      "bytes": 74998,
+      "sha256": "c47a8c525534b8ab04b0e9e8b067c27337f40761341c3015a94d38a058641fc2"
+    },
+    {
+      "file": "a0.15-du300-h85.npz",
+      "state": [
+        0.15,
+        300.0,
+        85.0
+      ],
+      "bytes": 72962,
+      "sha256": "b1c667ce5a73d94ea184b20a68b013b0f1ad594c80fc073622e2033d60a6756c"
+    },
+    {
+      "file": "a0.15-du300-h90.npz",
+      "state": [
+        0.15,
+        300.0,
+        90.0
+      ],
+      "bytes": 38778,
+      "sha256": "69dde3dbbaeb26137541dae86c46e49ffa236f6d8f9e52cfe3e6aa33f3ce8bc9"
+    },
+    {
+      "file": "a0.225-du0-h-6.npz",
+      "state": [
+        0.225,
+        0.0,
+        -6.0
+      ],
+      "bytes": 39857,
+      "sha256": "de5973924ad4672119e564dd22d553c9373dc4d1dac5ba64bf6618209e2c0e21"
+    },
+    {
+      "file": "a0.225-du0-h-5.5.npz",
+      "state": [
+        0.225,
+        0.0,
+        -5.5
+      ],
+      "bytes": 40527,
+      "sha256": "8f64d3053d13f3ae2cd6596635e8b395e2054cea45e264609f448b7bb849dd9c"
+    },
+    {
+      "file": "a0.225-du0-h0.npz",
+      "state": [
+        0.225,
+        0.0,
+        0.0
+      ],
+      "bytes": 55982,
+      "sha256": "f2432972204f212341e5b462b1479d969aaa5c366369bbbdf2c948aadd7d9e4f"
+    },
+    {
+      "file": "a0.225-du0-h0.5.npz",
+      "state": [
+        0.225,
+        0.0,
+        0.5
+      ],
+      "bytes": 61879,
+      "sha256": "1dc6ba7444697bb25a17da3ecf262a20f37e0c89249638642b8e72ee008c0d9b"
+    },
+    {
+      "file": "a0.225-du0-h7.npz",
+      "state": [
+        0.225,
+        0.0,
+        7.0
+      ],
+      "bytes": 71300,
+      "sha256": "493e569a2b0efab7ab41a3f655595871fd72eee97540ba5cfdc31a9751af2fb8"
+    },
+    {
+      "file": "a0.225-du0-h9.5.npz",
+      "state": [
+        0.225,
+        0.0,
+        9.5
+      ],
+      "bytes": 73561,
+      "sha256": "676c4a22d3e0aa40ec06720a7f952df541f6fae852bb95799280cc930e67a606"
+    },
+    {
+      "file": "a0.225-du300-h-6.npz",
+      "state": [
+        0.225,
+        300.0,
+        -6.0
+      ],
+      "bytes": 39862,
+      "sha256": "07cad73d2a6fb7101329d969348764f3cbc8f07d671588e39b5383de74fa371e"
+    },
+    {
+      "file": "a0.225-du300-h-5.5.npz",
+      "state": [
+        0.225,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40546,
+      "sha256": "1234ca0357eee567f1cd0d7a2edd49f772a5073823a3c466474094c0940b7097"
+    },
+    {
+      "file": "a0.225-du300-h2.npz",
+      "state": [
+        0.225,
+        300.0,
+        2.0
+      ],
+      "bytes": 65824,
+      "sha256": "b9e6b4f9b132f5216d90adf5ff692ac3983cb6a694e3a82cb71cf2f4e9014d35"
+    },
+    {
+      "file": "a0.225-du300-h3.npz",
+      "state": [
+        0.225,
+        300.0,
+        3.0
+      ],
+      "bytes": 67251,
+      "sha256": "61f8eeb1bd7489d2f87a3fdc6233979fa6472370095f43732b36cb5b35edb08f"
+    },
+    {
+      "file": "a0.225-du300-h12.npz",
+      "state": [
+        0.225,
+        300.0,
+        12.0
+      ],
+      "bytes": 75142,
+      "sha256": "71148cd6c5786b75cd74e3e7a994f4d900c4dd2416016c24137955b53cbd2948"
+    },
+    {
+      "file": "a0.225-du300-h16.npz",
+      "state": [
+        0.225,
+        300.0,
+        16.0
+      ],
+      "bytes": 75163,
+      "sha256": "dad90cdf02653a3ac6234992e0a6941a43d025b559f24ae00f61b2e09d404643"
+    },
+    {
+      "file": "a0.225-du300-h85.npz",
+      "state": [
+        0.225,
+        300.0,
+        85.0
+      ],
+      "bytes": 72963,
+      "sha256": "aa3a523e47b33f7bba0ea0e2423fc29255c61ac3ac3815a2328951cdb28c9f2d"
+    },
+    {
+      "file": "a0.225-du300-h90.npz",
+      "state": [
+        0.225,
+        300.0,
+        90.0
+      ],
+      "bytes": 39094,
+      "sha256": "a703ee8134cb879dbc684cc2b4afc565f461ab740c48b2b0066feb4b0e50c9e3"
+    },
+    {
+      "file": "a0.3-du0-h-6.npz",
+      "state": [
+        0.3,
+        0.0,
+        -6.0
+      ],
+      "bytes": 39813,
+      "sha256": "3240646cf743a48ea1a73ea8d36d28817d04c5e79f29639f8d0ff56c322e7773"
+    },
+    {
+      "file": "a0.3-du0-h-5.5.npz",
+      "state": [
+        0.3,
+        0.0,
+        -5.5
+      ],
+      "bytes": 40460,
+      "sha256": "2890bba72dd0d39b99f8572e5393581901a679f0447b64c9e8d4e731d2a1d78b"
+    },
+    {
+      "file": "a0.3-du0-h0.npz",
+      "state": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "bytes": 55783,
+      "sha256": "76cc71576c9ffda528b55efc86f41b479624b9b07f77def9889af260ca1ea1a7"
+    },
+    {
+      "file": "a0.3-du0-h0.5.npz",
+      "state": [
+        0.3,
+        0.0,
+        0.5
+      ],
+      "bytes": 61695,
+      "sha256": "ac691305aab03a664e144e60d369fb9ad696acb03b79916f6df2ce4a8a65c3eb"
+    },
+    {
+      "file": "a0.3-du0-h7.npz",
+      "state": [
+        0.3,
+        0.0,
+        7.0
+      ],
+      "bytes": 71549,
+      "sha256": "78254a8cb35b566f8e9b193e8ca99f239df5118df2f23f9007f0259cc1d2d5b4"
+    },
+    {
+      "file": "a0.3-du0-h9.5.npz",
+      "state": [
+        0.3,
+        0.0,
+        9.5
+      ],
+      "bytes": 73635,
+      "sha256": "06060ef45c9030b2566162118b778e29b64c823c3160780c248db9a2da5ccc96"
+    },
+    {
+      "file": "a0.3-du300-h-6.npz",
+      "state": [
+        0.3,
+        300.0,
+        -6.0
+      ],
+      "bytes": 39810,
+      "sha256": "8fdeae0211b85de56db0713eb8df0f9aa52d0f2599121c6b0a124c75adf6cb4e"
+    },
+    {
+      "file": "a0.3-du300-h-5.5.npz",
+      "state": [
+        0.3,
+        300.0,
+        -5.5
+      ],
+      "bytes": 40543,
+      "sha256": "b505441a590288ed47bf8c422d323d8f48120704ceb9d5bdb236cc7a30355321"
+    },
+    {
+      "file": "a0.3-du300-h12.npz",
+      "state": [
+        0.3,
+        300.0,
+        12.0
+      ],
+      "bytes": 74739,
+      "sha256": "feced9a208621ff3667057b94439923e49077d5a2ba0f01362c10658953ed8b1"
+    },
+    {
+      "file": "a0.3-du300-h16.npz",
+      "state": [
+        0.3,
+        300.0,
+        16.0
+      ],
+      "bytes": 74980,
+      "sha256": "043570955015af207a6cef8dfd67533541b00cf25562076e6ca936b11739600f"
+    }
+  ],
+  "full_population": 702,
+  "note": "Exact raw float-node support closure for the 16 direct-reference scenes; no visitor dependency. Full 702 raw-node hashes remain in generation evidence."
+}

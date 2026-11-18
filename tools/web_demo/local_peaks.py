@@ -63,19 +63,30 @@ def generate(parent_folder,out):
          total_wall_s=time.perf_counter()-start,kind='targeted-angular-patches-not-global-certification'))
 
 
-def replay(site,source,captures,full_capture,out):
+def replay(site,source,captures,full_capture,out,floating=None):
     from .display import display,metrics
-    from .replay import local_images,verify_capture_site
+    from .replay import local_images,verify_capture_site,reconstruct
     verify_capture_site(site,full_capture)
+    manifest=json.loads((site/'manifest.json').read_text())
     parent=json.loads((source/'report.json').read_text());gpu=json.loads(captures.read_text());rows=[]
+    if parent['source']['core_sha256']!=manifest['source']['core_sha256']:
+        raise ValueError('Local reference and runtime physical identities differ')
     for ref,cap in zip(parent['rows'],gpu,strict=True):
         path=source/(ref['name']+'.npz')
         if digest(path.read_bytes())!=ref['npz_sha256'] or ref['npz_sha256']!=cap['npz_sha256']:
             raise ValueError('Local reference/capture content differs')
         if ref['state']!=cap['active']['state'] or cap['reference_exposure']!=ref['exposure']:
             raise ValueError('Local state/exposure differs')
-        d=np.load(path);xyz=np.array(cap['xyz']);row=dict(name=ref['name'],parent=ref['parent'],state=ref['state'],
+        d=np.load(path)
+        if d['state'].tolist()!=ref['state']:raise ValueError('Local reference entity state differs')
+        xyz=np.array(cap['xyz']);row=dict(name=ref['name'],parent=ref['parent'],state=ref['state'],
             n_views=len(xyz),kind=ref['kind'],total=metrics(xyz,d['xyz'],d['directions'],ref['exposure']))
+        cpu=reconstruct(manifest,site,ref['state'],d['directions'])
+        row['gpu_cpu']=metrics(xyz,cpu,d['directions'],ref['exposure'])
+        if floating:
+            raw=reconstruct(manifest,site,ref['state'],d['directions'],floating)
+            row['float_combined']=metrics(raw,d['xyz'],d['directions'],ref['exposure'])
+            row['encoding']=metrics(cpu,raw,d['directions'],ref['exposure'])
         for ev in (0,4):
             rgb=np.array(cap[f'ev{ev}']);truth=display(d['xyz'],ref['exposure']*2**ev);error=abs(rgb-truth)*255
             peak=int(error.max(axis=-1).argmax());row[f'rgba8_ev{ev}']=dict(channel_p95=float(np.percentile(error,95)),
@@ -92,8 +103,9 @@ def main():
     g=sub.add_parser('generate');g.add_argument('--parent',type=Path,required=True);g.add_argument('--out',type=Path,required=True)
     r=sub.add_parser('replay')
     for name in ('site','source','captures','full-capture','out'):r.add_argument('--'+name,type=Path,required=True)
+    r.add_argument('--floating',type=Path)
     a=p.parse_args()
     if a.command=='generate':generate(a.parent,a.out)
     else:
-        a.out.mkdir(parents=True,exist_ok=False);replay(a.site,a.source,a.captures,a.full_capture,a.out)
+        a.out.mkdir(parents=True,exist_ok=False);replay(a.site,a.source,a.captures,a.full_capture,a.out,a.floating)
 if __name__=='__main__':main()

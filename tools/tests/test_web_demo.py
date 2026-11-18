@@ -181,6 +181,17 @@ def test_dense_peak_reference_preserves_parent_exposure_and_actual_rays(tmp_path
         np.testing.assert_allclose(np.linalg.norm(d['directions'],axis=-1),1,rtol=0,atol=5e-15)
 
 
+def test_reference_camera_png_uses_top_down_image_rows(tmp_path):
+    from PIL import Image
+    from tools.web_demo.replay import images
+    # Physical bottom row red, physical top row blue (WebGL readback order).
+    pixels=np.array([[1.,0,0],[1.,0,0],[0,0,1.],[0,0,1.]])
+    images(tmp_path,'orientation',pixels,pixels,np.ones((2,2),dtype=bool),0)
+    image=Image.open(tmp_path/'orientation-ev0.png')
+    assert image.getpixel((2,33))==(0,0,255)
+    assert image.getpixel((2,39))==(255,0,0)
+
+
 def test_reference_is_independent():
     text=(Path(__file__).parents[1]/'web_demo/references.py').read_text()
     assert 'from .representation' not in text and 'decode(' not in text and 'assets' not in text

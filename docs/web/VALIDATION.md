@@ -1,8 +1,8 @@
 # Web viewer validation
 
-**Implementation checkpoint: 702 new assets, 16 complete direct-reference scenes
-and final desktop GPU/engineering capture are available; dense peak follow-up and
-production regressions are not yet signed off.** The first reference attempt
+**Implementation checkpoint: 702 new assets, 16 complete direct-reference scenes,
+final desktop GPU/engineering capture and dense peak follow-up are available;
+production regressions and final closeout are not yet signed off.** The first reference attempt
 failed; the unchanged single-process probe and one identical-configuration traced
 retry completed. The original incident's root cause remains unresolved. Author visual
 acceptance, a real unlocked phone and first public-hosting measurement remain
@@ -180,15 +180,76 @@ new reference NPZ and actual per-entity options/effective records are in
 [`references/`](evidence/formal/references/). No precision, directions, domain or
 reference cases were dropped to pass.
 
+## Final display evidence (finite validation, not visual acceptance)
+
+The [final comparison report](evidence/formal/comparison/report.json),
+[common-exposure camera images](evidence/formal/comparison/),
+[lossless GPU/network/timing capture](evidence/formal/runtime/) and
+[raw float-node support closure](evidence/formal/nodes/index.json) are sufficient
+for zero-solve replay from a fresh clone. `gpu.json.gz` is the unchanged capture
+JSON compressed losslessly; its original-byte hash is retained. Replaying these
+tracked files reproduced the original report exactly. Diagnostic archives are
+not requested by the website.
+
+| Final 16-case measurement | Observed result |
+|---|---|
+| GPU vs independent CPU reconstruction, XYZ relative max | 2.774e-6 |
+| RGBA8 display implementation vs core colour chain | max 0.50008/255 (includes final 8-bit rounding) |
+| Camera XYZ relative max vs direct 81 wavelengths | 10.5096%, AOD .01875 / 300 DU / sun −2.25° |
+| All diagnostic + camera XYZ relative max | 12.2535%, AOD .009375 / 0 DU / sun −4.25° |
+| Camera RGBA8 channel P95, worst case, 0 / +4 EV | 2.09584 / 1.40195 levels |
+| Camera RGBA8 channel max, 0 / +4 EV | 8.05758 / 8.00000 levels |
+| All-ray RGBA8 channel max, 0 / +4 EV | 8.84850 / 8.00000 levels |
+
+XYZ absolute errors, actual peak directions/reference XYZ and a dim-sky subset
+(reference photopic Y<1 cd/m²) are retained with absolute XYZ and actual display
+errors. Relative errors are not used alone to judge dark contributions. Float
+combined, quantization and GPU implementation comparisons are separate and are
+not summed into a purported global error budget.
+
+The measured worst region moved away from the original high-AOD −6° admission
+corner. The targeted follow-up evaluated **1939 additional direct 81-wavelength
+rays** in three dense angular patches at two existing states, two workers,
+**178.90 s** wall, under the 30 min deadline. The parent camera exposure was held
+fixed; these are explicitly not new perspective images or a global-max proof.
+[Raw patch data](evidence/formal/local-peaks/) and
+[dense candidate/reference/error panels](evidence/formal/local-comparison/)
+retain the result without averaging the local peaks away.
+
+| Patch | State (AOD, DU, sun°) | Relative XYZ max | Actual RGBA8 max 0 / +4 EV |
+|---|---|---:|---:|
+| `local-00`, near horizon/forward | .009375, 0, −4.25 | 12.2535% | 8.88280 / 5.37460 |
+| `local-01`, near horizon/offset | .01875, 300, −2.25 | 11.0726% | 8.60769 / 8.72624 |
+| `local-02`, higher offset patch | .009375, 0, −4.25 | 1.63843% | 6.82011 / **11.59295** |
+
+The +4 EV dense-patch peak is at elevation **1.1125°**, relative azimuth **8°**.
+It is deliberately presented, not replaced with the much smaller global P95.
+In that patch the unquantized combined representation already differs by up to
+10.1145 display levels, while decoded-vs-float encoding contributes up to 1.3665
+levels in its separate comparison. Encoding is not the main residual here;
+spatial/parameter/spectral reconstruction remains the combined source. The
+admission probes isolate spectral and pure-parameter errors separately, but
+this worst point is not falsely labelled a pure angular error. High exposure and
+gamut boundaries can make small XYZ differences more visible. No claim of author
+acceptance or an all-domain accuracy guarantee is made.
+
+The final hardware-browser run repeats the engineering paths with reference
+content/exposure and runtime fingerprints bound. Complete response bodies are
+**4,569,545 B** (4,219,582 B sky + 349,963 B other dependencies/inventory), full
+`transferSize` **4,782,545 B**. First navigation/initial support is **290,993 B**
+body / **295,193 B** transfer; representative route body is **671,007 B**. This
+is ordinary uncompressed loopback HTTP, not a public-network speed claim.
+Normal camera RAF P95 is **10.215 ms**, hot parameter-to-pixel P95 **2.300 ms**,
+input-to-readback P95 **12.000 ms**, next-RAF confirmation P95 **18.500 ms**.
+Both desktop work targets were met; normal rendering and readback interference
+are recorded separately. Actual cache/sweep/failure/re-entry/disposal records are
+in the runtime capture. Chart poles and the no-SubtleCrypto HTTP hash fallback
+also have targeted real-browser records; neither is a phone test.
+
 ## Pending final acceptance
 
-- Three targeted dense angular patches around the newly measured low-AOD
-  near-horizon peaks, at the same parent-reference exposure.
-- Real GPU XYZ and **RGBA8 display-pixel** capture, dense camera/peak images at
-  shared 0/+4 EV, final runtime-source hashes and zero-solve replay.
-- Final joint capture binding those references to the runtime bytes; the desktop
-  engineering sweeps/download/lifecycle evidence already passed above.
-- Final explicit tool/fast/full regressions, clean temporary-tree/subpath preview.
+- Final explicit tool/fast/full regressions and refreshed final sparse-tree/subpath
+  proof before phase completion.
 
 Temporary constant-field tests already exercised two opposite 242-state sweeps,
 404/corrupt/inflate errors retaining the previous scene identity, cancellation of
