@@ -1,10 +1,12 @@
 # Web viewer validation
 
-**Implementation checkpoint: admission complete; final asset, GPU-camera and
-regression acceptance still pending.** This file will be updated from actual
-final results, not extrapolated from the admission data. Author visual acceptance,
-a real unlocked phone and first public-hosting measurement remain separate owner
-items. Production `skycolor/` and `validation/results.json` have not been changed.
+**Implementation checkpoint: 702 new assets and desktop engineering checks are
+complete; the independent-reference batch failed after 14/16 raw files. Final
+GPU-camera accuracy and production regressions are not signed off.** A bounded,
+unchanged-input, single-process native diagnostic is in progress. Author visual
+acceptance, a real unlocked phone and first public-hosting measurement remain
+separate owner items. Production `skycolor/` and `validation/results.json` have
+not been changed.
 
 ## New-core admission (2026-11-18)
 
@@ -109,16 +111,67 @@ workers, separate **3-hour deadline**. The two large jobs run sequentially on th
 same exclusive private source tree; no additional local numerical batch is run.
 Source/representation changes cannot be silently resumed. If deadlines fail,
 retain completed entity evidence and reassess; do not announce partial population
-as complete. Actual duration, bytes and any missed work target will replace the
-pending sections below.
+as complete.
+
+### Actual node and engineering results
+
+Source archive `867a433adc24285b29eea9a76bfc02702ff97421` produced all 702
+nodes in **21356.33 s (5 h 55 m 56 s)**, below the 8 h normal target, without
+resume or changes to production numeric settings. Compressed sky assets are
+**4,219,582 B**. [Generation summary](evidence/formal/generation-summary.json)
+and [per-node CSV](evidence/formal/nodes.csv) bind timings, full hashes and raw XYZ
+hashes; `generation.json.gz` retains the complete original options/effective
+report losslessly. It is diagnostic data, not a visitor dependency.
+
+The [formal-data engineering audit](evidence/formal/engineering/) used visible
+Chromium 147.0.7727.15 / Apple M2 Max Metal, 1280×507, DPR1, a fresh context and an
+ordinary **uncompressed loopback HTTP server**. It requested all 702 assets and
+all seven other deployment dependencies plus inventory, verifying their hashes.
+Complete encoded response bodies total **4,568,815 B**. Public/mobile network
+performance is not inferred from this local run.
+
+Two opposite 242-state sweeps gave **484** successful frames with actual DOM
+controls exactly equal to the committed atmosphere. Requested API numbers may
+undergo the browser's 15-significant-digit decimal serialization (observed max
+5.68e-14); the renderer consumes the canonical DOM value, rather than preserving
+a different hidden input. This also fixes the observed `.003125`→`.0031` range
+step mismatch. Continuous atmospheric inputs use `step=any`.
+
+| Hardware audit measurement | P95 |
+|---|---:|
+| Normal camera RAF interval, 120 frames, no readback | 9.905 ms |
+| Warm parameter change to confirmed GPU pixel, 120 changes | 3.400 ms |
+| Camera input to GPU readback, 120 frames (measurement interference) | 14.805 ms |
+| Same input to next RAF after readback | 24.210 ms |
+
+Initial JS scene commit was 179.10 ms; the audit confirmed a real pixel at
+183.40 ms and a subsequent RAF at 187.30 ms. These are instrumented browser
+confirmation times, not photon-to-screen latency. The renderer is event-driven;
+there is no hidden continuous draw loop. Source and cache conditions are retained
+with raw timing arrays, not replaced by GPU submission timings.
+
+404/corrupt/inflate failures kept the previous scene's actual identity; retry,
+superseded-request cancellation, context loss/restoration, no-WebGL, three reloads
+and disposal passed. CPU decoded entries≤32, GPU scene textures≤24 and concurrent
+loads≤4 were checked in every sweep record; actual eviction/disposal counts are
+retained. Narrow screenshots are desktop layout checks, not phone evidence.
+
+The reference attempt wrote 14 NPZ files but terminated with `BrokenProcessPool`
+and **no complete reference report**. Kernel inspection found no OOM record and a
+NumPy general-protection-fault record not yet tied to this job's PID. It is not
+labelled as memory exhaustion or as a confirmed model defect. A 30-minute
+single-process call of the unchanged missing-state worker, with faulthandler,
+is the next diagnostic. Numeric precision, domain and reference population have
+not been reduced to evade the failure. Per-entity reference metadata persistence
+and explicit partial-report failure handling have been added for future attempts.
 
 ## Pending final acceptance
 
-- Full node population, hashes, total runtime download and direct references.
+- Complete independent direct references (16 scenes), after resolving the failure.
 - Real GPU XYZ and **RGBA8 display-pixel** capture, dense camera/peak images at
   shared 0/+4 EV, final runtime-source hashes and zero-solve replay.
-- Actual final-data hardware-browser sweeps, failure recovery, resource limits,
-  first/route/full-download evidence and 120-frame timing arrays.
+- Final joint capture binding those references to the runtime bytes; the desktop
+  engineering sweeps/download/lifecycle evidence already passed above.
 - Final explicit tool/fast/full regressions, clean temporary-tree/subpath preview.
 
 Temporary constant-field tests already exercised two opposite 242-state sweeps,

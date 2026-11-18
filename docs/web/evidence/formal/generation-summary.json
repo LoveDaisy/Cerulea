@@ -1,0 +1,26 @@
+{
+  "nodes_complete": true,
+  "reference_complete": false,
+  "nodes": 702,
+  "wall_s": 21356.32852772699,
+  "workers": 8,
+  "resumed_nodes": 0,
+  "asset_bytes": 4219582,
+  "source": {
+    "commit": "867a433adc24285b29eea9a76bfc02702ff97421",
+    "physics_baseline": "cce32968f89c24d85aec0775bb6a07bf96091fd0",
+    "core_sha256": "5695330f289edac0d6739e1ed21fe7556cc17ec4d3582bf3df7704cdf694b082",
+    "tools_sha256": "9e07e4d55cfca9e5c62ee632855b0503756d17d6cefc755275ed39657c94525a",
+    "lock_sha256": "7fc3e9da983cdf715ac9ac69b8819261f774fe4b2599c5585454c1a3e16f2a99",
+    "import_relative": "skycolor/__init__.py",
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "format": "cerulea-xyz-log8-v1",
+  "dense": false,
+  "cap_dense": true,
+  "compact": true,
+  "raw_report_sha256": "b39e9907620f73365e80e7877c471d56d4a91c10b4a1c77092d7faa3860b3fb7",
+  "compressed_report_sha256": "0a5b72d3c9d1b1c1f8a494fadae03459784ee8d536134628678b7d608b82bd0c"
+}
