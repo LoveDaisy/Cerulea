@@ -7,6 +7,38 @@ let gl,program,axisTexture,manifest,active,requested,epoch=0,serial=0,pumping=fa
 const cpu=new Map(),gpu=new Map(),waiters=new Map(),flightControllers=new Set(),listeners=new AbortController();
 const stats={loadedBytes:0,cpuBytes:0,deletedTextures:0,createdTextures:0,inflight:0,maxInflight:0,commits:0,stale:0};
 let sampleSize=0, fixedExposure=1;
+// The controls own defaults and bounds for both URL directions.
+const urlControls=[['h','height'],['aod','aod'],['du','ozone'],['yaw','yaw'],['pitch','pitch'],['fov','fov'],['exposureMode','exposureMode'],['ev','ev']]
+  .map(([key,id])=>({key,el:$(id),defaultValue:$(id).value}));
+let fromWonderloom=false,urlTimer;
+function restoreURL(){
+  const params=new URLSearchParams(window.location.search);
+  fromWonderloom=params.get('from')==='wonderloom';
+  const template=$('wonderloomReturn');
+  if(fromWonderloom)template.replaceWith(template.content.cloneNode(true));else template.remove();
+  for(const {key,el} of urlControls){
+    const raw=params.get(key)??(key==='h'?params.get('height'):key==='du'?params.get('ozone'):null);
+    if(raw===null)continue;
+    if(el.tagName==='SELECT'){
+      if([...el.options].some(option=>option.value===raw))el.value=raw;
+    }else if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)){
+      const value=Number(raw);
+      if(Number.isFinite(value)&&value>=Number(el.min)&&value<=Number(el.max))el.value=value;
+    }
+  }
+  labels();
+}
+function syncURL(){
+  clearTimeout(urlTimer);
+  urlTimer=setTimeout(()=>{
+    const url=new URL(window.location.href),params=new URLSearchParams();
+    for(const {key,el,defaultValue} of urlControls)if(el.value!==defaultValue)params.set(key,el.value);
+    if(fromWonderloom)params.set('from','wonderloom');
+    url.search=params.toString();
+    if(url.href!==window.location.href)history.replaceState(history.state,'',url);
+  },250);
+}
+function changeView(){schedule();syncURL();}
 const loc=n=>gl.getUniformLocation(program,n);
 function on(target,type,fn,options={}){target.addEventListener(type,fn,{...options,signal:listeners.signal});}
 function labels(){for(const id of ['height','aod','yaw','pitch','fov','ev'])$(id+'Value').textContent=Number($(id).value).toFixed(id==='aod'?4:id==='height'?2:id==='ev'?1:0)+(id==='aod'?'':id==='ev'?' EV':'°');}
@@ -150,30 +182,30 @@ function sample(directions,displayOutput=false,overrideExposure=null){
     return Array.from({length:n},(_,i)=>Array.from(pixels.slice(i*4,i*4+3),v=>displayOutput?v/255:v));
   }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.uniform1i(loc('probing'),0);gl.uniform1i(loc('floatOutput'),0);if(dt)gl.deleteTexture(dt);if(target)gl.deleteTexture(target);if(fb)gl.deleteFramebuffer(fb);sampleSize=0;draw();}
 }
-function dispose(){disposed=true;epoch++;serial++;requested=null;for(const c of flightControllers)c.abort();for(const w of waiters.values())w.resolve(false);waiters.clear();cancelAnimationFrame(raf);listeners.abort();if(gl&&!lost){for(const v of gpu.values())deleteTexture(v.tex);gl.deleteTexture(axisTexture);gl.deleteProgram(program);}gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;}
+function dispose(){disposed=true;epoch++;serial++;requested=null;for(const c of flightControllers)c.abort();for(const w of waiters.values())w.resolve(false);waiters.clear();cancelAnimationFrame(raf);clearTimeout(urlTimer);listeners.abort();if(gl&&!lost){for(const v of gpu.values())deleteTexture(v.tex);gl.deleteTexture(axisTexture);gl.deleteProgram(program);}gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;}
 on(window,'resize',resize);on(document,'visibilitychange',()=>{if(!document.hidden)schedule();});
 on(window,'pagehide',e=>{if(!e.persisted)dispose();});
 on(window,'pageshow',e=>{if(e.persisted){resize();if(!active&&!lost&&manifest)update().catch(fail);}});
 on(canvas,'webglcontextlost',e=>{e.preventDefault();lost=true;epoch++;for(const c of flightControllers)c.abort();active=null;gpu.clear();$('rendered').textContent='GPU 上下文已丢失，当前无有效场景';$('status').textContent='正在等待 GPU 恢复，恢复后重新加载当前输入。';});
 on(canvas,'webglcontextrestored',()=>{try{lost=false;initGL();resize();update().catch(fail);}catch(e){fail(e);}});
-for(const id of ['height','aod','ozone'])on($(id),'input',()=>{labels();update().catch(fail);});
-for(const id of ['ev','yaw','pitch','fov','exposureMode'])on($(id),'input',schedule);
+for(const id of ['height','aod','ozone'])on($(id),'input',()=>{labels();syncURL();update().catch(fail);});
+for(const id of ['ev','yaw','pitch','fov','exposureMode'])on($(id),'input',changeView);
 on($('retry'),'click',()=>{if(manifest&&program&&axisTexture&&!lost&&!disposed)update().catch(fail);else location.reload();});
-on($('faceSun'),'click',()=>{$('yaw').value=0;$('pitch').value=Math.max(0,active?.state[2]??3);schedule();});
+on($('faceSun'),'click',()=>{$('yaw').value=0;$('pitch').value=Math.max(0,active?.state[2]??3);changeView();});
 on($('fullscreen'),'click',()=>{if(canvas.requestFullscreen)canvas.requestFullscreen().catch(fail);else fail(Error('此浏览器不支持画布全屏，可使用系统浏览器全屏'));});
 let drag;
 on(canvas,'pointerdown',e=>{drag=[e.clientX,e.clientY,Number($('yaw').value),Number($('pitch').value)];canvas.setPointerCapture(e.pointerId);});
-on(canvas,'pointermove',e=>{if(drag){$('yaw').value=((drag[2]-(e.clientX-drag[0])*.15+540)%360)-180;$('pitch').value=Math.max(-20,Math.min(90,drag[3]+(e.clientY-drag[1])*.15));schedule();}});
+on(canvas,'pointermove',e=>{if(drag){$('yaw').value=((drag[2]-(e.clientX-drag[0])*.15+540)%360)-180;$('pitch').value=Math.max(-20,Math.min(90,drag[3]+(e.clientY-drag[1])*.15));changeView();}});
 for(const name of ['pointerup','pointercancel'])on(canvas,name,()=>{drag=null;});
-on(canvas,'wheel',e=>{e.preventDefault();$('fov').value=Math.max(30,Math.min(120,Number($('fov').value)+e.deltaY*.03));schedule();},{passive:false});
-on(canvas,'keydown',e=>{const actions={ArrowLeft:['yaw',-3],ArrowRight:['yaw',3],ArrowUp:['pitch',3],ArrowDown:['pitch',-3],'+':['fov',-3],'-':['fov',3],'=':['fov',-3]};if(actions[e.key]){e.preventDefault();const [id,delta]=actions[e.key],el=$(id);el.value=Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)+delta));schedule();}});
+on(canvas,'wheel',e=>{e.preventDefault();$('fov').value=Math.max(30,Math.min(120,Number($('fov').value)+e.deltaY*.03));changeView();},{passive:false});
+on(canvas,'keydown',e=>{const actions={ArrowLeft:['yaw',-3],ArrowRight:['yaw',3],ArrowUp:['pitch',3],ArrowDown:['pitch',-3],'+':['fov',-3],'-':['fov',3],'=':['fov',-3]};if(actions[e.key]){e.preventDefault();const [id,delta]=actions[e.key],el=$(id);el.value=Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)+delta));changeView();}});
 window.demo={setState(state){try{resolve(state);$('aod').value=state[0];$('ozone').value=state[1];$('height').value=state[2];labels();return update();}catch(e){return Promise.reject(e);}},sample,draw,resize,dispose,
   get gl(){return gl;},get canvas(){return canvas;},get active(){return active?{state:[...active.state],id:active.id}:null;},get manifest(){return manifest;},get exposure(){return active?exposure():null;},
   get stats(){return {...stats,cpuEntries:cpu.size,gpuEntries:gpu.size,cpuLimit:CPU_LIMIT,gpuLimit:GPU_LIMIT,fetchLimit:FETCH_LIMIT,pending:waiters.size,lost,disposed};},
   clearCache(){for(const v of gpu.values())deleteTexture(v.tex);gpu.clear();cpu.clear();stats.cpuBytes=0;active=null;},validateManifest};
 (async()=>{try{
   if(typeof DecompressionStream==='undefined')throw Error('浏览器缺少 DecompressionStream，请升级到支持原生 deflate 解压的浏览器');
-  const response=await fetch('manifest.json',{cache:'no-store'});if(!response.ok)throw Error(`清单 HTTP ${response.status}`);manifest=await response.json();validateManifest(manifest);initGL();resize();labels();
+  const response=await fetch('manifest.json',{cache:'no-store'});if(!response.ok)throw Error(`清单 HTTP ${response.status}`);manifest=await response.json();validateManifest(manifest);restoreURL();initGL();resize();
   $('dataInfo').textContent=`数据 ${manifest.format}；核心 ${manifest.source.core_sha256.slice(0,16)}；${manifest.scenes.length} 场，天空资产 ${(manifest.scenes.reduce((s,r)=>s+r.bytes,0)/1e6).toFixed(2)} MB。数据是来自修复后核心的新求解。`;
   await update();window.firstReadyMs=performance.now();
 }catch(e){fail(e);}})();

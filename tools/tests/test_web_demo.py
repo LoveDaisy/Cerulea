@@ -1,5 +1,10 @@
 """Fast offline presentation contracts; explicit tools suite, no RT solves."""
 from pathlib import Path
+import sys
+
+# The explicit tools suite is outside testpaths and tools is a namespace package.
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+
 import numpy as np
 import pytest
 from skycolor.color import render_rgb
@@ -112,13 +117,13 @@ def test_capture_fingerprint_rejects_stale_shader_and_missing_dependency(tmp_pat
 
 def test_continuous_controls_do_not_quantize_heldout_inputs():
     from html.parser import HTMLParser
-    controls={}
+    controls={};ids=('height','aod','yaw','pitch','fov','ev')
     class Inputs(HTMLParser):
         def handle_starttag(self,tag,attrs):
             attrs=dict(attrs)
-            if tag=='input' and attrs.get('id') in ('height','aod'):controls[attrs['id']]=attrs
+            if tag=='input' and attrs.get('id') in ids:controls[attrs['id']]=attrs
     Inputs().feed((Path(__file__).parents[2]/'web/demo/index.html').read_text())
-    assert {k:v['step'] for k,v in controls.items()}=={'height':'any','aod':'any'}
+    assert {k:v['step'] for k,v in controls.items()}==dict.fromkeys(ids,'any')
 
 
 def test_reference_metadata_survives_each_completed_entity(tmp_path,monkeypatch):
@@ -222,6 +227,207 @@ def test_pack_population_and_integrity(tmp_path):
     report['source']=identity();rp.write_text(json.dumps(report))
     (assets/rows[0]['file']).write_bytes(blob[:-1]+b'x')
     with pytest.raises(ValueError,match='hash differs'):verify(tmp_path)
+
+
+def test_deployment_inventory_matches_every_file():
+    import json
+    from tools.web_demo.common import digest
+    site=Path(__file__).parents[2]/'web/demo'
+    inventory=json.loads((site/'inventory.json').read_text())
+    actual=[dict(file=str(p.relative_to(site)),bytes=p.stat().st_size,sha256=digest(p.read_bytes()))
+            for p in sorted(site.rglob('*')) if p.is_file() and p.name!='inventory.json']
+    assert inventory['files']==actual
+    assert inventory['total_bytes']==sum(row['bytes'] for row in actual)
+
+
+# Execute the actual bootstrap, asset loader and event handlers, without an npm/browser
+# dependency. Only DOM/WebGL presentation and the clock are faked; asset bytes and
+# manifest validation stay real. Browser checks separately cover native controls/layout.
+URL_HARNESS=r"""
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+const spec=JSON.parse(process.argv[2]),requests=[],timers=new Map(),replacements=[];
+let timerId=0,link=null;
+const gl=new Proxy({}, {get:(_,key)=>{
+  if(key===key.toUpperCase())return 0;
+  if(key==='getError')return ()=>0;
+  return ()=>true;
+}});
+const elements=Object.fromEntries(Object.entries(spec.elements).map(([id,attrs])=>[id,{
+  ...attrs,handlers:{},hidden:true,textContent:'',clientWidth:800,clientHeight:500,
+  addEventListener(type,fn){this.handlers[type]=fn;},
+  getContext(){return gl;},setPointerCapture(){},
+  content:{cloneNode(){return spec.link;}},
+  replaceWith(value){link=value;},remove(){},
+}]));
+for(const el of Object.values(elements)){
+  let value=el.value;
+  Object.defineProperty(el,'value',{get:()=>value,set:v=>{value=String(v);}});
+}
+const location=new URL('http://localhost/web/demo/'+spec.query+'#about');
+const context={console,URL,URLSearchParams,AbortController,Response,Blob,DecompressionStream,
+  performance:{setResourceTimingBufferSize(){},now:()=>1},devicePixelRatio:1,
+  vs:'',fs:'',sha256:async bytes=>createHash('sha256').update(new Uint8Array(bytes)).digest('hex'),
+  document:{getElementById:id=>elements[id],hidden:false,addEventListener(){}},
+  location,history:{state:{retained:true},replaceState(state,title,url){
+    replacements.push({state,url:String(url)});location.href=String(url);
+  }},
+  addEventListener(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},
+  setTimeout(fn,delay){timers.set(++timerId,{fn,delay});return timerId;},
+  clearTimeout(id){timers.delete(id);},
+  async fetch(file){requests.push(file);return new Response(await fs.readFile('web/demo/'+file));},
+};
+context.window=context;
+vm.runInNewContext((await fs.readFile('web/demo/app.js','utf8')).replace(/^import .*;\n/gm,''),context);
+for(let i=0;!context.firstReadyMs&&i<10000;i++){
+  if(!elements.retry.hidden)throw Error(elements.status.textContent);
+  await new Promise(resolve=>setTimeout(resolve,1));
+}
+if(!context.firstReadyMs)throw Error('Bootstrap timed out');
+const snapshot=()=>({active:context.demo.active,values:Object.fromEntries(
+  spec.controls.map(id=>[id,String(elements[id].value)])),labels:Object.fromEntries(
+  ['height','aod','yaw','pitch','fov','ev'].map(id=>[id,elements[id+'Value'].textContent])),
+  link,search:location.search,replacements:[...replacements]});
+const initial=snapshot(),firstFiles=[...requests];
+const flush=()=>{for(const [id,timer] of timers)if(timer.delay===250){timers.delete(id);timer.fn();}};
+for(const action of spec.actions??[]){
+  if(action.flush){flush();continue;}
+  if(action.dispose){context.demo.dispose();continue;}
+  const el=elements[action.id];if('value' in action)el.value=String(action.value);
+  el.handlers[action.type??'input']?.({preventDefault(){},pointerId:1,...action.event});
+}
+const beforeFlush=snapshot();flush();
+const result={initial,firstFiles,beforeFlush,final:snapshot()};
+context.demo.dispose();
+console.log(JSON.stringify(result));
+"""
+
+
+@pytest.fixture
+def run_demo_url():
+    import json,subprocess
+    from html.parser import HTMLParser
+    root=Path(__file__).parents[2]
+    elements={};link={};current_select=None
+    class Controls(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            nonlocal current_select
+            attrs=dict(attrs)
+            if 'id' in attrs:elements[attrs['id']]={**attrs,'tagName':tag.upper()}
+            if tag=='select':current_select=attrs['id'];elements[current_select]['options']=[]
+            if tag=='option':
+                elements[current_select]['options'].append({'value':attrs['value']})
+                elements[current_select].setdefault('value',attrs['value'])
+            if attrs.get('class')=='return-link':link.update(attrs)
+        def handle_endtag(self,tag):
+            nonlocal current_select
+            if tag=='select':current_select=None
+    Controls().feed((root/'web/demo/index.html').read_text())
+    controls=['height','aod','ozone','yaw','pitch','fov','exposureMode','ev']
+    def run(query='',actions=()):
+        spec=dict(query=query,actions=actions,elements=elements,controls=controls,link=link)
+        result=subprocess.run(['node','--input-type=module','-',json.dumps(spec)],
+                              input=URL_HARNESS,text=True,capture_output=True,cwd=root,timeout=30)
+        assert result.returncode==0,result.stderr
+        return json.loads(result.stdout)
+    return run
+
+
+@pytest.mark.parametrize('query,state,view',[
+    ('',[.05,300,3],[0,12,100,'auto',0]),
+    ('?h=-3&yaw=180&pitch=8&aod=0.05&du=300',[.05,300,-3],[180,8,100,'auto',0]),
+    ('?h=-2&yaw=90&pitch=30&du=0',[.05,0,-2],[90,30,100,'auto',0]),
+    ('?h=-6&aod=0&du=0&yaw=-180&pitch=-20&fov=30&exposureMode=fixed&ev=-4',
+     [0,0,-6],[-180,-20,30,'fixed',-4]),
+    ('?height=90&aod=0.3&ozone=300&yaw=180&pitch=90&fov=120&ev=4',
+     [.3,300,90],[180,90,120,'auto',4]),
+    ('?h=-2.123&aod=.0375&du=0&yaw=12.345&pitch=8.25&fov=75.125&ev=1.25',
+     [.0375,0,-2.123],[12.345,8.25,75.125,'auto',1.25]),
+    ('?h=2.75&height=-2&du=0&ozone=300&aod=.0375&yaw=45&pitch=8&fov=75&ev=1.5',
+     [.0375,0,2.75],[45,8,75,'auto',1.5]),
+])
+def test_url_startup_state_and_first_fetch(run_demo_url,query,state,view):
+    import json
+    result=run_demo_url(query);initial=result['initial'];values=initial['values']
+    assert initial['active']=={'state':state,'id':1}
+    assert [float(values[k]) for k in ('aod','ozone','height')]==state
+    assert [float(values[k]) for k in ('yaw','pitch','fov')]+[values['exposureMode'],float(values['ev'])]==view
+    assert initial['labels']['height']==f'{state[2]:.2f}°'
+    assert initial['labels']['aod']==f'{state[0]:.4f}'
+    # Independently derive the 4x2 interpolation stencil, not via app.resolve().
+    manifest=json.loads((Path(__file__).parents[2]/'web/demo/manifest.json').read_text())
+    ih=min(np.searchsorted(manifest['heights'],state[2],side='right')-1,len(manifest['heights'])-2)
+    ia=min(np.searchsorted(manifest['aods'],state[0],side='right')-1,len(manifest['aods'])-2)
+    start=max(0,min(len(manifest['aods'])-4,ia-1))
+    expected={s['file'] for s in manifest['scenes'] if s['state'][0] in manifest['aods'][start:start+4]
+              and s['state'][1]==state[1] and s['state'][2] in manifest['heights'][ih:ih+2]}
+    assert result['firstFiles'][0]=='manifest.json'
+    assert len(result['firstFiles'])==9 and set(result['firstFiles'][1:])==expected
+
+
+@pytest.mark.parametrize('query',[
+    '?h=-6.1&aod=.30001&du=1&yaw=-181&pitch=-21&fov=29&exposureMode=other&ev=-4.1',
+    '?height=90.1&aod=-.01&ozone=300.0&yaw=181&pitch=91&fov=121&exposureMode=AUTO&ev=4.1',
+    '?h=&aod=%20&du=&yaw=NaN&pitch=Infinity&fov=0x64&exposureMode=&ev=1oops',
+    '?h=oops&height=-2&du=300x&ozone=0&aod=1e309&yaw=--1&pitch=%2012&fov=100%20&ev=NaN',
+])
+def test_invalid_url_fields_keep_defaults(run_demo_url,query):
+    initial=run_demo_url(query)['initial']
+    assert initial['active']['state']==[.05,300,3]
+    assert initial['values']==dict(height='3',aod='0.05',ozone='300',yaw='0',pitch='12',
+                                   fov='100',exposureMode='auto',ev='0')
+
+
+def test_invalid_url_field_does_not_discard_valid_ones(run_demo_url):
+    initial=run_demo_url('?h=invalid&aod=.1&du=0&pitch=30')['initial']
+    assert initial['active']['state']==[.1,0,3]
+    assert initial['values']['pitch']=='30'
+
+
+@pytest.mark.parametrize('query,allowed',[
+    ('',False),('?from=wonderloom',True),('?from=https://evil.example',False),
+    ('?from=other',False),('?from=Wonderloom',False),('?from=wonderloom%20',False),
+    ('?from=other&from=wonderloom',False),
+])
+def test_return_link_strict_allowlist(run_demo_url,query,allowed):
+    initial=run_demo_url(query)['initial']
+    assert bool(initial['link']) is allowed
+    if allowed:assert initial['link']['href']=='https://wonderloom.space/projects/cerulea/'
+    text=(Path(__file__).parents[2]/'web/demo/index.html').read_text()
+    assert '>← Wonderloom</a>' in text
+
+
+def test_debounced_url_sync_preserves_origin_and_history_state(run_demo_url):
+    actions=[{'id':k,'value':v} for k,v in [('height',-2),('aod',.1),('ozone',0),
+             ('yaw',90),('pitch',30),('fov',75),('exposureMode','fixed'),('ev',1.5)]]
+    result=run_demo_url('?from=wonderloom&height=3&unused=x',actions)
+    assert result['beforeFlush']['replacements']==[]
+    final=result['final']
+    assert final['search']=='?h=-2&aod=0.1&du=0&yaw=90&pitch=30&fov=75&exposureMode=fixed&ev=1.5&from=wonderloom'
+    assert len(final['replacements'])==1
+    assert final['replacements'][0]['state']=={'retained':True}
+    assert final['replacements'][0]['url'].endswith(final['search']+'#about')
+
+
+@pytest.mark.parametrize('origin',['','?from=wonderloom','?from=https://evil.example'])
+def test_url_sync_cleans_defaults_and_untrusted_origin(run_demo_url,origin):
+    result=run_demo_url(origin,[{'id':'yaw','value':90},{'flush':True},{'id':'yaw','value':0}])
+    assert result['final']['search']==('?from=wonderloom' if origin=='?from=wonderloom' else '')
+    assert len(result['final']['replacements'])==2
+
+
+@pytest.mark.parametrize('actions,search',[
+    ([{'id':'sky','type':'wheel','event':{'deltaY':100}}],'?fov=103'),
+    ([{'id':'sky','type':'keydown','event':{'key':'ArrowRight'}}],'?yaw=3'),
+    ([{'id':'sky','type':'pointerdown','event':{'clientX':0,'clientY':0}},
+      {'id':'sky','type':'pointermove','event':{'clientX':100,'clientY':20}},
+      {'id':'sky','type':'pointerup'}],'?yaw=-15&pitch=15'),
+    ([{'id':'faceSun','type':'click'}],'?pitch=3'),
+    ([{'id':'ev','value':2},{'dispose':True}],''),
+])
+def test_view_interactions_sync_and_dispose_cancels_timer(run_demo_url,actions,search):
+    assert run_demo_url(actions=actions)['final']['search']==search
 
 
 def test_resume_requires_exact_identity_and_reuses_verified_entity(tmp_path,monkeypatch):
