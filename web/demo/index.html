@@ -24,7 +24,7 @@
     <div class="hud-top">
       <div class="hud-pill" id="hudPill" aria-live="polite">
         <span class="hud-dot" aria-hidden="true"></span>
-        <span id="hudOrientation">太阳 5.0° · 面向太阳 0° · 仰角 16°</span>
+        <span id="hudOrientation">太阳 −1.0° · 相对太阳 +40° · 仰角 18°</span>
       </div>
       <div class="compare-badge" id="compareBadge" hidden></div>
     </div>
@@ -69,8 +69,8 @@
 
   <div class="controls">
     <div class="control">
-      <label for="height">太阳高度 <output id="heightValue">5.00°</output></label>
-      <input id="height" type="range" min="-6" max="90" step="any" value="5">
+      <label for="height">太阳高度 <output id="heightValue">-1.00°</output></label>
+      <input id="height" type="range" min="-6" max="90" step="any" value="-1">
       <div class="endpoints"><span>−6° 民用暮光结束</span><span>0° 日出日落</span><span>90° 天顶</span></div>
     </div>
     <div class="control">
@@ -91,9 +91,9 @@
   <div class="insight-box" id="insightBox" aria-live="polite">
     <div class="insight-head">
       <span class="insight-kicker">此刻你看到的是什么</span>
-      <span class="insight-tag" id="insightTag">黄金时刻</span>
+      <span class="insight-tag" id="insightTag">日落暮光</span>
     </div>
-    <p id="insightText">太阳刚升离地平线，阳光斜穿厚层大气，短波蓝光在长路径中先被散射衰减，地平线附近留下温暖金橙余晖，而较高处仍由分子瑞利散射呈现清澈蓝天。</p>
+    <p id="insightText">太阳刚落到地平线以下 1.0°，侧向望去同时看见地平线上的红橙晚霞与高空深邃的暮光蓝——按住「无臭氧」对比，能立刻看见臭氧 Chappuis 吸收带如何造就高空这片蓝色。</p>
   </div>
 
   <details class="spectrum-panel" id="spectrumPanel" hidden>
@@ -107,8 +107,8 @@
   <details class="view-settings">
     <summary>视角与曝光 <span>拖动天空转向，滚轮缩放，方向键微调</span></summary>
     <div class="settings-grid">
-      <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">0°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="0"></div>
-      <div class="control"><label for="pitch">仰角 <output id="pitchValue">16°</output></label><input id="pitch" type="range" min="-20" max="90" step="any" value="16"></div>
+      <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">40°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="40"></div>
+      <div class="control"><label for="pitch">仰角 <output id="pitchValue">18°</output></label><input id="pitch" type="range" min="-20" max="90" step="any" value="18"></div>
       <div class="control"><label for="fov">水平视野 <output id="fovValue">88°</output></label><input id="fov" type="range" min="30" max="120" step="any" value="88"></div>
       <div class="control"><label for="exposureMode">曝光方式</label><select id="exposureMode"><option value="auto">场景自动（不随视角变化）</option><option value="fixed">固定基准（倍率 1）</option></select></div>
       <div class="control"><label for="ev">曝光补偿 <output id="evValue">0.0 EV</output></label><input id="ev" type="range" min="-4" max="4" step="any" value="0"></div>

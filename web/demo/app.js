@@ -270,17 +270,20 @@ function renderReticle(){
     },txt));
     svg.appendChild(g);
   }else{
-    // Off-screen directional edge chip pointing toward the sun
+    // Off-screen directional edge chip pointing toward the sun, padded clear of HUD/buttons
     let dx=sp.px, dy=-sp.py;
     if(Math.hypot(dx,dy)<1e-3){dx=yaw>0?-1:1;dy=0;}
     const len=Math.hypot(dx,dy)||1;
     dx/=len; dy/=len;
-    const padX=74, padY=56;
-    const maxTx=Math.abs(dx)>1e-4?(w/2-padX)/Math.abs(dx):1e9;
-    const maxTy=Math.abs(dy)>1e-4?(h/2-padY)/Math.abs(dy):1e9;
+    const padX=78, topPad=68, bottomPad=74;
+    const cx=w/2, cy=(topPad+(h-bottomPad))/2;
+    const halfW=Math.max(40,w/2-padX), halfH=Math.max(40,(h-topPad-bottomPad)/2);
+    const maxTx=Math.abs(dx)>1e-4?halfW/Math.abs(dx):1e9;
+    const maxTy=Math.abs(dy)>1e-4?halfH/Math.abs(dy):1e9;
     const scale=Math.min(maxTx,maxTy);
-    const ex=Math.max(padX,Math.min(w-padX,w/2+dx*scale));
-    const ey=Math.max(padY,Math.min(h-padY,h/2+dy*scale));
+    let ex=Math.max(padX,Math.min(w-padX,cx+dx*scale));
+    let ey=Math.max(topPad,Math.min(h-bottomPad,cy+dy*scale));
+    if(ey<76 && ex<340)ey=76;
     const angle=Math.atan2(dy,dx)*180/Math.PI;
 
     const g=svgEl('g',{transform:`translate(${ex.toFixed(1)},${ey.toFixed(1)})`});
