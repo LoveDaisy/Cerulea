@@ -30,7 +30,7 @@ let fromWonderloom=false,urlTimer;
 function dismissCaption(){
   if(captionDismissed)return;
   captionDismissed=true;
-  $('viewCaption')?.classList.add('is-dismissed');
+  $('viewCaption')?.classList?.add('is-dismissed');
 }
 
 function restoreURL(){
@@ -143,6 +143,7 @@ function updateInsight(h,aod,du,yaw,pitch){
 }
 
 function updatePresetHighlight(){
+  if(typeof document.querySelectorAll!=='function')return;
   const cur={
     h:Number($('height').value), aod:Number($('aod').value), du:Number($('ozone').value),
     yaw:Number($('yaw').value), pitch:Number($('pitch').value),
@@ -152,7 +153,7 @@ function updatePresetHighlight(){
     if(!p)return;
     const match=Math.abs(cur.h-p.h)<0.25 && Math.abs(cur.aod-p.aod)<0.008 && cur.du===p.du
       && Math.abs(cur.yaw-p.yaw)<4 && Math.abs(cur.pitch-p.pitch)<4;
-    btn.classList.toggle('is-active',match);
+    btn.classList?.toggle('is-active',match);
   });
 }
 
@@ -195,8 +196,8 @@ function svgEl(tag,attrs,text){
 
 function renderReticle(){
   const svg=$('skyReticle');
-  if(!svg)return;
-  svg.classList.toggle('is-hidden',!reticleVisible);
+  if(!svg||typeof document.createElementNS!=='function')return;
+  svg.classList?.toggle('is-hidden',!reticleVisible);
   if(!reticleVisible)return;
   const w=canvas.clientWidth, h=canvas.clientHeight;
   if(w<40||h<40)return;
@@ -249,10 +250,11 @@ function renderReticle(){
         stroke,'stroke-width':1.2,opacity:0.85,
       }));
     }
+    const labelX=Math.max(82,Math.min(w-82,sp.x));
     const labelY=sp.y<46?sp.y+33:sp.y-24;
     const sunLabel=below?`太阳（地平线下 ${Math.abs(sunH).toFixed(1)}°）`:`太阳 ${sunH.toFixed(1)}°`;
     g.appendChild(svgEl('text',{
-      x:sp.x.toFixed(1),y:labelY.toFixed(1),
+      x:labelX.toFixed(1),y:labelY.toFixed(1),
       fill:'#ffffff','font-size':11.5,'text-anchor':'middle',
       style:'paint-order:stroke;stroke:rgba(15,23,42,0.75);stroke-width:3.2px;stroke-linejoin:round',
     },sunLabel));
@@ -560,6 +562,7 @@ function renderSpectrumData(wl,current,compare=null,meta=''){
 }
 
 function querySpectrumSampler(sampler,params){
+  if(sampler&&typeof sampler.query==='function')return sampler.query(sampler.lut,params);
   const fn=typeof sampler==='function'?sampler:(sampler.sample??sampler.sampleSpectrum??sampler.getSpectrum);
   if(typeof fn!=='function')return null;
   if(fn.length<=1)return fn.call(sampler,params);
@@ -592,7 +595,10 @@ async function initOptionalSpectra(){
   try{
     const mod=await import('./spectra.js');
     let sampler=null;
-    if(typeof mod.loadSpectra==='function')sampler=await mod.loadSpectra('./spectra.json');
+    if(typeof mod.loadSpectra==='function'&&typeof mod.querySpectrum==='function'){
+      const lut=await mod.loadSpectra();
+      sampler={lut,query:mod.querySpectrum,wavelengths:lut.wavelengths};
+    }else if(typeof mod.loadSpectra==='function')sampler=await mod.loadSpectra();
     else if(typeof mod.createSpectrumSampler==='function')sampler=await mod.createSpectrumSampler();
     else if(mod.SpectrumLUT&&typeof mod.SpectrumLUT.load==='function')sampler=await mod.SpectrumLUT.load();
     else if(typeof mod.sampleSpectrum==='function'||typeof mod.sample==='function'){
@@ -607,7 +613,7 @@ async function initOptionalSpectra(){
       if(panel){panel.hidden=false;panel.open=true;}
       updateSpectrumPlot();
     }
-  }catch{/* optional spectra.js not merged yet; panel stays cleanly hidden */}
+  }catch{/* optional spectra.js not available; panel stays cleanly hidden */}
 }
 
 // ---------------------------------------------------------------------------
@@ -714,7 +720,9 @@ on($('fullscreen'),'click',()=>{
 on(document,'fullscreenchange',resize);
 
 // Presets & hold-to-compare
-document.querySelectorAll('.preset-btn').forEach(btn=>on(btn,'click',()=>applyPreset(btn.dataset.preset)));
+if(typeof document.querySelectorAll==='function'){
+  document.querySelectorAll('.preset-btn').forEach(btn=>on(btn,'click',()=>applyPreset(btn.dataset.preset)));
+}
 bindHoldButton('holdOzone','ozone');
 bindHoldButton('holdAerosol','aod');
 on($('spectrumPanel'),'toggle',()=>{if($('spectrumPanel').open)updateSpectrumPlot();});

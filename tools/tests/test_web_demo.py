@@ -335,9 +335,9 @@ def run_demo_url():
 
 
 @pytest.mark.parametrize('query,state,view',[
-    ('',[.05,300,3],[0,12,100,'auto',0]),
-    ('?h=-3&yaw=180&pitch=8&aod=0.05&du=300',[.05,300,-3],[180,8,100,'auto',0]),
-    ('?h=-2&yaw=90&pitch=30&du=0',[.05,0,-2],[90,30,100,'auto',0]),
+    ('',[.05,300,-1],[32,18,88,'auto',0]),
+    ('?h=-3&yaw=180&pitch=8&aod=0.05&du=300',[.05,300,-3],[180,8,88,'auto',0]),
+    ('?h=-2&yaw=90&pitch=30&du=0',[.05,0,-2],[90,30,88,'auto',0]),
     ('?h=-6&aod=0&du=0&yaw=-180&pitch=-20&fov=30&exposureMode=fixed&ev=-4',
      [0,0,-6],[-180,-20,30,'fixed',-4]),
     ('?height=90&aod=0.3&ozone=300&yaw=180&pitch=90&fov=120&ev=4',
@@ -374,14 +374,14 @@ def test_url_startup_state_and_first_fetch(run_demo_url,query,state,view):
 ])
 def test_invalid_url_fields_keep_defaults(run_demo_url,query):
     initial=run_demo_url(query)['initial']
-    assert initial['active']['state']==[.05,300,3]
-    assert initial['values']==dict(height='3',aod='0.05',ozone='300',yaw='0',pitch='12',
-                                   fov='100',exposureMode='auto',ev='0')
+    assert initial['active']['state']==[.05,300,-1]
+    assert initial['values']==dict(height='-1',aod='0.05',ozone='300',yaw='32',pitch='18',
+                                   fov='88',exposureMode='auto',ev='0')
 
 
 def test_invalid_url_field_does_not_discard_valid_ones(run_demo_url):
     initial=run_demo_url('?h=invalid&aod=.1&du=0&pitch=30')['initial']
-    assert initial['active']['state']==[.1,0,3]
+    assert initial['active']['state']==[.1,0,-1]
     assert initial['values']['pitch']=='30'
 
 
@@ -412,18 +412,18 @@ def test_debounced_url_sync_preserves_origin_and_history_state(run_demo_url):
 
 @pytest.mark.parametrize('origin',['','?from=wonderloom','?from=https://evil.example'])
 def test_url_sync_cleans_defaults_and_untrusted_origin(run_demo_url,origin):
-    result=run_demo_url(origin,[{'id':'yaw','value':90},{'flush':True},{'id':'yaw','value':0}])
+    result=run_demo_url(origin,[{'id':'yaw','value':90},{'flush':True},{'id':'yaw','value':32}])
     assert result['final']['search']==('?from=wonderloom' if origin=='?from=wonderloom' else '')
     assert len(result['final']['replacements'])==2
 
 
 @pytest.mark.parametrize('actions,search',[
-    ([{'id':'sky','type':'wheel','event':{'deltaY':100}}],'?fov=103'),
-    ([{'id':'sky','type':'keydown','event':{'key':'ArrowRight'}}],'?yaw=3'),
+    ([{'id':'sky','type':'wheel','event':{'deltaY':100}}],'?fov=91'),
+    ([{'id':'sky','type':'keydown','event':{'key':'ArrowRight'}}],'?yaw=35'),
     ([{'id':'sky','type':'pointerdown','event':{'clientX':0,'clientY':0}},
       {'id':'sky','type':'pointermove','event':{'clientX':100,'clientY':20}},
-      {'id':'sky','type':'pointerup'}],'?yaw=-15&pitch=15'),
-    ([{'id':'faceSun','type':'click'}],'?pitch=3'),
+      {'id':'sky','type':'pointerup'}],'?yaw=17&pitch=21'),
+    ([{'id':'faceSun','type':'click'}],'?yaw=0&pitch=10'),
     ([{'id':'ev','value':2},{'dispose':True}],''),
 ])
 def test_view_interactions_sync_and_dispose_cancels_timer(run_demo_url,actions,search):

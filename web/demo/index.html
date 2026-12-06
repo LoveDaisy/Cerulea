@@ -10,7 +10,7 @@
 <body>
 <header>
   <a class="wordmark" href="./" aria-label="Cerulea 天空取景器首页">Cerulea<span>天空取景器</span></a>
-  <template id="wonderloomReturn"><a class="return-link" href="https://wonderloom.space/projects/cerulea/">← 返回 Wonderloom</a></template>
+  <template id="wonderloomReturn"><a class="return-link" href="https://wonderloom.space/projects/cerulea/">← Wonderloom</a></template>
   <nav class="top-nav" aria-label="页面导航">
     <a href="#about">这片天空从何而来</a>
     <a href="guide.html">方法与边界</a>
@@ -24,7 +24,7 @@
     <div class="hud-top">
       <div class="hud-pill" id="hudPill" aria-live="polite">
         <span class="hud-dot" aria-hidden="true"></span>
-        <span id="hudOrientation">太阳 −1.0° · 相对太阳 +40° · 仰角 18°</span>
+        <span id="hudOrientation">太阳 −1.0° · 相对太阳 +32° · 仰角 18°</span>
       </div>
       <div class="compare-badge" id="compareBadge" hidden></div>
     </div>
@@ -107,7 +107,7 @@
   <details class="view-settings">
     <summary>视角与曝光 <span>拖动天空转向，滚轮缩放，方向键微调</span></summary>
     <div class="settings-grid">
-      <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">40°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="40"></div>
+      <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">32°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="32"></div>
       <div class="control"><label for="pitch">仰角 <output id="pitchValue">18°</output></label><input id="pitch" type="range" min="-20" max="90" step="any" value="18"></div>
       <div class="control"><label for="fov">水平视野 <output id="fovValue">88°</output></label><input id="fov" type="range" min="30" max="120" step="any" value="88"></div>
       <div class="control"><label for="exposureMode">曝光方式</label><select id="exposureMode"><option value="auto">场景自动（不随视角变化）</option><option value="fixed">固定基准（倍率 1）</option></select></div>
