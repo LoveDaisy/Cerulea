@@ -2,8 +2,8 @@
   "files": [
     {
       "file": "app.js",
-      "bytes": 19038,
-      "sha256": "c2448afecdf143628d8f0e01051a2865594c4976b5f22e75e29e4a7714bb31a2"
+      "bytes": 41693,
+      "sha256": "ef4bf8a2092e746815909e7e35a38a33b3168a1255aadf010b2510311db592cf"
     },
     {
       "file": "assets/a0-du0-h-0.5.bin",
@@ -3517,13 +3517,13 @@
     },
     {
       "file": "guide.html",
-      "bytes": 4116,
-      "sha256": "94a5f24a5ae86b9b889c3d6dd19c096e5b33015362f894ccc192dfc57c0a7a32"
+      "bytes": 5278,
+      "sha256": "cfce6d7356fb3d8a53020b34e578dc8247498f8aa2610a015e073742c981018f"
     },
     {
       "file": "index.html",
-      "bytes": 5565,
-      "sha256": "6000e1ddf016d5188bd22593644e3bbf637e8330c63037f5951b60066f76521c"
+      "bytes": 9297,
+      "sha256": "688f5a748efa214052c6d8a1def5a94d0725fdd700442b88c6d45014d1556252"
     },
     {
       "file": "integrity.js",
@@ -3541,11 +3541,27 @@
       "sha256": "b07e9d61e8c43cea277abe3b1c4b5761be9b70e60f002d4f004c090d8013dac0"
     },
     {
+      "file": "spectra.bin",
+      "bytes": 233484,
+      "sha256": "73e785223f69b96cb2aa10f00f3ed99ffecb0ef1349acf950eed2810b09e57ee"
+    },
+    {
+      "file": "spectra.js",
+      "bytes": 7584,
+      "sha256": "d6ac54c64d45e0b1a0df89373626f47acac3ce972db9eda6a73999d17f3b055e"
+    },
+    {
+      "file": "spectra.json",
+      "bytes": 2796,
+      "sha256": "33d02344444573364a8832d00474c7ee903028a1fa49de6228453ab6b58bdb72"
+    },
+    {
       "file": "style.css",
-      "bytes": 5060,
-      "sha256": "f4c737ae19d32e38e0de1c2ab570cf9b0b7483ec18607420b03c7b7a0bfc544c"
+      "bytes": 12058,
+      "sha256": "23de4905769fd9d47f3d3b8baf780cd14d277af6d5aed0d9c9e0ce8459b49630"
     }
   ],
-  "total_bytes": 4457690,
-  "note": "Inventory itself excluded; guide is optional reading, all other files are runtime dependencies."
+  "total_bytes": 4736101,
+  "note": "Inventory itself excluded; guide and directional spectra are optional. Existing XYZ runtime dependencies are unchanged.",
+  "file_count": 712
 }

@@ -1,1 +1,58 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cerulea 方法与边界</title><link rel="stylesheet" href="style.css"></head><body><header><a class="wordmark" href="./">Cerulea<span>天空取景器</span></a><a href="./">返回天空</a></header><main style="max-width:860px;padding-bottom:60px"><h1>这片天空的计算与边界</h1><p>取景器使用 Cerulea 光谱天空颜色模拟器，不是摄影滤镜，也不是经验渐变天空。数据来自修复了观察视线积分的生产核心，采用 <code>hybrid-sos</code> 总场：球面一次散射加平面平行多次散射。参考与候选共享物理内核；参考只独立检验网页表示，不认证物理模型。</p><h2>固定了什么</h2><p>海平面、观察者 0 km，生产 clear 预设：HinterlandAerosol 大陆背景气溶胶、1.5 km 指数高度分布，地面反照率 0.1、地面气压 101325 Pa，默认垂直域至 200 km。Rayleigh / Mie / O₃ / NO₂ 与有限太阳源；折射开启。臭氧仅提供 0 与 300 DU 两种完整场景。清单记录实际有效积分设置。</p><h2>连续不等于直接求解</h2><p>浏览器重建总场 XYZ：世界角网格与太阳邻域角网格、log uint8 压缩、分区高度插值与 log-PCHIP AOD 插值。节点为 41 波长求解，利用太阳谱归一的三次传递在 81 点上积分 CIE。独立参考直接在不同方向用 81 波长求解，不读候选资产。</p><p>暮光、太阳邻域与近地平线仍有可见局部残差，尤其在高曝光。P95 不是峰值，也不是审美接受。项目的六项物理校验仍有 3 项 FAIL；相关模型近似不会因网页运行成功而消失。作者视觉终验已于 2026-11-18 通过；首次公网托管实测不由这个页面代签。</p><h2>颜色与曝光</h2><p>不做色适应，XYZ 转线性 sRGB，按亮度保色度 ACES，再 sRGB 编码。高亮与超色域会裁切。场景自动曝光使用固定世界网格第 99 百分位亮度的插值基准，不随相机视角变化；固定基准使用倍率 1。EV 每加 1，输入亮度乘 2；范围 −4 至 +4。</p><h2>没有绘制的部分</h2><p>直射太阳盘、地景、云、深暮光 Monte Carlo、高站与其他气溶胶都不在此页。模型内部有限太阳盘的照明与屏幕画太阳盘是两件事。太阳输入为折射前几何高度，相对太阳方位 0° 面向太阳，±180° 背向太阳；太阳在天顶时方位退化，不代表新物理结构。</p><h2>源码中的解读入口</h2><p>仓库文档 <code>docs/physics/MAINLINE.zh.md</code> 提供读者主线，<code>docs/STATUS.md</code> 列出现行物理验证边界，<code>docs/physics/SINGLE_VIEW_INTEGRATION.md</code> 给出本次积分修复与独立证据。网页生成与原始对照见 <code>docs/web/README.md</code> 和 <code>docs/web/VALIDATION.md</code>。这些是仓库相对路径，独立静态包不要求额外下载这些文档。</p><p>可在项目仓库继续阅读：<a href="https://github.com/LoveDaisy/Cerulea/blob/main/docs/physics/MAINLINE.zh.md" rel="noreferrer">物理模型主线</a>、<a href="https://github.com/LoveDaisy/Cerulea/blob/main/docs/STATUS.md" rel="noreferrer">当前物理验证边界</a>。这是用户主动打开的外部文档链接，不是网页运行依赖。</p><h2>设备验证不是桌面模拟</h2><p>需要支持 WebGL2 与 DecompressionStream(deflate) 的浏览器。HTTPS 或 localhost 使用原生 SHA-256；普通局域网 HTTP 使用仓内 SHA-256。缺少能力会显示错误，不用旧画面假装加载成功。</p><p>真机验收：在用户授权的静态托管通道打开此目录；检查两个臭氧状态、−6° 与 90°、AOD 0 与 0.3；快速反向拖动太阳与气溶胶；拖动天空、缩放、展开视角、EV ±4；后台再返回、旋转屏幕、重新进入页面。记录设备型号、系统、浏览器、冷／热网络条件及任何错误。没有可访问的授权通道时，不代表已经测过真手机。</p><p><a href="./">返回取景器</a></p></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerulea 方法、校验边界与技术说明</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="wordmark" href="./">Cerulea<span>天空取景器</span></a>
+  <nav class="top-nav"><a href="./">← 返回天空取景器</a></nav>
+</header>
+<main style="max-width:860px;padding-bottom:64px">
+  <h1>这片天空的计算方法与技术边界</h1>
+  <p>Cerulea 天空取景器基于项目物理辐射传输核心求解，不是摄影滤镜，也不是经验渐变天空。数据来自修复观察视线积分后的生产核心，采用 <code>hybrid-sos</code> 总场：球面单次散射叠加平面平行多次散射。离线参考与网页候选共享同一物理内核；参考只独立检验网页重建表示，不替代物理模型认证。</p>
+
+  <h2>固定了哪些大气条件</h2>
+  <p>海平面、观察者海拔 0 km，生产 <code>clear</code> 预设：<code>HinterlandAerosol</code> 大陆背景气溶胶、1.5 km 指数标高分布，地面反照率 0.1、地面气压 101325 Pa，垂直域至 200 km。包含 Rayleigh / Mie / O₃ / NO₂ 与有限太阳盘光源，开启大气折射。臭氧仅提供 0 与 300 DU 两组完整场景，不代表连续臭氧插值模型。数据清单（<code>manifest.json</code>）记录实际有效积分配置。</p>
+
+  <h2>连续重建不等于实时直接求解</h2>
+  <p>浏览器端重建总场 XYZ：采用世界角网格 + 太阳邻域角网格、log uint8 压缩编码、分区太阳高度插值与 log-PCHIP 气溶胶插值。各网格节点按 41 个可见光波长求解，利用太阳谱归一的三次传递在 81 点上积分 CIE 1931 色彩匹配函数。</p>
+  <p>暮光、太阳邻域与近地平线处仍保留可见的局部插值残差（尤其在高曝光补偿下）。P95 指标不是峰值，也不是审美接受。项目的六项物理校验中仍有 3 项 FAIL；相关物理近似不会因网页交互流畅而消失。作者视觉终验已于 2026-11-18 确认；视觉确认不替代物理精度认证。</p>
+
+  <h2>颜色映射与曝光机制</h2>
+  <p>不做色适应（保留客观物理色度）：XYZ 转为线性 sRGB，按亮度保色度应用 ACES 色调映射，再做 sRGB 伽马编码。高亮与超色域区域会裁切。场景自动曝光使用固定世界网格第 99 百分位亮度的插值基准，不随相机视角转动而跳变；固定基准模式使用倍率 1。曝光补偿 EV 每增加 1，输入亮度乘以 2（范围 −4 至 +4 EV）。</p>
+
+  <h2>刻意未绘制的部分</h2>
+  <p>直射太阳盘、地景、云层、高海拔站点、深暮光 Monte Carlo 多次散射与其他气溶胶类型均不在此页呈现。模型内部有限太阳盘对大气的照明与画面上是否画出一颗白色圆盘是两件事；需要定位太阳时可开启视图中的「方向与太阳标」。太阳高度为折射前几何输入，相对太阳方位 0° 面向太阳、±180° 背向太阳；太阳在天顶（90°）时方位角退化。</p>
+
+  <h2>数据身份与版本校验</h2>
+  <p id="guideDataInfo">正在读取当前静态包清单…</p>
+
+  <h2>仓库文档与源码入口</h2>
+  <p>仓库内文档 <code>docs/physics/MAINLINE.zh.md</code> 提供物理主线导读，<code>docs/STATUS.md</code> 列出现行物理验证边界，<code>docs/physics/SINGLE_VIEW_INTEGRATION.md</code> 记录观察视线积分修复与独立证据。网页资产构建与对照方法见 <code>docs/web/README.md</code> 与 <code>docs/web/VALIDATION.md</code>。</p>
+  <p>可在 GitHub 仓库继续阅读：<a href="https://github.com/LoveDaisy/Cerulea/blob/main/docs/physics/MAINLINE.zh.md" rel="noreferrer">物理模型主线</a>、<a href="https://github.com/LoveDaisy/Cerulea/blob/main/docs/STATUS.md" rel="noreferrer">当前物理验证边界</a>。</p>
+
+  <h2>浏览器能力与真机检查建议</h2>
+  <p>取景器需要支持 WebGL2 与原生 <code>DecompressionStream('deflate')</code> 的现代浏览器。HTTPS 或 localhost 优先使用 Web Crypto 原生 SHA-256；普通局域网 HTTP 环境自动回退仓内纯 JS SHA-256 实现。缺少能力时会明确提示错误，不会用旧画面伪装加载成功。</p>
+  <p>真机验收建议检查：0 / 300 DU 两种臭氧状态、太阳 −6° 与 90°、AOD 0 与 0.3；快速反向拖动滑块与按住对比按钮；拖动天空、缩放、展开视角面板、EV ±4；切换后台返回与横竖屏旋转。</p>
+
+  <p><a href="./">← 返回天空取景器</a></p>
+</main>
+<script type="module">
+(async()=>{
+  const el=document.getElementById('guideDataInfo');
+  try{
+    const r=await fetch('manifest.json',{cache:'no-store'});
+    if(!r.ok)throw Error(`HTTP ${r.status}`);
+    const m=await r.json();
+    const mb=(m.scenes.reduce((s,row)=>s+row.bytes,0)/1e6).toFixed(2);
+    el.textContent=`数据格式：${m.format}；核心 SHA-256 前缀：${m.source.core_sha256.slice(0,16)}；物理基线提交：${m.source.physics_baseline.slice(0,12)}；共 ${m.scenes.length} 组求解场景，压缩资产总计 ${mb} MB。`;
+  }catch(e){
+    el.textContent=`未能读取清单摘要（${e.message}）。`;
+  }
+})();
+</script>
+</body>
+</html>

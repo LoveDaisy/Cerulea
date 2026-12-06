@@ -2,35 +2,138 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="description" content="从太阳光谱与大气散射出发，连续探索天空的颜色。离线预计算、浏览器现场重建。">
+<meta name="color-scheme" content="light"><meta name="description" content="从太阳光谱与大气散射出发，连续探索天空的颜色。离线物理求解、浏览器实时重建。">
 <title>Cerulea 天空取景器</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23243b68' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23bad5ec' d='M0 20Q16 6 32 20v12H0z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 </head>
 <body>
-<header><a class="wordmark" href="./" aria-label="Cerulea 天空取景器首页">Cerulea<span>天空取景器</span></a><template id="wonderloomReturn"><a class="return-link" href="https://wonderloom.space/projects/cerulea/">← Wonderloom</a></template><a href="#about">这片天空从何而来</a></header>
+<header>
+  <a class="wordmark" href="./" aria-label="Cerulea 天空取景器首页">Cerulea<span>天空取景器</span></a>
+  <template id="wonderloomReturn"><a class="return-link" href="https://wonderloom.space/projects/cerulea/">← Wonderloom</a></template>
+  <nav class="top-nav" aria-label="页面导航">
+    <a href="#about">这片天空从何而来</a>
+    <a href="guide.html">方法与边界</a>
+  </nav>
+</header>
 <main>
 <section class="viewer" aria-label="交互天空">
-  <div class="sky-frame"><canvas id="sky" tabindex="0" aria-label="天空视图，拖动或使用方向键改变视角，加减键缩放"></canvas>
-    <div class="view-caption"><h1>光穿过大气，<br>成为天空的颜色。</h1><p id="rendered">正在准备天空，尚未呈现</p></div>
-    <div class="view-tools"><button id="faceSun" type="button">面向太阳方向</button><button id="fullscreen" type="button">全屏</button></div>
-    <span class="horizon-note">地平线以下不绘制地景</span>
+  <div class="sky-frame" id="skyFrame">
+    <canvas id="sky" tabindex="0" aria-label="天空视图，拖动或使用方向键改变视角，滚轮或加减键缩放"></canvas>
+    <svg id="skyReticle" class="sky-reticle" aria-hidden="true"></svg>
+    <div class="hud-top">
+      <div class="hud-pill" id="hudPill" aria-live="polite">
+        <span class="hud-dot" aria-hidden="true"></span>
+        <span id="hudOrientation">太阳 −1.0° · 相对太阳 +32° · 仰角 18°</span>
+      </div>
+      <div class="compare-badge" id="compareBadge" hidden></div>
+    </div>
+    <div class="view-caption" id="viewCaption">
+      <h1>光穿过大气，<br>成为天空的颜色。</h1>
+      <p id="rendered">正在准备天空，尚未呈现</p>
+    </div>
+    <div class="view-tools" role="toolbar" aria-label="快捷视角">
+      <button id="faceSun" type="button" title="转向太阳方位">面向太阳</button>
+      <button id="faceAntiSun" type="button" title="背向太阳，暮光时可看地影与维纳斯带">背向太阳</button>
+      <button id="faceZenith" type="button" title="仰望头顶天空">仰望天顶</button>
+      <button id="toggleReticle" type="button" aria-pressed="true" title="显示或隐藏方位刻度与太阳位置标">方向与太阳标</button>
+      <button id="fullscreen" type="button" title="全屏查看">全屏</button>
+    </div>
+    <span class="horizon-note">地平线以下为暗底，不绘制地景</span>
   </div>
-  <div class="status-line"><p id="status" role="status" aria-live="polite">正在读取天空数据…</p><button id="retry" type="button" hidden>重试加载</button></div>
+
+  <div class="status-line">
+    <p id="status" role="status" aria-live="polite">正在读取天空数据…</p>
+    <button id="retry" type="button" hidden>重试加载</button>
+  </div>
+
+  <div class="preset-bar" aria-label="精选天空现象与快速对比">
+    <div class="preset-group">
+      <span class="bar-label">精选现象</span>
+      <div class="preset-pills" id="presetPills" role="group" aria-label="预设场景">
+        <button type="button" class="preset-btn" data-preset="noon">正午蓝天</button>
+        <button type="button" class="preset-btn" data-preset="sunset">落日余晖</button>
+        <button type="button" class="preset-btn" data-preset="venus">地影与维纳斯带</button>
+        <button type="button" class="preset-btn" data-preset="bluehour">蓝调时刻（看臭氧）</button>
+        <button type="button" class="preset-btn" data-preset="haze">晴空变灰霾</button>
+      </div>
+    </div>
+    <div class="compare-group">
+      <span class="bar-label">瞬间对比</span>
+      <div class="compare-pills">
+        <button type="button" class="compare-btn" id="holdOzone" title="按住临时切换臭氧含量，松开立即恢复">按住对比：无臭氧</button>
+        <button type="button" class="compare-btn" id="holdAerosol" title="按住临时移除气溶胶，松开立即恢复">按住对比：无气溶胶</button>
+      </div>
+    </div>
+  </div>
+
   <div class="controls">
-    <div class="control"><label for="height">太阳高度 <output id="heightValue">3.00°</output></label><input id="height" type="range" min="-6" max="90" step="any" value="3"><div class="endpoints"><span>暮光 −6°</span><span>天顶 90°</span></div></div>
-    <div class="control"><label for="aod">气溶胶 <output id="aodValue">0.0500</output></label><input id="aod" type="range" min="0" max="0.3" step="any" value="0.05"><div class="endpoints"><span>洁净 0</span><span>AOD550 0.3</span></div></div>
-    <div class="control ozone"><label for="ozone">臭氧柱量</label><select id="ozone"><option value="300">有臭氧 · 300 DU</option><option value="0">无臭氧 · 0 DU</option></select><p>其余大气条件保持一致</p></div>
+    <div class="control">
+      <label for="height">太阳高度 <output id="heightValue">-1.00°</output></label>
+      <input id="height" type="range" min="-6" max="90" step="any" value="-1">
+      <div class="endpoints"><span>−6° 民用暮光结束</span><span>0° 日出日落</span><span>90° 天顶</span></div>
+    </div>
+    <div class="control">
+      <label for="aod">气溶胶（AOD550） <output id="aodValue">0.0500</output></label>
+      <input id="aod" type="range" min="0" max="0.3" step="any" value="0.05">
+      <div class="endpoints"><span>0 纯分子洁净</span><span>0.05 高原晴空</span><span>0.3 城市轻霾</span></div>
+    </div>
+    <div class="control ozone">
+      <label for="ozone">臭氧柱量</label>
+      <select id="ozone">
+        <option value="300">有臭氧 · 300 DU（典型大气）</option>
+        <option value="0">无臭氧 · 0 DU（对照实验）</option>
+      </select>
+      <p>其余大气条件完全一致，暮光时差异最明显</p>
+    </div>
   </div>
-  <details class="view-settings"><summary>视角与曝光 <span>拖动天空转向，滚轮缩放</span></summary><div class="settings-grid">
-    <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">0°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="0"></div>
-    <div class="control"><label for="pitch">仰角 <output id="pitchValue">12°</output></label><input id="pitch" type="range" min="-20" max="90" step="any" value="12"></div>
-    <div class="control"><label for="fov">水平视野 <output id="fovValue">100°</output></label><input id="fov" type="range" min="30" max="120" step="any" value="100"></div>
-    <div class="control"><label for="exposureMode">曝光方式</label><select id="exposureMode"><option value="auto">场景自动（不随视角变化）</option><option value="fixed">固定基准（倍率 1）</option></select></div>
-    <div class="control"><label for="ev">曝光补偿 <output id="evValue">0 EV</output></label><input id="ev" type="range" min="-4" max="4" step="any" value="0"></div>
-  </div><p class="hint">方位 0° 面向太阳，±180° 背向太阳。太阳高度是折射前的几何输入。自动曝光会使暮光显亮；切换固定基准可比较绝对亮度趋势。显示使用无色适应、保色度 ACES 与 sRGB。</p></details>
+
+  <div class="insight-box" id="insightBox" aria-live="polite">
+    <div class="insight-head">
+      <span class="insight-kicker">此刻你看到的是什么</span>
+      <span class="insight-tag" id="insightTag">日落暮光</span>
+    </div>
+    <p id="insightText">太阳刚落到地平线以下 1.0°，侧向望去同时看见地平线上的红橙晚霞与高空深邃的暮光蓝——按住「无臭氧」对比，能立刻看见臭氧 Chappuis 吸收带如何造就高空这片蓝色。</p>
+  </div>
+
+  <details class="spectrum-panel" id="spectrumPanel" hidden>
+    <summary>当前视线方向光谱 <span id="spectrumMeta">380–780 nm 可见光分布</span></summary>
+    <div class="spectrum-body">
+      <canvas id="spectrumCanvas" width="900" height="240" aria-label="当前视线方向的可见光光谱曲线"></canvas>
+      <p class="spectrum-caption" id="spectrumCaption">实线为当前视线方向光谱，虚线为切换臭氧后的对照曲线；淡紫区域标示 500–700 nm 臭氧 Chappuis 吸收带。</p>
+    </div>
+  </details>
+
+  <details class="view-settings">
+    <summary>视角与曝光 <span>拖动天空转向，滚轮缩放，方向键微调</span></summary>
+    <div class="settings-grid">
+      <div class="control"><label for="yaw">相对太阳方位 <output id="yawValue">32°</output></label><input id="yaw" type="range" min="-180" max="180" step="any" value="32"></div>
+      <div class="control"><label for="pitch">仰角 <output id="pitchValue">18°</output></label><input id="pitch" type="range" min="-20" max="90" step="any" value="18"></div>
+      <div class="control"><label for="fov">水平视野 <output id="fovValue">88°</output></label><input id="fov" type="range" min="30" max="120" step="any" value="88"></div>
+      <div class="control"><label for="exposureMode">曝光方式</label><select id="exposureMode"><option value="auto">场景自动（不随视角变化）</option><option value="fixed">固定基准（倍率 1）</option></select></div>
+      <div class="control"><label for="ev">曝光补偿 <output id="evValue">0.0 EV</output></label><input id="ev" type="range" min="-4" max="4" step="any" value="0"></div>
+    </div>
+    <p class="hint">方位 0° 面向太阳，±90° 侧向太阳，±180° 背向太阳。自动曝光可让暮光保持清晰可见；切到固定基准则能直接体会昼夜亮度跨越数个数量级的真实变化。</p>
+  </details>
 </section>
-<section id="about" class="about"><div><h2>不是天空照片。<br>也不是调好的渐变。</h2><p>太阳光谱进入大气后，被空气分子和气溶胶散射，也被臭氧吸收。这个取景器展示项目物理模型算出的总天空光，再将光谱转换为屏幕颜色。</p><p>大气预先求解，角度与参数在浏览器中连续重建。页面不运行 Python 服务，不需要下载光谱原始档案，也不依赖外部 CDN。</p></div><div class="boundaries"><h3>把边界留在画面旁</h3><p>当前是海平面、晴空大陆背景气溶胶，太阳 −6° 至 90°，AOD550 为 0 至 0.3。臭氧只切换 0 / 300 DU，不代表连续臭氧模型。</p><p>一次散射使用球面几何与有限太阳源；多次散射为平面平行 SOS 近似。模型已有物理校验仍存在不通过项。紧凑编码与重建在暮光、近地平线和太阳邻域留有局部误差；本页不是精度认证。观感已由作者视觉终验确认（2026-11-18），这不替代精度认证。</p><p>有限太阳盘参与照明，但画面<strong>不绘制直射太阳盘</strong>。不包含地景、云、高站、深暮光 Monte Carlo 或其他气溶胶。黑暗下半球不是模拟出的地面。</p><p><a href="guide.html">方法、验证边界与设备检查</a></p><p id="dataInfo" class="data-info">数据身份将在清单加载后显示。</p></div></section>
-</main><footer><span>Cerulea · 光谱天空颜色模拟</span><span>浏览器 WebGL2 / 原生 deflate 解压</span></footer>
-<noscript><p>此取景器需要 JavaScript、WebGL2 和 DecompressionStream。请启用 JavaScript，或阅读项目方法说明。</p></noscript>
+
+<section id="about" class="about">
+  <div>
+    <h2>不是照片，<br>也不是渐变滤镜。</h2>
+    <p>这片天空的每一个像素，都来自太阳光穿过地球大气的物理计算：阳光先被空气分子与气溶胶颗粒散射，再经过平流层臭氧的选择性吸收，最终把完整可见光光谱积分为人眼色彩并映射到屏幕。</p>
+    <p>大气辐射传输预先在离线物理求解器中完成，你在浏览器里拖动太阳、增减气溶胶或开关臭氧时，WebGL2 会实时连续重建整片天空——不依赖云端算力，也不调用任何外部 CDN。</p>
+  </div>
+  <div class="boundaries">
+    <h3>这个模型算了什么、没算什么</h3>
+    <p><strong>已纳入计算：</strong>海平面观察者、太阳高度 −6° 至 90°、晴空大陆背景气溶胶（AOD550 0–0.3）、300 / 0 DU 臭氧对照、大气折射，以及球面一次散射与多次散射。</p>
+    <p><strong>刻意未绘制：</strong>画面不绘制刺眼的直射太阳盘（可打开右上「方向与太阳标」定位太阳方向）；不包含云层、山脉建筑地景（地平线以下统一为暗底），也不涵盖高海拔站点或深暮光 Monte Carlo 多次散射。</p>
+    <p>如果你关心背后的辐射传输方程、压缩插值误差与物理校验明细，请查阅 <a href="guide.html">方法、校验边界与技术说明</a>。</p>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Cerulea · 基于物理光谱的天空颜色模拟</span>
+  <span id="dataInfo">浏览器 WebGL2 / 原生 deflate 解压</span>
+</footer>
+<noscript><p class="noscript-note">此取景器需要 JavaScript、WebGL2 和 DecompressionStream。请启用 JavaScript，或阅读项目方法说明。</p></noscript>
 </body></html>
