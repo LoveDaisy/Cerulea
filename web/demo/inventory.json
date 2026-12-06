@@ -3541,11 +3541,26 @@
       "sha256": "b07e9d61e8c43cea277abe3b1c4b5761be9b70e60f002d4f004c090d8013dac0"
     },
     {
+      "file": "spectra.bin",
+      "bytes": 233484,
+      "sha256": "73e785223f69b96cb2aa10f00f3ed99ffecb0ef1349acf950eed2810b09e57ee"
+    },
+    {
+      "file": "spectra.js",
+      "bytes": 7584,
+      "sha256": "d6ac54c64d45e0b1a0df89373626f47acac3ce972db9eda6a73999d17f3b055e"
+    },
+    {
+      "file": "spectra.json",
+      "bytes": 2796,
+      "sha256": "33d02344444573364a8832d00474c7ee903028a1fa49de6228453ab6b58bdb72"
+    },
+    {
       "file": "style.css",
       "bytes": 5060,
       "sha256": "f4c737ae19d32e38e0de1c2ab570cf9b0b7483ec18607420b03c7b7a0bfc544c"
     }
   ],
-  "total_bytes": 4457690,
-  "note": "Inventory itself excluded; guide is optional reading, all other files are runtime dependencies."
+  "total_bytes": 4701554,
+  "note": "Inventory itself excluded; guide and directional spectra are optional. Existing XYZ runtime dependencies are unchanged."
 }
